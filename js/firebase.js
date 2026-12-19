@@ -518,6 +518,8 @@ function migrateTreasureRosterNames() {
     }
 
     state.nikkes.forEach((nikke) => {
+        // An empty list is a cleared priority set, not a database default.
+        if (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) return;
         if (prioritiesAreDefault(nikke) && typeof dbOverloadToPriorities === "function") {
             nikke.priorities = dbOverloadToPriorities(nikke);
         }

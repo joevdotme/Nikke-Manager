@@ -281,10 +281,10 @@ function mergeScraperData(prev, scraperData) {
         }
 
         const prioritiesWereDefault =
-            !Array.isArray(rec.priorities) ||
-            rec.priorities.length === 0 ||
-            samePriorities(rec.priorities, dbOverloadToPriorities(treasureBaseName(rec.name))) ||
-            samePriorities(rec.priorities, dbOverloadToPriorities(treasureCatalogName(rec.name)));
+            Array.isArray(rec.priorities) &&
+            rec.priorities.length > 0 &&
+            (samePriorities(rec.priorities, dbOverloadToPriorities(treasureBaseName(rec.name))) ||
+                samePriorities(rec.priorities, dbOverloadToPriorities(treasureCatalogName(rec.name))));
         applyScrapedFields(rec, entry || {}, cubeLevels);
 
         let restoredFromStash = false;

@@ -190,6 +190,22 @@ check("migration preserves both custom base and treasure stashes and import rest
     eq(withoutDoll.nikkes[0].priorities, baseCustom, "base stash restored without doll");
 });
 
+check("cleared priorities stay empty after reload and import", () => {
+    ctx.seed = {
+        nikkes: [{ id: "bay1", name: "Bay", priorities: [], gear: {} }],
+        savedPriorities: {},
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), [], "reload");
+
+    const out = ctx.mergeScraperData(
+        { nikkes: [{ id: "bay1", name: "Bay", priorities: [], gear: {} }], savedPriorities: {}, cubeLevels: {} },
+        { 550: { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } } },
+    );
+    eq(out.nikkes[0].priorities, [], "import");
+});
+
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {
     const out = ctx.mergeScraperData(
         { nikkes: [], savedPriorities: {}, cubeLevels: {} },
