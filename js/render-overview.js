@@ -256,8 +256,8 @@ function buildDollsView() {
         const db = nikkeDbEntry(n);
         if (!db) continue;
         const rawIdx = bossingIdxOf(n);
-        const isTreasure = TREASURE_NAMES.has(n.name);
-        const effIdx = isTreasure && rawIdx < 999 ? Math.max(0, rawIdx - 1) : rawIdx;
+        const isTreasure = TREASURE_NAMES.has(treasureBaseName(n.name));
+        const effIdx = isTreasure && !nikkeUsesTreasureBuild(n) && rawIdx < 999 ? Math.max(0, rawIdx - 1) : rawIdx;
         if (effIdx > S_IDX) continue;
         let recDoll, done;
         if (isTreasure) {

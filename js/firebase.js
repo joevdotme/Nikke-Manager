@@ -432,6 +432,15 @@ function resolveRemappedId(id, idRemap) {
     return current;
 }
 
+function stashIsDefault(name, priorities) {
+    if (!Array.isArray(priorities) || priorities.length === 0) return true;
+    if (typeof dbOverloadToPriorities !== "function" || typeof samePriorities !== "function") return false;
+    return (
+        samePriorities(priorities, dbOverloadToPriorities(treasureBaseName(name))) ||
+        samePriorities(priorities, dbOverloadToPriorities(treasureCatalogName(name)))
+    );
+}
+
 function treasureDollRecord(baseName) {
     return COLLECTION_DOLLS.find((doll) => doll.treasure === baseName) || null;
 }
@@ -459,9 +468,6 @@ function migrateTreasureRosterNames() {
             nikke.name = baseName;
             delete nikke.unrecognized;
             equipTreasureDoll(nikke, baseName);
-            if (prioritiesAreDefault(nikke) && typeof dbOverloadToPriorities === "function") {
-                nikke.priorities = dbOverloadToPriorities(nikke);
-            }
         }
         const existing = keptByName.get(nikke.name);
         if (!existing) {
@@ -475,9 +481,6 @@ function migrateTreasureRosterNames() {
         const treasureEquipped = matchingTreasureDoll(survivor) || matchingTreasureDoll(dropped) || survivor.treasureBuild || dropped.treasureBuild;
         mergeCrossoverRecord(survivor, dropped);
         if (treasureEquipped) equipTreasureDoll(survivor, treasureBaseName(survivor.name));
-        if (prioritiesAreDefault(survivor) && typeof dbOverloadToPriorities === "function") {
-            survivor.priorities = dbOverloadToPriorities(survivor);
-        }
         if (dropped.id !== survivor.id) {
             idRemap[dropped.id] = survivor.id;
             for (const [fromId, toId] of Object.entries(idRemap)) {
@@ -492,13 +495,26 @@ function migrateTreasureRosterNames() {
     state.nikkes = next;
 
     if (state.savedPriorities) {
+        const rosterNames = new Set(state.nikkes.map((nikke) => nikke.name));
         for (const name of Object.keys(state.savedPriorities)) {
             if (!isTreasureCatalogName(name)) continue;
             const baseName = treasureBaseName(name);
-            if (!state.savedPriorities[baseName]) state.savedPriorities[baseName] = state.savedPriorities[name];
+            const treasureStash = state.savedPriorities[name];
+            if (!rosterNames.has(baseName)) {
+                const baseStash = state.savedPriorities[baseName];
+                if (!baseStash || (stashIsDefault(baseName, baseStash) && !stashIsDefault(name, treasureStash))) {
+                    state.savedPriorities[baseName] = treasureStash;
+                }
+            }
             delete state.savedPriorities[name];
         }
     }
+
+    state.nikkes.forEach((nikke) => {
+        if (prioritiesAreDefault(nikke) && typeof dbOverloadToPriorities === "function") {
+            nikke.priorities = dbOverloadToPriorities(nikke);
+        }
+    });
 
     if (Object.keys(idRemap).length) {
         (state.teamRaids || []).forEach((raid) => {

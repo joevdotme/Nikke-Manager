@@ -113,6 +113,57 @@ check("migration merges Bay and Bay (Treasure) into one roster Nikke", () => {
     eq(vm.runInContext("state.teamRaids[0].entries[0].nikkeId", ctx), nikkes[0].id, "team id");
 });
 
+check("a base Helm that already has the treasure doll refreshes default priorities", () => {
+    const helmDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Helm");
+    ctx.seed = {
+        nikkes: [{
+            id: "helm1",
+            name: "Helm",
+            doll: { tid: helmDoll.id, lv: 0, name: helmDoll.name },
+            priorities: ctx.dbOverloadToPriorities("Helm"),
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    const helm = vm.runInContext("state.nikkes[0]", ctx);
+    eq(helm.priorities, ctx.dbOverloadToPriorities(helm), "priorities");
+    if (JSON.stringify(helm.priorities) === JSON.stringify(ctx.dbOverloadToPriorities("Helm"))) {
+        throw new Error("priorities stayed on the base Helm build");
+    }
+});
+
+check("a leftover treasure stash does not block a doll priority refresh", () => {
+    const bay = {
+        id: "bay1",
+        name: "Bay",
+        priorities: ctx.dbOverloadToPriorities("Bay"),
+        gear: {},
+    };
+    const out = ctx.mergeScraperData(
+        { nikkes: [bay], savedPriorities: { Bay: ctx.dbOverloadToPriorities("Bay") }, cubeLevels: {} },
+        { 550: { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } } },
+    );
+    eq(out.nikkes[0].priorities, ctx.dbOverloadToPriorities(out.nikkes[0]), "priorities");
+    eq(ctx.nikkeBuildEntry(out.nikkes[0]).build.overload.priority, "Medium", "overload");
+});
+
+check("migration keeps a custom treasure stash when the base stash is only a default", () => {
+    const custom = [{ line: "ATK", tier: "Ideal", count: 2, targetTier: 11 }];
+    ctx.seed = {
+        nikkes: [],
+        savedPriorities: {
+            Bay: ctx.dbOverloadToPriorities("Bay"),
+            "Bay (Treasure)": custom,
+        },
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    eq(vm.runInContext("state.savedPriorities.Bay", ctx), custom, "stash");
+    eq(vm.runInContext("state.savedPriorities['Bay (Treasure)']", ctx), undefined, "treasure key removed");
+});
+
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {
     const out = ctx.mergeScraperData(
         { nikkes: [], savedPriorities: {}, cubeLevels: {} },

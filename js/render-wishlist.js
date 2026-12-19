@@ -33,14 +33,17 @@ function renderWishlist() {
 
         if (cores >= 7) continue;
 
-        const build = roster ? nikkeBuildEntry(roster) : db;
+        const usesTreasureBuild = !!(roster && nikkeUsesTreasureBuild(roster));
+        const build = usesTreasureBuild ? nikkeBuildEntry(roster) : db;
         const bossing = build?.build?.bossing ?? db.build?.bossing ?? null;
         const isTreasure = TREASURE_NAMES.has(db.name);
 
         let rawIdx = bossing ? BOSSING_ORDER.indexOf(bossing) : 999;
         if (rawIdx === -1) rawIdx = 999;
         let bossingIdx = rawIdx;
-        const lbBoosted = isTreasure && lb < 2 && rawIdx < 999;
+        // The treasure record already carries the upgraded tier. The older
+        // one-step boost applies only while ranking still uses the base record.
+        const lbBoosted = !usesTreasureBuild && isTreasure && lb < 2 && rawIdx < 999;
         if (lbBoosted) bossingIdx = Math.max(0, rawIdx - 1);
 
         const burstVal = { III: 1, All: 1 }[db.burst] ?? 0;

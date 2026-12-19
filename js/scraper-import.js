@@ -295,7 +295,7 @@ function mergeScraperData(prev, scraperData) {
             samePriorities(rec.priorities, dbOverloadToPriorities(treasureBaseName(rec.name))) ||
             samePriorities(rec.priorities, dbOverloadToPriorities(treasureCatalogName(rec.name)));
         applyScrapedFields(rec, entry || {}, cubeLevels);
-        if (prioritiesWereDefault && !savedPriorities[resolvedName]) {
+        if (prioritiesWereDefault) {
             rec.priorities = dbOverloadToPriorities(rec);
         }
 
