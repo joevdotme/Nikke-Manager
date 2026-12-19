@@ -164,6 +164,32 @@ check("migration keeps a custom treasure stash when the base stash is only a def
     eq(vm.runInContext("state.savedPriorities['Bay (Treasure)']", ctx), undefined, "treasure key removed");
 });
 
+check("migration preserves both custom base and treasure stashes and import restores the matching one", () => {
+    const baseCustom = [{ line: "DEF", tier: "Ideal", count: 1, targetTier: 10 }];
+    const treasureCustom = [{ line: "ATK", tier: "Ideal", count: 4, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [],
+        savedPriorities: { Bay: baseCustom, "Bay (Treasure)": treasureCustom },
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    const saved = vm.runInContext("state.savedPriorities", ctx);
+    eq(saved["Bay"], baseCustom, "base stash kept");
+    eq(saved["Bay (Treasure)"], treasureCustom, "treasure stash kept");
+
+    const withDoll = ctx.mergeScraperData(
+        { nikkes: [], savedPriorities: saved, cubeLevels: {} },
+        { 550: { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } } },
+    );
+    eq(withDoll.nikkes[0].priorities, treasureCustom, "treasure stash restored when doll equipped");
+
+    const withoutDoll = ctx.mergeScraperData(
+        { nikkes: [], savedPriorities: saved, cubeLevels: {} },
+        { 550: { name: "Bay", doll: null } },
+    );
+    eq(withoutDoll.nikkes[0].priorities, baseCustom, "base stash restored without doll");
+});
+
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {
     const out = ctx.mergeScraperData(
         { nikkes: [], savedPriorities: {}, cubeLevels: {} },

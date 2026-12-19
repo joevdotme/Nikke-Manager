@@ -262,18 +262,9 @@ function mergeScraperData(prev, scraperData) {
             continue;
         }
 
-        if (!rec) {
+        const isNew = !rec;
+        if (isNew) {
             rec = mkNikke(resolvedName, false, false, false, "", "");
-            const stashedName = savedPriorities[resolvedName]
-                ? resolvedName
-                : savedPriorities[treasureCatalogName(resolvedName)]
-                  ? treasureCatalogName(resolvedName)
-                  : null;
-            if (stashedName) {
-                rec.priorities = savedPriorities[stashedName];
-                delete savedPriorities[stashedName];
-                stats.prioritiesRestored++;
-            }
             stats.added++;
         } else {
             stats.updated++;
@@ -295,7 +286,22 @@ function mergeScraperData(prev, scraperData) {
             samePriorities(rec.priorities, dbOverloadToPriorities(treasureBaseName(rec.name))) ||
             samePriorities(rec.priorities, dbOverloadToPriorities(treasureCatalogName(rec.name)));
         applyScrapedFields(rec, entry || {}, cubeLevels);
-        if (prioritiesWereDefault) {
+
+        let restoredFromStash = false;
+        if (isNew) {
+            const treasureKey = treasureCatalogName(resolvedName);
+            const preferred = nikkeUsesTreasureBuild(rec)
+                ? [treasureKey, resolvedName]
+                : [resolvedName, treasureKey];
+            const stashedName = preferred.find((key) => savedPriorities[key]);
+            if (stashedName) {
+                rec.priorities = savedPriorities[stashedName];
+                delete savedPriorities[stashedName];
+                stats.prioritiesRestored++;
+                restoredFromStash = true;
+            }
+        }
+        if (!restoredFromStash && prioritiesWereDefault) {
             rec.priorities = dbOverloadToPriorities(rec);
         }
 

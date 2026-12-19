@@ -500,13 +500,20 @@ function migrateTreasureRosterNames() {
             if (!isTreasureCatalogName(name)) continue;
             const baseName = treasureBaseName(name);
             const treasureStash = state.savedPriorities[name];
-            if (!rosterNames.has(baseName)) {
-                const baseStash = state.savedPriorities[baseName];
-                if (!baseStash || (stashIsDefault(baseName, baseStash) && !stashIsDefault(name, treasureStash))) {
-                    state.savedPriorities[baseName] = treasureStash;
-                }
+            if (rosterNames.has(baseName)) {
+                delete state.savedPriorities[name];
+                continue;
             }
-            delete state.savedPriorities[name];
+            const baseStash = state.savedPriorities[baseName];
+            if (!baseStash || (stashIsDefault(baseName, baseStash) && !stashIsDefault(name, treasureStash))) {
+                state.savedPriorities[baseName] = treasureStash;
+                delete state.savedPriorities[name];
+            } else if (
+                stashIsDefault(name, treasureStash) ||
+                (typeof samePriorities === "function" && samePriorities(baseStash, treasureStash))
+            ) {
+                delete state.savedPriorities[name];
+            }
         }
     }
 
