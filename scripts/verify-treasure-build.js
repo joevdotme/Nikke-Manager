@@ -52,6 +52,7 @@ load("js/firebase.js", [
 ]);
 load("js/render-nikkes.js", ["updateNikkeDoll"]);
 ctx.renderGearMain = function () {};
+ctx.renderGear = function () {};
 
 let passed = 0;
 const failures = [];
@@ -468,6 +469,24 @@ check("reloading one conflict leaves the other custom list in place", () => {
     eq(privaty.priorities, ctx.dbOverloadToPriorities(privaty), "Privaty reloaded");
     eq(vm.runInContext("state.nikkes[1].priorities", ctx), custom, "Rouge custom kept");
     eq(vm.runInContext("listPriorityConflicts().map((c) => c.id)", ctx), ["rouge1"], "Rouge still flagged");
+});
+
+check("an empty checked conflict list does not reload every conflict", () => {
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [
+            { id: "privaty1", name: "Privaty", priorities: custom, gear: {} },
+            { id: "rouge1", name: "Rouge", priorities: custom, gear: {} },
+        ],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: false,
+        priorityConflictAck: {},
+    };
+    vm.runInContext("state = seed; migrateState(); loadPriorityConflicts([]); keepPriorityConflicts([]);", ctx);
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "Privaty custom kept");
+    eq(vm.runInContext("state.nikkes[1].priorities", ctx), custom, "Rouge custom kept");
+    eq(vm.runInContext("listPriorityConflicts().map((c) => c.id)", ctx), ["privaty1", "rouge1"], "both still flagged");
 });
 
 check("keeping a custom conflict hides the flag until the database build changes", () => {
