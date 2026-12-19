@@ -346,14 +346,6 @@ function filledGearLineCount(nikke) {
     return count;
 }
 
-function slotFilledLineCount(slot) {
-    let count = 0;
-    for (const line of (slot && slot.lines) || []) {
-        if (line && line.stat) count += 1;
-    }
-    return count;
-}
-
 function prioritiesAreDefault(nikke) {
     if (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) return true;
     if (typeof dbOverloadToPriorities !== "function" || typeof samePriorities !== "function") return false;
@@ -378,9 +370,21 @@ function mergeCrossoverRecord(survivor, dropped) {
     if (dropped.gear && typeof dropped.gear === "object") {
         if (!survivor.gear || typeof survivor.gear !== "object") survivor.gear = {};
         for (const [slotName, droppedSlot] of Object.entries(dropped.gear)) {
-            if (slotFilledLineCount(survivor.gear[slotName]) === 0 && slotFilledLineCount(droppedSlot) > 0) {
+            if (!droppedSlot || typeof droppedSlot !== "object") continue;
+            const survivorSlot = survivor.gear[slotName];
+            if (!survivorSlot || typeof survivorSlot !== "object") {
                 survivor.gear[slotName] = droppedSlot;
+                continue;
             }
+            if (!survivorSlot.lv && droppedSlot.lv) survivorSlot.lv = droppedSlot.lv;
+            if (!survivorSlot.tier && droppedSlot.tier) survivorSlot.tier = droppedSlot.tier;
+            if (!Array.isArray(survivorSlot.lines)) survivorSlot.lines = [];
+            const droppedLines = Array.isArray(droppedSlot.lines) ? droppedSlot.lines : [];
+            droppedLines.forEach((droppedLine, index) => {
+                if (!droppedLine || !droppedLine.stat) return;
+                const survivorLine = survivorSlot.lines[index];
+                if (!survivorLine || !survivorLine.stat) survivorSlot.lines[index] = droppedLine;
+            });
         }
     }
 }
