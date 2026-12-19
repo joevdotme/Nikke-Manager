@@ -37,7 +37,7 @@ load("knowledge/nikke-database.js", [
 ]);
 load("js/state.js", []);
 load("js/scraper-import.js", ["dbOverloadToPriorities", "mergeScraperData", "resolveNikkeName"]);
-load("js/firebase.js", ["migrateState"]);
+load("js/firebase.js", ["migrateState", "applyDbPrioritiesToRoster"]);
 
 let passed = 0;
 const failures = [];
@@ -204,6 +204,50 @@ check("cleared priorities stay empty after reload and import", () => {
         { 550: { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } } },
     );
     eq(out.nikkes[0].priorities, [], "import");
+});
+
+check("loading database priorities gives Privaty the treasure overload list", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: [],
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: false,
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), [], "empty list stays until a database load");
+    vm.runInContext("applyDbPrioritiesToRoster();", ctx);
+    const privaty = vm.runInContext("state.nikkes[0]", ctx);
+    eq(privaty.priorities, ctx.dbOverloadToPriorities(privaty), "loaded treasure priorities");
+    if (!privaty.priorities.length) throw new Error("Privaty treasure priorities stayed empty");
+});
+
+check("auto-load replaces stale Privaty priorities on reload", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: [],
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    const privaty = vm.runInContext("state.nikkes[0]", ctx);
+    eq(privaty.priorities, ctx.dbOverloadToPriorities(privaty), "auto-loaded treasure priorities");
+    if (!privaty.priorities.some((p) => p.line === "Ele Dmg" && p.tier === "Ideal")) {
+        throw new Error("auto-load did not apply Privaty treasure Ideal lines");
+    }
 });
 
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {

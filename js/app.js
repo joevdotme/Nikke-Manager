@@ -309,6 +309,8 @@ function showMyData() {
     if (cloudSection) {
         cloudSection.style.display = currentUser ? "flex" : "none";
     }
+    const autoLoad = document.getElementById("autoload-db-priorities");
+    if (autoLoad) autoLoad.checked = !!state.autoLoadDbPriorities;
 }
 function dismissMyData() {
     document.getElementById("mydata-overlay").classList.remove("show");
@@ -376,6 +378,8 @@ function clearAllData() {
         gearElementFilter: "",
         gearSidebarSort: "power",
         gearSidebarSortDir: "desc",
+        autoLoadDbPriorities: false,
+        savedPriorities: {},
     };
     // Clear independent selection keys so stale IDs don't persist
     try {

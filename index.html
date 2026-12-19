@@ -254,11 +254,37 @@
 
         <!-- My Data overlay -->
         <div class="tutorial-overlay" id="mydata-overlay">
-            <div class="tutorial-modal" style="max-width: 420px">
+            <div class="tutorial-modal" style="max-width: 460px">
                 <h2>My Data 📋</h2>
                 <div class="tut-subtitle">
                     Your data is stored in this browser's local storage. It can be lost if you clear your browser data,
                     switch browsers, or use a different device. Back up regularly to stay safe.
+                </div>
+                <div class="mydata-settings">
+                    <div class="mydata-settings-title">Settings</div>
+                    <label class="mydata-settings-toggle">
+                        <input
+                            type="checkbox"
+                            id="autoload-db-priorities"
+                            onchange="setAutoLoadDbPriorities(this.checked)"
+                        />
+                        <span>
+                            Auto-load priorities and builds from the database
+                            <span class="mydata-settings-help"
+                                >On reload and import, replace saved overload priorities with the current database
+                                build. A Nikke with the treasure doll equipped uses the treasure record.</span
+                            >
+                        </span>
+                    </label>
+                    <button
+                        class="btn btn-primary"
+                        onclick="loadAllDbPriorities()"
+                        style="width: 100%; padding: 12px; font-size: 16px; background: #0f766e"
+                    >
+                        ↺ Load all priorities from database<br /><span style="font-size: 13px; opacity: 0.7"
+                            >Refresh every Nikke, including treasure builds</span
+                        >
+                    </button>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 12px; margin: 1.2rem 0">
                     <button

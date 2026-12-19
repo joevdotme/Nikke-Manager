@@ -107,6 +107,7 @@ Your data is stored in your browser's local storage automatically. To back it up
 
 - Click **My Data** in the top bar to export a `.json` file
 - Re-import it from the same menu on any browser
+- In that same menu, **Load all priorities from database** refreshes saved overload priorities from the current catalog. Turn on **Auto-load priorities and builds from the database** to do that on every reload and import. A Nikke with the treasure doll equipped uses the treasure record.
 
 **Cloud sync (optional):** Click **Sign In** and log in with Google to sync your data across devices automatically via Firebase.
 

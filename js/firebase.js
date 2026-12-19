@@ -643,6 +643,7 @@ function migrateState() {
     if (state.teamRaidGap === undefined) state.teamRaidGap = null;
     if (state.rankSortAsc === undefined) state.rankSortAsc = false;
     if (state.skillTarget === undefined) state.skillTarget = "rec";
+    if (state.autoLoadDbPriorities === undefined) state.autoLoadDbPriorities = false;
     // Migrate old slot names (Chest→Torso, Gloves→Arms, Boots→Legs)
     const SLOT_RENAMES = { Chest: "Torso", Gloves: "Arms", Boots: "Legs" };
     state.nikkes.forEach((n) => {
@@ -747,6 +748,8 @@ function migrateState() {
             n.weapon = (nikkeDbEntry(n) && nikkeDbEntry(n).weapon) || "AR";
         }
     });
+
+    if (state.autoLoadDbPriorities) applyDbPrioritiesToRoster();
 }
 
 // ── Backup / Restore ─────────────────────────────────────────
@@ -814,6 +817,16 @@ function importData(event) {
     event.target.value = ""; // reset so same file can be re-restored
 }
 
+function applyDbPrioritiesToRoster() {
+    if (typeof dbOverloadToPriorities !== "function") return 0;
+    let count = 0;
+    for (const n of state.nikkes || []) {
+        n.priorities = dbOverloadToPriorities(n);
+        count++;
+    }
+    return count;
+}
+
 function loadDbPriorities(nid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
@@ -824,17 +837,21 @@ function loadDbPriorities(nid) {
 }
 
 function loadAllDbPriorities() {
-    if (!confirm("This will overwrite priorities for all Nikkes that have database recommendations. Continue?")) return;
-    let count = 0;
-    for (const n of state.nikkes) {
-        const prios = dbOverloadToPriorities(n);
-        if (prios.length > 0) {
-            n.priorities = prios;
-            count++;
-        }
-    }
+    if (
+        !confirm(
+            "This will overwrite saved overload priorities for every Nikke with the current database build. Treasure dolls use the treasure record. Continue?",
+        )
+    )
+        return;
+    const count = applyDbPrioritiesToRoster();
     save();
-    renderGear();
-    renderOverview();
-    alert(`Loaded priorities for ${count} Nikke(s) from database.`);
+    render();
+    alert(`Loaded priorities for ${count} Nikke(s) from the database.`);
+}
+
+function setAutoLoadDbPriorities(enabled) {
+    state.autoLoadDbPriorities = !!enabled;
+    if (state.autoLoadDbPriorities) applyDbPrioritiesToRoster();
+    save();
+    render();
 }

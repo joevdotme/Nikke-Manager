@@ -1732,6 +1732,42 @@ details[open] > .verdict-title {
     color: #64748b;
     margin-bottom: 1.2rem;
 }
+.mydata-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 1.2rem;
+    padding: 12px;
+    border: 1px solid #1e2535;
+    border-radius: 8px;
+    background: #0f1117;
+}
+.mydata-settings-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.mydata-settings-toggle {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+.mydata-settings-toggle input {
+    margin-top: 3px;
+    accent-color: #3b82f6;
+}
+.mydata-settings-help {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+}
 .tutorial-steps {
     display: flex;
     flex-direction: column;

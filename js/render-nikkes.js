@@ -1622,7 +1622,10 @@ function updateNikkeDoll(nid, tid) {
         };
     }
     if (matchingTreasureDoll(n)) delete n.treasureBuild;
-    if (prioritiesWereDefault && typeof dbOverloadToPriorities === "function") {
+    if (
+        typeof dbOverloadToPriorities === "function" &&
+        (state.autoLoadDbPriorities || prioritiesWereDefault)
+    ) {
         n.priorities = dbOverloadToPriorities(n);
     }
     save();

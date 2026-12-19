@@ -23,4 +23,7 @@ let state = {
     // Custom line priorities for Nikkes not currently owned, keyed by name.
     // Restored automatically if the Nikke is re-acquired.
     savedPriorities: {},
+    // When true, reload and import replace saved overload priorities with the
+    // current database build, including the treasure record when that doll is equipped.
+    autoLoadDbPriorities: false,
 };
