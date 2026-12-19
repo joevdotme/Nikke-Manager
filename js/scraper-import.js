@@ -363,7 +363,7 @@ function _applyScraperImport(scraperData, opts) {
     state.savedPriorities = merged.savedPriorities;
     state.cubeLevels = merged.cubeLevels;
     if (state.autoLoadDbPriorities && typeof applyDbPrioritiesToRoster === "function") {
-        applyDbPrioritiesToRoster();
+        applyDbPrioritiesToRoster({ preserveCustom: true });
     }
 
     // Prune Team entries that reference Nikkes no longer in the roster

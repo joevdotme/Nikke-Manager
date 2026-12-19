@@ -45,6 +45,10 @@ load("js/firebase.js", [
     "applyDbPrioritiesToRoster",
     "setAutoLoadDbPriorities",
     "adoptCloudData",
+    "nikkePriorityConflict",
+    "listPriorityConflicts",
+    "loadPriorityConflicts",
+    "keepPriorityConflicts",
 ]);
 load("js/render-nikkes.js", ["updateNikkeDoll"]);
 ctx.renderGearMain = function () {};
@@ -323,7 +327,7 @@ check("auto-load keeps custom Rouge priorities when switching from R to SR doll"
     eq(vm.runInContext("state.nikkes[0].doll.tid", ctx), srDoll.id, "SR doll equipped");
 });
 
-check("auto-load refreshes priorities when the treasure doll is equipped", () => {
+check("auto-load keeps custom priorities and flags them when the treasure doll is equipped", () => {
     const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
     const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
     ctx.seed = {
@@ -337,6 +341,29 @@ check("auto-load refreshes priorities when the treasure doll is equipped", () =>
         savedPriorities: {},
         teamRaids: [],
         autoLoadDbPriorities: true,
+        priorityConflictAck: {},
+    };
+    vm.runInContext("state = seed;", ctx);
+    ctx.updateNikkeDoll("privaty1", String(privatyDoll.id));
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "custom list kept");
+    const conflict = vm.runInContext("nikkePriorityConflict(state.nikkes[0])", ctx);
+    if (!conflict) throw new Error("treasure doll change did not flag the custom Privaty list");
+});
+
+check("auto-load fills empty priorities when the treasure doll is equipped", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: null,
+            priorities: [],
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+        priorityConflictAck: {},
     };
     vm.runInContext("state = seed;", ctx);
     ctx.updateNikkeDoll("privaty1", String(privatyDoll.id));
@@ -377,6 +404,93 @@ check("cloud restore without autoLoadDbPriorities keeps restored priorities", ()
     eq(vm.runInContext("state.autoLoadDbPriorities", ctx), false, "missing cloud flag defaults off");
     eq(vm.runInContext("state.nikkes[0].id", ctx), "cloud1", "cloud roster adopted");
     eq(vm.runInContext("state.nikkes[0].priorities", ctx), restored, "restored priorities kept");
+});
+
+check("auto-load keeps custom Privaty priorities and flags the conflict", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [
+            {
+                id: "privaty1",
+                name: "Privaty",
+                doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+                priorities: custom,
+                gear: {},
+            },
+            {
+                id: "rouge1",
+                name: "Rouge",
+                priorities: [],
+                gear: {},
+            },
+        ],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+        priorityConflictAck: {},
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "custom Privaty list kept");
+    const rouge = vm.runInContext("state.nikkes[1]", ctx);
+    eq(rouge.priorities, ctx.dbOverloadToPriorities(rouge), "empty Rouge list filled");
+    const conflicts = vm.runInContext("listPriorityConflicts()", ctx);
+    eq(conflicts.map((c) => c.id), ["privaty1"], "only Privaty flagged");
+    eq(conflicts[0].kind, "custom", "custom conflict");
+});
+
+check("reloading one conflict leaves the other custom list in place", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [
+            {
+                id: "privaty1",
+                name: "Privaty",
+                doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+                priorities: custom,
+                gear: {},
+            },
+            {
+                id: "rouge1",
+                name: "Rouge",
+                priorities: custom,
+                gear: {},
+            },
+        ],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: false,
+        priorityConflictAck: {},
+    };
+    vm.runInContext("state = seed; migrateState(); loadPriorityConflicts(['privaty1']);", ctx);
+    const privaty = vm.runInContext("state.nikkes[0]", ctx);
+    eq(privaty.priorities, ctx.dbOverloadToPriorities(privaty), "Privaty reloaded");
+    eq(vm.runInContext("state.nikkes[1].priorities", ctx), custom, "Rouge custom kept");
+    eq(vm.runInContext("listPriorityConflicts().map((c) => c.id)", ctx), ["rouge1"], "Rouge still flagged");
+});
+
+check("keeping a custom conflict hides the flag until the database build changes", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: custom,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: false,
+        priorityConflictAck: {},
+    };
+    vm.runInContext("state = seed; migrateState(); keepPriorityConflicts(['privaty1']);", ctx);
+    eq(vm.runInContext("listPriorityConflicts()", ctx), [], "kept custom is no longer flagged");
+    vm.runInContext("state.nikkes[0].doll = null;", ctx);
+    const conflicts = vm.runInContext("listPriorityConflicts()", ctx);
+    if (!conflicts.length) throw new Error("unequipping the treasure doll should flag the custom list again");
 });
 
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {

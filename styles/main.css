@@ -1768,6 +1768,55 @@ details[open] > .verdict-title {
     color: #64748b;
     line-height: 1.4;
 }
+.nikke-badge-conflict {
+    color: #fdba74;
+    background: #3b1d0a;
+    border-color: #c2410c;
+}
+.priority-conflict-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #9a3412;
+    border-radius: 8px;
+    background: #2a160c;
+    color: #fed7aa;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.priority-conflict-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.priority-conflict-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow: auto;
+}
+.priority-conflict-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+.priority-conflict-row input {
+    margin-top: 4px;
+    accent-color: #3b82f6;
+}
+.priority-conflict-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #93c5fd;
+    cursor: pointer;
+    font-weight: 600;
+}
 .tutorial-steps {
     display: flex;
     flex-direction: column;

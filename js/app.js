@@ -256,6 +256,7 @@ function render() {
     renderWeights();
     renderCubes();
     renderWishlist();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 
 load();
@@ -311,6 +312,7 @@ function showMyData() {
     }
     const autoLoad = document.getElementById("autoload-db-priorities");
     if (autoLoad) autoLoad.checked = !!state.autoLoadDbPriorities;
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 function dismissMyData() {
     document.getElementById("mydata-overlay").classList.remove("show");
@@ -377,6 +379,7 @@ function clearAllData() {
         gearSidebarSort: "power",
         gearSidebarSortDir: "desc",
         autoLoadDbPriorities: false,
+        priorityConflictAck: {},
         savedPriorities: {},
     };
     // Clear independent selection keys so stale IDs don't persist

@@ -254,7 +254,7 @@
 
         <!-- My Data overlay -->
         <div class="tutorial-overlay" id="mydata-overlay">
-            <div class="tutorial-modal" style="max-width: 460px">
+            <div class="tutorial-modal" style="max-width: 520px">
                 <h2>My Data 📋</h2>
                 <div class="tut-subtitle">
                     Your data is stored in this browser's local storage. It can be lost if you clear your browser data,
@@ -271,8 +271,9 @@
                         <span>
                             Auto-load priorities and builds from the database
                             <span class="mydata-settings-help"
-                                >On reload and import, replace saved overload priorities with the current database
-                                build. A Nikke with the treasure doll equipped uses the treasure record.</span
+                                >On reload and import, fill empty lists and refresh Nikkes that already match the
+                                database. Custom lists that differ are kept and flagged for review. A Nikke with the
+                                treasure doll equipped uses the treasure record.</span
                             >
                         </span>
                     </label>
@@ -285,6 +286,7 @@
                             >Refresh every Nikke, including treasure builds</span
                         >
                     </button>
+                    <div id="mydata-priority-conflicts" hidden></div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 12px; margin: 1.2rem 0">
                     <button
