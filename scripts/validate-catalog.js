@@ -62,7 +62,12 @@ function main() {
         }
     }
 
+    const seenIds = new Map();
     for (const n of next.nikkes) {
+        if (n.id != null) {
+            if (seenIds.has(n.id)) errors.push(`Duplicate Nikke id ${n.id} for ${seenIds.get(n.id)} and ${n.name}`);
+            else seenIds.set(n.id, n.name);
+        }
         for (const field of ["id", "name", "element", "weapon", "rarity", "manufacturer", "class"]) {
             if (n[field] === undefined || n[field] === null || n[field] === "") {
                 errors.push(`${n.name || n.id} missing ${field}`);

@@ -80,6 +80,23 @@ function versionTouched() {
     return git(["diff", "--name-only", before, "HEAD", "--", "VERSION"]).trim().length > 0;
 }
 
+function fetchMain() {
+    git(["fetch", "origin", "main"]);
+}
+
+function headIsOnMain() {
+    try {
+        git(["merge-base", "--is-ancestor", "HEAD", "origin/main"]);
+        return true;
+    } catch (err) {
+        return false;
+    }
+}
+
+function mainVersion() {
+    return git(["show", "origin/main:VERSION"]).trim();
+}
+
 function pushRelease(next) {
     if (process.env.GITHUB_REPOSITORY !== "joevdotme/Nikke-Manager") {
         console.log("VERSION is bumped on joevdotme/Nikke-Manager only.");
@@ -92,19 +109,41 @@ function pushRelease(next) {
     }
     git(["config", "user.name", "github-actions[bot]"]);
     git(["config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"]);
-    git(["add", "--", "VERSION"]);
-    git(["commit", "-m", `chore(release): v${next} [skip ci]`]);
     try {
         git(["config", "--unset-all", "http.https://github.com/.extraheader"]);
     } catch (err) {
         if (!err.status) throw err;
     }
-    execFileSync(
-        "git",
-        ["push", `https://x-access-token:${token}@github.com/joevdotme/Nikke-Manager.git`, "HEAD:main"],
-        { cwd: root, stdio: "inherit" },
-    );
-    console.log(`Pushed VERSION ${next}`);
+    const remote = `https://x-access-token:${token}@github.com/joevdotme/Nikke-Manager.git`;
+    for (let attempt = 1; attempt <= 5; attempt++) {
+        fetchMain();
+        const current = fs.readFileSync(versionPath, "utf8").trim();
+        if (headIsOnMain() && mainVersion() !== current) {
+            console.log(`VERSION ${mainVersion()} is already on main.`);
+            return;
+        }
+        git(["add", "--", "VERSION"]);
+        const dirty = git(["status", "--porcelain", "--", "VERSION"]).trim();
+        if (dirty) git(["commit", "-m", `chore(release): v${next} [skip ci]`]);
+        try {
+            execFileSync("git", ["push", remote, "HEAD:main"], { cwd: root, stdio: "inherit" });
+            console.log(`Pushed VERSION ${next}`);
+            return;
+        } catch (err) {
+            if (attempt === 5) throw err;
+            console.error(`VERSION push failed on attempt ${attempt}. Rebasing onto main.`);
+            git(["reset", "--hard", "origin/main"]);
+            const latest = fs.readFileSync(versionPath, "utf8").trim() || "0.0.0";
+            const kind = highestKind(commitMessages());
+            const recomputed = kind ? applyBump(latest, kind) : null;
+            if (!recomputed || recomputed === latest) {
+                console.log("No VERSION bump after main moved.");
+                return;
+            }
+            next = recomputed;
+            fs.writeFileSync(versionPath, `${next}\n`);
+        }
+    }
 }
 
 function main() {

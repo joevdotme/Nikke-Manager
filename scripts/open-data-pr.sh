@@ -20,8 +20,11 @@ paths=(knowledge/nikke-database.js knowledge/source-versions.json)
 if [ -f docs/nikke-changelog.md ]; then
     paths+=(docs/nikke-changelog.md)
 fi
+if [ -d assets/nikkes ]; then
+    paths+=(assets/nikkes)
+fi
 if [ -z "$(git status --porcelain -- "${paths[@]}")" ]; then
-    echo "No knowledge files changed. Not opening a pull request."
+    echo "No knowledge files or portraits changed. Not opening a pull request."
     exit 0
 fi
 
@@ -30,7 +33,15 @@ if [ -z "${CATALOG_GITHUB_TOKEN:-}" ]; then
     exit 1
 fi
 
-branch="catalog/data-${source_name}-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+# One branch per workflow run. A rerun reuses it instead of opening a second pull request.
+branch="catalog/data-${source_name}-${GITHUB_RUN_ID:-local}"
+export GH_TOKEN="$CATALOG_GITHUB_TOKEN"
+existing="$(gh pr list --repo joevdotme/Nikke-Manager --head "$branch" --state open --json url --jq '.[0].url // empty')"
+if [ -n "$existing" ]; then
+    echo "Pull request already open for this run: $existing"
+    gh pr merge --repo joevdotme/Nikke-Manager "$existing" --squash --auto
+    exit 0
+fi
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -B "$branch"
@@ -38,9 +49,20 @@ git checkout -B "$branch"
 git config --unset-all http.https://github.com/.extraheader || true
 git add -- "${paths[@]}"
 git commit -m "chore(data): updated game resources"
-git push "https://x-access-token:${CATALOG_GITHUB_TOKEN}@github.com/joevdotme/Nikke-Manager.git" "HEAD:refs/heads/${branch}"
-
-export GH_TOKEN="$CATALOG_GITHUB_TOKEN"
+remote="https://x-access-token:${CATALOG_GITHUB_TOKEN}@github.com/joevdotme/Nikke-Manager.git"
+if ! git push "$remote" "HEAD:refs/heads/${branch}"; then
+    existing="$(gh pr list --repo joevdotme/Nikke-Manager --head "$branch" --state open --json url --jq '.[0].url // empty')"
+    if [ -n "$existing" ]; then
+        echo "Pull request already open for this run: $existing"
+        gh pr merge --repo joevdotme/Nikke-Manager "$existing" --squash --auto
+        exit 0
+    fi
+    if ! git ls-remote --exit-code "$remote" "refs/heads/${branch}" >/dev/null; then
+        echo "Could not push ${branch}."
+        exit 1
+    fi
+    echo "Branch ${branch} is already on the remote. Opening the pull request for it."
+fi
 body="$(mktemp)"
 {
     echo "## Changelog"

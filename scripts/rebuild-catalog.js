@@ -95,7 +95,8 @@ async function updateGame(db, state, sections) {
     }
     state.game = {
         catalogHash: catalog.catalogHash,
-        syncedAt: catalog.syncedAt,
+        // A newer upstream sync time alone is not a roster change.
+        syncedAt: scrape ? catalog.syncedAt : prev.syncedAt || catalog.syncedAt,
         buildId: published ? published.buildId : prev.buildId || null,
         versionName: published ? published.versionName : prev.versionName || null,
         cdnRoot: published ? published.cdnRoot : prev.cdnRoot || null,
@@ -111,8 +112,10 @@ async function updateGame(db, state, sections) {
         for (const character of catalog.characters) {
             if (known.has(character.name.toLowerCase())) continue;
             let id = character.resourceId;
-            if (usedIds.has(id)) {
-                nextId += 1;
+            if (id == null || usedIds.has(id)) {
+                do {
+                    nextId += 1;
+                } while (usedIds.has(nextId));
                 id = nextId;
             }
             usedIds.add(id);
@@ -136,14 +139,16 @@ async function updateFandom(db, state, sections) {
     const hash = crypto
         .createHash("sha256")
         .update(
-            rows
-                .filter((row) => row.weapon)
-                .map((row) => `${row.title}\t${row.weapon}`)
+            names
+                .map((name) => {
+                    const row = matches.get(name);
+                    return `${name}\t${row ? row.title : ""}\t${row ? row.weapon : ""}`;
+                })
                 .sort()
                 .join("\n"),
         )
         .digest("hex");
-    if (state.fandom && state.fandom.hash === hash && state.fandom.matcher === 2) {
+    if (state.fandom && state.fandom.hash === hash && state.fandom.matcher === 3) {
         lines.push("Wiki weapon list unchanged.");
         sections.push({ source: "fandom", lines });
         return db.src;
@@ -162,7 +167,7 @@ async function updateFandom(db, state, sections) {
     }
     if (!lines.some((line) => line.startsWith("Changed "))) lines.push("No weapon changes.");
     if (missing.length) lines.push(`No wiki match for ${missing.join(", ")}.`);
-    state.fandom = { hash, matcher: 2 };
+    state.fandom = { hash, matcher: 3 };
     sections.push({ source: "fandom", lines });
     return src;
 }

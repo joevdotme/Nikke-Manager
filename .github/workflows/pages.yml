@@ -33,6 +33,10 @@ jobs:
           CATALOG_GITHUB_TOKEN: ${{ secrets.CATALOG_GITHUB_TOKEN }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: node scripts/bump-version.js --write --push
+      - name: Check out main after the version bump
+        run: |
+          git fetch origin main
+          git checkout --detach origin/main
       - name: Stamp the deploy artifact
         run: node scripts/stamp-deploy.js dist
       - uses: actions/upload-pages-artifact@v5
