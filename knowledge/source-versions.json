@@ -7,5 +7,9 @@
     "cdnRoot": "https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587"
   },
   "prydwen": {},
-  "enikk": {}
+  "enikk": {
+    "latestSeason": 44,
+    "firstSeenAt": "2026-12-19T03:17:59.434Z",
+    "windowEndsAt": "2026-12-27T03:17:59.434Z"
+  }
 }
