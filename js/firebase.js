@@ -379,16 +379,40 @@ function mergeCrossoverRecord(survivor, dropped) {
             if (!survivorSlot.lv && droppedSlot.lv) survivorSlot.lv = droppedSlot.lv;
             if (!survivorSlot.tier && droppedSlot.tier) survivorSlot.tier = droppedSlot.tier;
             if (!Array.isArray(survivorSlot.lines)) survivorSlot.lines = [];
+            while (survivorSlot.lines.length < 3) {
+                survivorSlot.lines.push({ stat: "", val: "", locked: false });
+            }
             const droppedLines = Array.isArray(droppedSlot.lines) ? droppedSlot.lines : [];
-            const keptStats = new Set(
-                survivorSlot.lines.filter((line) => line && line.stat).map((line) => line.stat),
-            );
-            droppedLines.forEach((droppedLine) => {
-                if (!droppedLine || !droppedLine.stat || keptStats.has(droppedLine.stat)) return;
+            const canonicalStat = (stat) => {
+                const renamed = {
+                    "Elemental Damage": "Ele Dmg",
+                    "Elemental Dmg": "Ele Dmg",
+                    "Critical Rate": "Crit Rate",
+                    "Critical Damage": "Crit Dmg",
+                    "Critical Dmg": "Crit Dmg",
+                    "Charge Speed": "Charge Spd",
+                };
+                return (stat && renamed[stat]) || stat || "";
+            };
+            droppedLines.forEach((droppedLine, index) => {
+                if (!droppedLine || !droppedLine.stat) return;
+                const droppedStat = canonicalStat(droppedLine.stat);
+                const existing = survivorSlot.lines.find(
+                    (line) => line && canonicalStat(line.stat) === droppedStat,
+                );
+                if (existing) {
+                    if ((existing.val === "" || existing.val == null) && droppedLine.val !== "" && droppedLine.val != null) {
+                        existing.val = droppedLine.val;
+                        if (droppedLine.locked) existing.locked = true;
+                    }
+                    return;
+                }
+                if (index < survivorSlot.lines.length && (!survivorSlot.lines[index] || !survivorSlot.lines[index].stat)) {
+                    survivorSlot.lines[index] = droppedLine;
+                    return;
+                }
                 const emptyIndex = survivorSlot.lines.findIndex((line) => !line || !line.stat);
-                if (emptyIndex === -1) return;
-                survivorSlot.lines[emptyIndex] = droppedLine;
-                keptStats.add(droppedLine.stat);
+                if (emptyIndex !== -1) survivorSlot.lines[emptyIndex] = droppedLine;
             });
         }
     }
