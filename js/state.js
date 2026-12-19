@@ -25,5 +25,6 @@ let state = {
     savedPriorities: {},
     // When true, reload and import replace saved overload priorities with the
     // current database build, including the treasure record when that doll is equipped.
+    // Turning the setting on does not rewrite the roster until the next reload or import.
     autoLoadDbPriorities: false,
 };

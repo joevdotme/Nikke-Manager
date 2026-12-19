@@ -19,6 +19,9 @@ const ctx = {
         setItem(key, value) { this.store[key] = String(value); },
         removeItem(key) { delete this.store[key]; },
     },
+    render() {},
+    renderGear() {},
+    renderOverview() {},
 };
 vm.createContext(ctx);
 
@@ -37,7 +40,14 @@ load("knowledge/nikke-database.js", [
 ]);
 load("js/state.js", []);
 load("js/scraper-import.js", ["dbOverloadToPriorities", "mergeScraperData", "resolveNikkeName"]);
-load("js/firebase.js", ["migrateState", "applyDbPrioritiesToRoster"]);
+load("js/firebase.js", [
+    "migrateState",
+    "applyDbPrioritiesToRoster",
+    "setAutoLoadDbPriorities",
+    "adoptCloudData",
+]);
+load("js/render-nikkes.js", ["updateNikkeDoll"]);
+ctx.renderGearMain = function () {};
 
 let passed = 0;
 const failures = [];
@@ -248,6 +258,125 @@ check("auto-load replaces stale Privaty priorities on reload", () => {
     if (!privaty.priorities.some((p) => p.line === "Ele Dmg" && p.tier === "Ideal")) {
         throw new Error("auto-load did not apply Privaty treasure Ideal lines");
     }
+});
+
+check("enabling auto-load does not rewrite saved priorities immediately", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: custom,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: false,
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    vm.runInContext("setAutoLoadDbPriorities(true);", ctx);
+    eq(vm.runInContext("state.autoLoadDbPriorities", ctx), true, "setting stored");
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "custom list kept until reload");
+});
+
+check("auto-load keeps custom priorities when a doll change leaves the treasure build unchanged", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: custom,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+    };
+    vm.runInContext("state = seed;", ctx);
+    ctx.updateNikkeDoll("privaty1", String(privatyDoll.id));
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "custom list kept");
+});
+
+check("auto-load keeps custom Rouge priorities when switching from R to SR doll", () => {
+    const rDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.rarity === "R" && doll.weapon === "SG" && !doll.treasure);
+    const srDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.rarity === "SR" && doll.weapon === "SG" && !doll.treasure);
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "rouge1",
+            name: "Rouge",
+            doll: { tid: rDoll.id, lv: 0, name: rDoll.name },
+            priorities: custom,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+    };
+    vm.runInContext("state = seed;", ctx);
+    ctx.updateNikkeDoll("rouge1", String(srDoll.id));
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), custom, "custom list kept");
+    eq(vm.runInContext("state.nikkes[0].doll.tid", ctx), srDoll.id, "SR doll equipped");
+});
+
+check("auto-load refreshes priorities when the treasure doll is equipped", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const custom = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "privaty1",
+            name: "Privaty",
+            doll: null,
+            priorities: custom,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+    };
+    vm.runInContext("state = seed;", ctx);
+    ctx.updateNikkeDoll("privaty1", String(privatyDoll.id));
+    const nikke = vm.runInContext("state.nikkes[0]", ctx);
+    eq(nikke.priorities, ctx.dbOverloadToPriorities(nikke), "treasure list applied");
+    if (!nikke.priorities.some((p) => p.line === "Ele Dmg" && p.tier === "Ideal")) {
+        throw new Error("treasure doll change did not apply Privaty treasure Ideal lines");
+    }
+});
+
+check("cloud restore without autoLoadDbPriorities keeps restored priorities", () => {
+    const privatyDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Privaty");
+    const restored = [{ line: "Hit Rate", tier: "Ideal", count: 1, targetTier: 10 }];
+    ctx.seed = {
+        nikkes: [{
+            id: "local1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: [],
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+        autoLoadDbPriorities: true,
+    };
+    ctx.cloud = {
+        nikkes: [{
+            id: "cloud1",
+            name: "Privaty",
+            doll: { tid: privatyDoll.id, lv: 0, name: privatyDoll.name },
+            priorities: restored,
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; adoptCloudData(cloud);", ctx);
+    eq(vm.runInContext("state.autoLoadDbPriorities", ctx), false, "missing cloud flag defaults off");
+    eq(vm.runInContext("state.nikkes[0].id", ctx), "cloud1", "cloud roster adopted");
+    eq(vm.runInContext("state.nikkes[0].priorities", ctx), restored, "restored priorities kept");
 });
 
 check("scraper import of Bay with the treasure doll loads treasure priorities", () => {
