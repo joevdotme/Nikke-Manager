@@ -52,9 +52,28 @@ const NAME_OVERRIDES = {
     "Little Mermaid": "Siren",
 };
 
+// Keyed by the extension's game ID (BlablaLink resource_id; see
+// knowledge/blablalink-nikke-identifiers.json). Newer Nikkes arrive from the
+// extension as "Nikke<id>" because its name table lags.
 const ID_OVERRIDES = {
+    19: "Marian: Queen",
+    34: "Quiry: Blind Rudolph",
+    63: "Belorta: Pumpkin Witch",
+    103: "Laplace: Ultimate Hero",
+    104: "Drake: Great Villain",
+    105: "Maxwell: Ordinary Mechanic",
+    322: "Marciana: Marine Study",
+    404: "Guilty: Mighty Bunny",
+    405: "Sin: Swift Bunny",
+    472: "Scarlet: Goddeath",
+    473: "Rapunzel: Sanctuary",
+    515: "Cinderella: Crystal Wave",
+    522: "Bready: Santa Stollen",
     831: "Rei Ayanami",
     836: "Sakura Suzuhara",
+    870: "Queen (Makoto Niijima)",
+    871: "Yukiko Amagi",
+    872: "Aigis",
 };
 
 function resolveNikkeName(scraperName, gameId) {

@@ -1,0 +1,11 @@
+{
+  "name": "nikke-manager-prydwen-scraper",
+  "private": true,
+  "description": "Dev-only tooling. Not part of the deployed site. Run: npm run diff",
+  "scripts": {
+    "diff": "node diff-roster.js"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}
