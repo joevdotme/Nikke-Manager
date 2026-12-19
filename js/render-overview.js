@@ -16,8 +16,8 @@ const BOSSING_ORDER = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F"];
 const TREASURE_NAMES = new Set(COLLECTION_DOLLS.filter((d) => d.treasure).map((d) => d.treasure));
 
 // Index of a Nikke's bossing tier within BOSSING_ORDER (lower = stronger); 999 if unknown.
-function bossingIdxOf(name) {
-    const db = NIKKE_DB_MAP.get(name);
+function bossingIdxOf(nikkeOrName) {
+    const db = nikkeBuildEntry(nikkeOrName);
     const b = db && db.build ? db.build.bossing : null;
     const i = b ? BOSSING_ORDER.indexOf(b) : -1;
     return i === -1 ? 999 : i;
@@ -25,7 +25,7 @@ function bossingIdxOf(name) {
 
 // Comparator: bossing tier ascending (stronger first), then power descending.
 function bossingPowerCmp(a, b) {
-    const d = bossingIdxOf(a.n.name) - bossingIdxOf(b.n.name);
+    const d = bossingIdxOf(a.n) - bossingIdxOf(b.n);
     if (d) return d;
     return (b.n.power ?? 0) - (a.n.power ?? 0);
 }
@@ -56,7 +56,7 @@ function buildEquipmentView() {
     for (const n of state.nikkes) {
         if (_overviewElement && n.element !== _overviewElement) continue;
         if (!matchesBurstFilter(n)) continue;
-        const db = NIKKE_DB_MAP.get(n.name);
+        const db = nikkeBuildEntry(n);
         const overload = db && db.build && db.build.overload;
 
         // Gather recommended lines from DB or user-entered priorities
@@ -112,7 +112,7 @@ function buildEquipmentView() {
     const prioOrder = { Meta: 0, "Very High": 1, High: 2, Medium: 3, Low: 4, "Very Low": 5, Custom: 6 };
     const classOrder = { Attacker: 0, Supporter: 1, Defender: 2 };
     const burstRank = (name) => {
-        const db = NIKKE_DB_MAP.get(name);
+        const db = nikkeDbEntry(name);
         if (!db) return 1;
         // Burst 3 and All (burst3 true) rank equal to each other; burst 1 and 2 rank lower
         return db.burst3 ? 0 : 1;
@@ -123,14 +123,14 @@ function buildEquipmentView() {
         const pb = prioOrder[b.priority] ?? 6;
         if (pa !== pb) return pa - pb;
         // 2. Bossing tier
-        const bd = bossingIdxOf(a.n.name) - bossingIdxOf(b.n.name);
+        const bd = bossingIdxOf(a.n) - bossingIdxOf(b.n);
         if (bd) return bd;
         // 3. Burst level (3/All first, then 2/1)
         const burstD = burstRank(a.n.name) - burstRank(b.n.name);
         if (burstD) return burstD;
         // 4. Class (Attacker, Supporter, Defender)
-        const dba = NIKKE_DB_MAP.get(a.n.name);
-        const dbb = NIKKE_DB_MAP.get(b.n.name);
+        const dba = nikkeDbEntry(a.n);
+        const dbb = nikkeDbEntry(b.n);
         const ca = classOrder[dba && dba.class] ?? 3;
         const cb = classOrder[dbb && dbb.class] ?? 3;
         if (ca !== cb) return ca - cb;
@@ -166,8 +166,8 @@ function buildEquipmentView() {
 }
 
 // ── Shared row/cell helpers for the Skills / Dolls / Bond overview views ──
-function bossingTierOf(name) {
-    const db = NIKKE_DB_MAP.get(name);
+function bossingTierOf(nikkeOrName) {
+    const db = nikkeBuildEntry(nikkeOrName);
     return (db && db.build && db.build.bossing) || null;
 }
 function ovRowOpen(nikkeId, name) {
@@ -192,7 +192,7 @@ function buildSkillsView() {
     for (const n of state.nikkes) {
         if (_overviewElement && n.element !== _overviewElement) continue;
         if (!matchesBurstFilter(n)) continue;
-        const db = NIKKE_DB_MAP.get(n.name);
+        const db = nikkeBuildEntry(n);
         const pve = db && db.build && db.build.skill && db.build.skill.pve;
         if (!pve) continue;
         const rec = skillTargetVals(pve);
@@ -219,7 +219,7 @@ function buildSkillsView() {
         const pa = skillPrioOrder[a.priority] ?? 5;
         const pb = skillPrioOrder[b.priority] ?? 5;
         if (pa !== pb) return pa - pb;
-        const bd = bossingIdxOf(a.n.name) - bossingIdxOf(b.n.name);
+        const bd = bossingIdxOf(a.n) - bossingIdxOf(b.n);
         if (bd) return bd;
         return (b.n.power ?? 0) - (a.n.power ?? 0);
     });
@@ -253,15 +253,15 @@ function buildDollsView() {
     for (const n of state.nikkes) {
         if (_overviewElement && n.element !== _overviewElement) continue;
         if (!matchesBurstFilter(n)) continue;
-        const db = NIKKE_DB_MAP.get(n.name);
+        const db = nikkeDbEntry(n);
         if (!db) continue;
-        const rawIdx = bossingIdxOf(n.name);
-        const isTreasure = TREASURE_NAMES.has(n.name);
-        const effIdx = isTreasure && rawIdx < 999 ? Math.max(0, rawIdx - 1) : rawIdx;
+        const rawIdx = bossingIdxOf(n);
+        const isTreasure = TREASURE_NAMES.has(treasureBaseName(n.name));
+        const effIdx = isTreasure && !nikkeUsesTreasureBuild(n) && rawIdx < 999 ? Math.max(0, rawIdx - 1) : rawIdx;
         if (effIdx > S_IDX) continue;
         let recDoll, done;
         if (isTreasure) {
-            recDoll = COLLECTION_DOLLS.find((d) => d.treasure === n.name);
+            recDoll = COLLECTION_DOLLS.find((d) => d.treasure === treasureBaseName(n.name));
             done = !!(n.doll && recDoll && n.doll.tid === recDoll.id);
         } else {
             recDoll = COLLECTION_DOLLS.find((d) => d.rarity === "SR" && d.weapon === db.weapon);

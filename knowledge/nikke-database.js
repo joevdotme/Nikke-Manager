@@ -8178,6 +8178,50 @@ const NIKKE_DATABASE = [
 
 const NIKKE_DB_MAP = new Map(NIKKE_DATABASE.map((n) => [n.name, n]));
 
+const TREASURE_NAME_SUFFIX = " (Treasure)";
+
+function treasureBaseName(name) {
+    const text = String(name || "");
+    return text.endsWith(TREASURE_NAME_SUFFIX) ? text.slice(0, -TREASURE_NAME_SUFFIX.length) : text;
+}
+
+function treasureCatalogName(name) {
+    return treasureBaseName(name) + TREASURE_NAME_SUFFIX;
+}
+
+function isTreasureCatalogName(name) {
+    return String(name || "").endsWith(TREASURE_NAME_SUFFIX);
+}
+
+function matchingTreasureDoll(nikke) {
+    if (!nikke || !nikke.doll || nikke.doll.tid == null) return null;
+    const base = treasureBaseName(nikke.name);
+    return COLLECTION_DOLLS.find((doll) => doll.id === nikke.doll.tid && doll.treasure === base) || null;
+}
+
+// Treasure build data applies when the matching treasure doll is equipped.
+// A saved roster name of "Bay (Treasure)" also counts, until migration renames it.
+// treasureBuild covers a migrated treasure name whose doll is not in COLLECTION_DOLLS.
+function nikkeUsesTreasureBuild(nikke) {
+    if (!nikke) return false;
+    if (isTreasureCatalogName(nikke.name)) return true;
+    if (nikke.treasureBuild) return true;
+    return matchingTreasureDoll(nikke) != null;
+}
+
+function nikkeDbEntry(nikkeOrName) {
+    const name = typeof nikkeOrName === "string" ? nikkeOrName : nikkeOrName && nikkeOrName.name;
+    if (!name) return null;
+    return NIKKE_DB_MAP.get(treasureBaseName(name)) || NIKKE_DB_MAP.get(name) || null;
+}
+
+function nikkeBuildEntry(nikkeOrName) {
+    const nikke = typeof nikkeOrName === "string" ? { name: nikkeOrName } : nikkeOrName;
+    const base = nikkeDbEntry(nikke);
+    if (!nikke || !nikkeUsesTreasureBuild(nikke)) return base;
+    return NIKKE_DB_MAP.get(treasureCatalogName(nikke.name)) || base;
+}
+
 // Solo Raid boss data — source: enikk.app/soloraid, scraped 2026-06-29
 // element/weakness follow the NIKKE element chart: Fire<Water<Wind<Fire, Electric<Iron<Electric
 const SOLO_RAID_BOSSES = [

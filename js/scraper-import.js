@@ -88,10 +88,10 @@ function resolveNikkeName(scraperName, gameId) {
     const lower = String(scraperName || "").toLowerCase();
     if (NAME_OVERRIDES_LOWER[lower]) return NAME_OVERRIDES_LOWER[lower];
     const exact = NIKKE_DATABASE.find((n) => n.name === scraperName);
-    if (exact) return exact.name;
+    if (exact) return treasureBaseName(exact.name);
     const ci = NIKKE_DATABASE.find((n) => n.name.toLowerCase() === lower);
-    if (ci) return ci.name;
-    return scraperName;
+    if (ci) return treasureBaseName(ci.name);
+    return treasureBaseName(scraperName);
 }
 
 function blankLine() {
@@ -115,7 +115,7 @@ function mkNikke(name, burst1, burst2, burst3, element, weapon) {
         burst2: burst2 || false,
         burst3: burst3 || false,
         element,
-        weapon: weapon || (NIKKE_DB_MAP.get(name) && NIKKE_DB_MAP.get(name).weapon) || "AR",
+        weapon: weapon || (nikkeDbEntry(name) && nikkeDbEntry(name).weapon) || "AR",
         power: 0,
         limitBreak: 0,
         cores: 0,
@@ -128,8 +128,8 @@ function mkNikke(name, burst1, burst2, burst3, element, weapon) {
     };
 }
 
-function dbOverloadToPriorities(name) {
-    const db = NIKKE_DB_MAP.get(name);
+function dbOverloadToPriorities(nikkeOrName) {
+    const db = nikkeBuildEntry(nikkeOrName);
     const overload = db && db.build && db.build.overload;
     if (!overload) return [];
     const { ideal = [], passable = [] } = overload;
@@ -254,6 +254,7 @@ function mergeScraperData(prev, scraperData) {
         const resolvedName = resolveNikkeName(entry && entry.name, gameId);
         let rec = working.find((n) => n.gameId != null && String(n.gameId) === String(gameId));
         if (!rec) rec = working.find((n) => n.name === resolvedName);
+        if (!rec) rec = working.find((n) => treasureBaseName(n.name) === resolvedName);
         if (!rec) rec = working.find((n) => resolveNikkeName(n.name) === resolvedName);
 
         if (rec && seen.has(rec)) {
@@ -261,13 +262,9 @@ function mergeScraperData(prev, scraperData) {
             continue;
         }
 
-        if (!rec) {
+        const isNew = !rec;
+        if (isNew) {
             rec = mkNikke(resolvedName, false, false, false, "", "");
-            if (savedPriorities[resolvedName]) {
-                rec.priorities = savedPriorities[resolvedName];
-                delete savedPriorities[resolvedName];
-                stats.prioritiesRestored++;
-            }
             stats.added++;
         } else {
             stats.updated++;
@@ -276,14 +273,37 @@ function mergeScraperData(prev, scraperData) {
         rec.gameId = String(gameId);
         rec.name = resolvedName;
 
-        const dbEntry = NIKKE_DB_MAP.get(resolvedName) || null;
+        const dbEntry = nikkeDbEntry(resolvedName);
         applyDbMetadata(rec, dbEntry);
         if (!dbEntry) {
             stats.unrecognized++;
             stats.unrecognizedNames.push(resolvedName);
         }
 
+        const prioritiesWereDefault =
+            Array.isArray(rec.priorities) &&
+            rec.priorities.length > 0 &&
+            (samePriorities(rec.priorities, dbOverloadToPriorities(treasureBaseName(rec.name))) ||
+                samePriorities(rec.priorities, dbOverloadToPriorities(treasureCatalogName(rec.name))));
         applyScrapedFields(rec, entry || {}, cubeLevels);
+
+        let restoredFromStash = false;
+        if (isNew) {
+            const treasureKey = treasureCatalogName(resolvedName);
+            const preferred = nikkeUsesTreasureBuild(rec)
+                ? [treasureKey, resolvedName]
+                : [resolvedName, treasureKey];
+            const stashedName = preferred.find((key) => savedPriorities[key]);
+            if (stashedName) {
+                rec.priorities = savedPriorities[stashedName];
+                delete savedPriorities[stashedName];
+                stats.prioritiesRestored++;
+                restoredFromStash = true;
+            }
+        }
+        if (!restoredFromStash && prioritiesWereDefault) {
+            rec.priorities = dbOverloadToPriorities(rec);
+        }
 
         seen.add(rec);
         nikkes.push(rec);
@@ -299,7 +319,9 @@ function mergeScraperData(prev, scraperData) {
         const custom =
             Array.isArray(n.priorities) &&
             n.priorities.length > 0 &&
-            !samePriorities(n.priorities, dbOverloadToPriorities(n.name));
+            !samePriorities(n.priorities, dbOverloadToPriorities(n)) &&
+            !samePriorities(n.priorities, dbOverloadToPriorities(treasureBaseName(n.name))) &&
+            !samePriorities(n.priorities, dbOverloadToPriorities(treasureCatalogName(n.name)));
         if (custom) {
             savedPriorities[n.name] = n.priorities;
             stats.prioritiesStashed++;

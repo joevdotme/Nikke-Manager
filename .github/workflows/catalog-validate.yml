@@ -22,6 +22,8 @@ jobs:
         run: node scripts/validate-catalog.js --base "origin/${{ github.base_ref }}"
       - name: Import merge gate
         run: node scripts/verify-import-merge.js
+      - name: Treasure build gate
+        run: node scripts/verify-treasure-build.js
       - name: Weapon gate
         run: |
           if git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- knowledge/nikke-database.js | grep -E '^[+-][[:space:]]*weapon:' >/dev/null; then
