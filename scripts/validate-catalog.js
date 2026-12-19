@@ -12,6 +12,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { loadDatabaseSource } = require("./lib/db-file");
+const { NAME_ALIASES } = require("./lib/nikke-aliases");
 
 const root = path.join(__dirname, "..");
 const rel = "knowledge/nikke-database.js";
@@ -49,6 +50,8 @@ function main() {
     for (const prev of base.nikkes) {
         const cur = nextByName.get(prev.name);
         if (!cur) {
+            const canonical = NAME_ALIASES[String(prev.name || "").toLowerCase()];
+            if (canonical && nextByName.has(canonical)) continue;
             errors.push(`Removed Nikke ${prev.name}`);
             continue;
         }

@@ -25,6 +25,7 @@ const os = require("os");
 const crypto = require("crypto");
 const path = require("path");
 const { loadDatabaseSource, replaceWeapon, replaceBosses, appendNikkes } = require("./lib/db-file");
+const { canonicalNikkeName } = require("./lib/nikke-aliases");
 const { ATTRIBUTION, matchPlayableWeapons } = require("./lib/fandom-weapon");
 const {
     fetchGameCatalog,
@@ -110,7 +111,8 @@ async function updateGame(db, state, sections) {
         let nextId = db.nikkes.reduce((max, n) => Math.max(max, n.id || 0), 0);
         const additions = [];
         for (const character of catalog.characters) {
-            if (known.has(character.name.toLowerCase())) continue;
+            const canonical = canonicalNikkeName(character.name, character.resourceId);
+            if (known.has(String(canonical).toLowerCase()) || known.has(character.name.toLowerCase())) continue;
             let id = character.resourceId;
             if (id == null || usedIds.has(id)) {
                 do {
