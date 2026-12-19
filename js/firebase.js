@@ -346,6 +346,55 @@ function filledGearLineCount(nikke) {
     return count;
 }
 
+function slotFilledLineCount(slot) {
+    let count = 0;
+    for (const line of (slot && slot.lines) || []) {
+        if (line && line.stat) count += 1;
+    }
+    return count;
+}
+
+function prioritiesAreDefault(nikke) {
+    if (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) return true;
+    if (typeof dbOverloadToPriorities !== "function" || typeof samePriorities !== "function") return false;
+    return samePriorities(nikke.priorities, dbOverloadToPriorities(nikke.name));
+}
+
+function mergeCrossoverRecord(survivor, dropped) {
+    if (!survivor.gameId && dropped.gameId) survivor.gameId = dropped.gameId;
+    for (const field of ["power", "bond", "limitBreak", "cores"]) {
+        if (!survivor[field] && dropped[field]) survivor[field] = dropped[field];
+    }
+    for (const field of ["skill1", "skill2", "skill3"]) {
+        if ((survivor[field] == null || survivor[field] === 1) && dropped[field] > 1) {
+            survivor[field] = dropped[field];
+        }
+    }
+    if (!survivor.cube && dropped.cube) survivor.cube = dropped.cube;
+    if (!survivor.doll && dropped.doll) survivor.doll = dropped.doll;
+    if (prioritiesAreDefault(survivor) && Array.isArray(dropped.priorities) && dropped.priorities.length) {
+        survivor.priorities = dropped.priorities;
+    }
+    if (dropped.gear && typeof dropped.gear === "object") {
+        if (!survivor.gear || typeof survivor.gear !== "object") survivor.gear = {};
+        for (const [slotName, droppedSlot] of Object.entries(dropped.gear)) {
+            if (slotFilledLineCount(survivor.gear[slotName]) === 0 && slotFilledLineCount(droppedSlot) > 0) {
+                survivor.gear[slotName] = droppedSlot;
+            }
+        }
+    }
+}
+
+function resolveRemappedId(id, idRemap) {
+    const seen = new Set();
+    let current = id;
+    while (current != null && idRemap[current] && !seen.has(current)) {
+        seen.add(current);
+        current = idRemap[current];
+    }
+    return current;
+}
+
 function migrateCrossoverRosterNames() {
     const idRemap = {};
     const keptByName = new Map();
@@ -369,12 +418,16 @@ function migrateCrossoverRosterNames() {
             continue;
         }
         const keepIncoming = filledGearLineCount(nikke) > filledGearLineCount(existing);
+        const survivor = keepIncoming ? nikke : existing;
+        const dropped = keepIncoming ? existing : nikke;
+        mergeCrossoverRecord(survivor, dropped);
+        idRemap[dropped.id] = survivor.id;
+        for (const [fromId, toId] of Object.entries(idRemap)) {
+            if (toId === dropped.id) idRemap[fromId] = survivor.id;
+        }
         if (keepIncoming) {
-            idRemap[existing.id] = nikke.id;
             next[next.indexOf(existing)] = nikke;
             keptByName.set(nikke.name, nikke);
-        } else {
-            idRemap[nikke.id] = existing.id;
         }
     }
     state.nikkes = next;
@@ -388,16 +441,23 @@ function migrateCrossoverRosterNames() {
 
     if (Object.keys(idRemap).length) {
         (state.teamRaids || []).forEach((raid) => {
-            const seen = new Set();
+            const seenOnTeam = new Set();
             raid.entries = (raid.entries || []).filter((entry) => {
-                if (idRemap[entry.nikkeId]) entry.nikkeId = idRemap[entry.nikkeId];
-                if (seen.has(entry.nikkeId)) return false;
-                seen.add(entry.nikkeId);
+                entry.nikkeId = resolveRemappedId(entry.nikkeId, idRemap);
+                const key = `${entry.team || 0}:${entry.nikkeId}`;
+                if (seenOnTeam.has(key)) return false;
+                seenOnTeam.add(key);
                 return true;
             });
         });
-        if (idRemap[state.selGear]) state.selGear = idRemap[state.selGear];
-        if (idRemap[state.selPrio]) state.selPrio = idRemap[state.selPrio];
+        state.selGear = resolveRemappedId(state.selGear, idRemap);
+        state.selPrio = resolveRemappedId(state.selPrio, idRemap);
+        try {
+            const lastGear = localStorage.getItem("nikke_selGear");
+            const lastPrio = localStorage.getItem("nikke_selPrio");
+            if (lastGear) localStorage.setItem("nikke_selGear", resolveRemappedId(lastGear, idRemap));
+            if (lastPrio) localStorage.setItem("nikke_selPrio", resolveRemappedId(lastPrio, idRemap));
+        } catch (e) {}
     }
 }
 
