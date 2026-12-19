@@ -332,9 +332,7 @@ async function pullCloudData() {
         )
     )
         return;
-    Object.assign(state, cloudData);
-    delete state._updatedAt;
-    migrateState();
+    adoptCloudData(cloudData);
     state.selGear = state.nikkes.length ? state.nikkes[0].id : null;
     try {
         localStorage.setItem("nikke_v8", JSON.stringify(state));

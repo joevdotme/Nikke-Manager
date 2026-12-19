@@ -1605,6 +1605,7 @@ function updateNikkeCube(nid, tid) {
 function updateNikkeDoll(nid, tid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
+    const previousBuild = nikkeBuildEntry(n);
     const previousDefaults =
         typeof dbOverloadToPriorities === "function" ? dbOverloadToPriorities(n) : [];
     const prioritiesWereDefault =
@@ -1622,9 +1623,10 @@ function updateNikkeDoll(nid, tid) {
         };
     }
     if (matchingTreasureDoll(n)) delete n.treasureBuild;
+    const buildChanged = nikkeBuildEntry(n) !== previousBuild;
     if (
         typeof dbOverloadToPriorities === "function" &&
-        (state.autoLoadDbPriorities || prioritiesWereDefault)
+        (prioritiesWereDefault || (state.autoLoadDbPriorities && buildChanged))
     ) {
         n.priorities = dbOverloadToPriorities(n);
     }

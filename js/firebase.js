@@ -97,6 +97,13 @@ async function uploadLocalToCloud() {
     }
 }
 
+function adoptCloudData(cloudData) {
+    Object.assign(state, cloudData);
+    state.autoLoadDbPriorities = !!cloudData.autoLoadDbPriorities;
+    delete state._updatedAt;
+    migrateState();
+}
+
 // Auth state change handler.
 // NOTE: this callback calls render(), which is defined in app.js — a script that
 // loads *after* this file. Firebase can restore a persisted session and fire this
@@ -119,9 +126,7 @@ async function onAuthChanged(user) {
                         `OK = Use cloud data\nCancel = Keep local data (will overwrite cloud)`,
                 );
                 if (useCloud) {
-                    Object.assign(state, cloudData);
-                    delete state._updatedAt;
-                    migrateState();
+                    adoptCloudData(cloudData);
                     {
                         const _lastG = localStorage.getItem("nikke_selGear");
                         const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -139,9 +144,7 @@ async function onAuthChanged(user) {
                 }
             } else if (state.nikkes.length === 0) {
                 // No local data — use cloud (this is the normal post-sign-out re-sign-in path)
-                Object.assign(state, cloudData);
-                delete state._updatedAt;
-                migrateState();
+                adoptCloudData(cloudData);
                 {
                     const _lastG = localStorage.getItem("nikke_selGear");
                     const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -165,9 +168,7 @@ async function onAuthChanged(user) {
                 const localTime = state._localUpdatedAt || 0;
                 if (cloudTime > localTime) {
                     // Cloud is newer — use cloud data
-                    Object.assign(state, cloudData);
-                    delete state._updatedAt;
-                    migrateState();
+                    adoptCloudData(cloudData);
                     {
                         const _lastG = localStorage.getItem("nikke_selGear");
                         const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -851,7 +852,6 @@ function loadAllDbPriorities() {
 
 function setAutoLoadDbPriorities(enabled) {
     state.autoLoadDbPriorities = !!enabled;
-    if (state.autoLoadDbPriorities) applyDbPrioritiesToRoster();
     save();
     render();
 }
