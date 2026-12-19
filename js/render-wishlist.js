@@ -13,7 +13,7 @@ function renderWishlist() {
     // so LB is promoted to the front of the sort order below.
     let ssrLb3Count = 0;
     for (const n of state.nikkes ?? []) {
-        const dbEntry = NIKKE_DB_MAP.get(n.name);
+        const dbEntry = nikkeDbEntry(n);
         if (dbEntry?.rarity === "SSR" && (n.limitBreak ?? 0) >= 3) ssrLb3Count++;
     }
     const prioritizeLb = ssrLb3Count < 5;
@@ -21,6 +21,7 @@ function renderWishlist() {
     const pools = { Elysion: [], Missilis: [], Tetra: [], "Pilgrim/Over-spec": [] };
 
     for (const db of NIKKE_DATABASE) {
+        if (isTreasureCatalogName(db.name)) continue;
         if (db.rarity !== "SSR") continue;
         if (db.manufacturer === "Abnormal") continue;
         if (db.seasonal) continue;
@@ -32,7 +33,8 @@ function renderWishlist() {
 
         if (cores >= 7) continue;
 
-        const bossing = db.build?.bossing ?? null;
+        const build = roster ? nikkeBuildEntry(roster) : db;
+        const bossing = build?.build?.bossing ?? db.build?.bossing ?? null;
         const isTreasure = TREASURE_NAMES.has(db.name);
 
         let rawIdx = bossing ? BOSSING_ORDER.indexOf(bossing) : 999;

@@ -115,12 +115,12 @@ function nikkePassesGearFilters(n) {
     }
     if (
         state.gearManufacturerFilter &&
-        (NIKKE_DB_MAP.get(n.name) || {}).manufacturer !== state.gearManufacturerFilter
+        (nikkeDbEntry(n) || {}).manufacturer !== state.gearManufacturerFilter
     )
         return false;
     if (
         state.gearWeaponFilter &&
-        (n.weapon || (NIKKE_DB_MAP.get(n.name) || {}).weapon) !== state.gearWeaponFilter
+        (n.weapon || (nikkeDbEntry(n) || {}).weapon) !== state.gearWeaponFilter
     )
         return false;
     return true;
@@ -532,7 +532,7 @@ function renderGearAddList() {
     const list = document.getElementById("gear-nn-list");
     if (!list) return;
     const addedNames = new Set(state.nikkes.map((n) => n.name));
-    const available = NIKKE_DATABASE.filter((n) => !addedNames.has(n.name));
+    const available = NIKKE_DATABASE.filter((n) => !isTreasureCatalogName(n.name) && !addedNames.has(n.name));
     list.innerHTML =
         available
             .map((n) => {
@@ -881,7 +881,7 @@ ${tierOpts}
     }).join("");
 
     // Editable Nikke stats: Power / Bond / Limit Break / Cores / Cube / Doll
-    const db = NIKKE_DB_MAP.get(nikke.name) || {};
+    const db = nikkeBuildEntry(nikke) || nikkeDbEntry(nikke) || {};
     const bondMax = bondMaxFor(nikke) ?? 0;
     const skillRec = db.build && db.build.skill && db.build.skill.pve ? skillTargetVals(db.build.skill.pve) : null;
     // Current-vs-target colour (skills, bond): green once current ≥ target, yellow while below.
@@ -920,7 +920,7 @@ ${tierOpts}
     const isTreasureDoll = equippedDollDb != null && equippedDollDb.treasure != null;
     const dollCandidates = COLLECTION_DOLLS.filter((d) => {
         if (nikke.doll && nikke.doll.tid === d.id) return true;
-        if (d.treasure != null) return d.treasure === nikke.name;
+        if (d.treasure != null) return d.treasure === treasureBaseName(nikke.name);
         return d.weapon === db.weapon;
     });
     const dollOpts = dollCandidates
@@ -1056,7 +1056,7 @@ ${tierOpts}
 // Only Pilgrim / over-spec Nikkes reach 40 at LB3; everyone else caps at 30.
 // R Nikkes have no bond (returns null).
 function bondMaxFor(n) {
-    const db = NIKKE_DB_MAP.get(n.name) || {};
+    const db = nikkeDbEntry(n) || {};
     if (db.rarity === "R") return null;
     const lb = n.limitBreak != null ? n.limitBreak : 0;
     const base = (lb + 1) * 10;
@@ -1064,7 +1064,7 @@ function bondMaxFor(n) {
     return Math.min(base, elevated ? 40 : 30);
 }
 function getNikkeStatMax(n, field) {
-    const db = NIKKE_DB_MAP.get(n.name) || {};
+    const db = nikkeDbEntry(n) || {};
     if (field === "bond") return bondMaxFor(n) ?? 0;
     if (field === "limitBreak") return db.rarity === "SSR" ? 3 : db.rarity === "SR" ? 2 : 0;
     if (field === "cores") return db.rarity === "SSR" ? 7 : 0;
@@ -1168,7 +1168,7 @@ function fieldChipOptions(s) {
     const n = state.nikkes.find((x) => x.id === s.nid);
     if (!n) return [];
     if (s.optType === "cube") {
-        const db = NIKKE_DB_MAP.get(n.name) || {};
+        const db = nikkeBuildEntry(n) || {};
         const recCubes = (db.build && db.build.cube && db.build.cube.pve) || [];
         const tracked = new Set(
             Object.keys(state.cubeLevels ?? {}).filter((tid) => (state.cubeLevels ?? {})[tid] != null),
@@ -1190,10 +1190,11 @@ function fieldChipOptions(s) {
         return opts;
     }
     if (s.optType === "doll") {
-        const db = NIKKE_DB_MAP.get(n.name) || {};
+        const db = nikkeDbEntry(n) || {};
+        const baseName = treasureBaseName(n.name);
         const cands = COLLECTION_DOLLS.filter((d) => {
             if (n.doll && n.doll.tid === d.id) return true;
-            if (d.treasure != null) return d.treasure === n.name;
+            if (d.treasure != null) return d.treasure === baseName;
             return d.weapon === db.weapon;
         });
         const opts = [{ value: "", label: "None", selected: !n.doll }];
@@ -1279,7 +1280,7 @@ function renderFieldPopover() {
         const raw = n && n[s.field] != null ? n[s.field] : "";
         bodyHtml = `<div class="field-text-edit"><input class="stepper-input field-text-input" type="text" inputmode="numeric" value="${raw}" onchange="fieldPopoverText(this.value)"/></div>`;
     } else if (s.editor === "skills") {
-        const db = n ? NIKKE_DB_MAP.get(n.name) || {} : {};
+        const db = n ? nikkeBuildEntry(n) || {} : {};
         const rec = db.build && db.build.skill && db.build.skill.pve ? skillTargetVals(db.build.skill.pve) : null;
         const scol = (cur, tgt) => (tgt == null ? null : (cur ?? 0) >= tgt ? "#4ade80" : "#fcd34d");
         const row = (i, field, tgt) => {
@@ -1604,6 +1605,12 @@ function updateNikkeCube(nid, tid) {
 function updateNikkeDoll(nid, tid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
+    const previousDefaults =
+        typeof dbOverloadToPriorities === "function" ? dbOverloadToPriorities(n) : [];
+    const prioritiesWereDefault =
+        !Array.isArray(n.priorities) ||
+        n.priorities.length === 0 ||
+        (typeof samePriorities === "function" && samePriorities(n.priorities, previousDefaults));
     if (!tid) {
         n.doll = null;
     } else {
@@ -1613,6 +1620,10 @@ function updateNikkeDoll(nid, tid) {
             lv: n.doll && n.doll.lv != null ? n.doll.lv : 0,
             name: COLLECTION_DOLLS.find((d) => d.id === tnum)?.name ?? null,
         };
+    }
+    if (matchingTreasureDoll(n)) delete n.treasureBuild;
+    if (prioritiesWereDefault && typeof dbOverloadToPriorities === "function") {
+        n.priorities = dbOverloadToPriorities(n);
     }
     save();
     renderGearMain(n);
@@ -1717,7 +1728,7 @@ function toggleLock(nid, slot, i) {
 // ============================================================
 
 function renderDamageCalcPanel(nikke, totals) {
-    const db = NIKKE_DB_MAP.get(nikke.name) || {};
+    const db = nikkeDbEntry(nikke) || {};
     const weapon = nikke.weapon || db.weapon || "AR";
     const isChargeWeapon = weapon === "SR" || weapon === "RL";
     const hasElement = state.elementalBoss;

@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+/**
+ * Treasure build selection and roster migration.
+ *
+ *   node scripts/verify-treasure-build.js
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.join(__dirname, "..");
+const ctx = {
+    console,
+    window: { addEventListener() {}, NIKKE_FEATURES: {} },
+    document: { getElementById() { return null; }, body: { appendChild() {}, removeChild() {} } },
+    localStorage: {
+        store: {},
+        getItem(key) { return this.store[key] ?? null; },
+        setItem(key, value) { this.store[key] = String(value); },
+        removeItem(key) { delete this.store[key]; },
+    },
+};
+vm.createContext(ctx);
+
+function load(rel, names) {
+    const src = fs.readFileSync(path.join(root, rel), "utf8");
+    const exports = names.map((name) => `this.${name} = ${name};`).join("\n");
+    vm.runInContext(src + "\n" + exports, ctx, { filename: rel });
+}
+
+load("knowledge/nikke-database.js", [
+    "NIKKE_DB_MAP",
+    "COLLECTION_DOLLS",
+    "nikkeBuildEntry",
+    "nikkeUsesTreasureBuild",
+    "treasureBaseName",
+]);
+load("js/state.js", []);
+load("js/scraper-import.js", ["dbOverloadToPriorities", "mergeScraperData", "resolveNikkeName"]);
+load("js/firebase.js", ["migrateState"]);
+
+let passed = 0;
+const failures = [];
+function check(name, fn) {
+    try {
+        fn();
+        passed++;
+    } catch (err) {
+        failures.push(`${name}: ${err.message}`);
+    }
+}
+function eq(actual, expected, label) {
+    const a = JSON.stringify(actual);
+    const e = JSON.stringify(expected);
+    if (a !== e) throw new Error(`${label}: expected ${e}, got ${a}`);
+}
+
+const bayDoll = ctx.COLLECTION_DOLLS.find((doll) => doll.treasure === "Bay");
+
+check("Bay without the treasure doll uses the base build", () => {
+    const bay = { name: "Bay", doll: null };
+    eq(ctx.nikkeUsesTreasureBuild(bay), false, "treasure flag");
+    eq(ctx.nikkeBuildEntry(bay).build.bossing, "S", "bossing");
+    eq(ctx.nikkeBuildEntry(bay).build.overload.priority, "Low", "overload");
+});
+
+check("Bay with the treasure doll uses the treasure build", () => {
+    const bay = { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } };
+    eq(ctx.nikkeUsesTreasureBuild(bay), true, "treasure flag");
+    eq(ctx.nikkeBuildEntry(bay).name, "Bay (Treasure)", "record");
+    eq(ctx.nikkeBuildEntry(bay).build.bossing, "SS", "bossing");
+    eq(ctx.nikkeBuildEntry(bay).build.skill.priority, "Medium", "skill priority");
+});
+
+check("a saved Bay (Treasure) name resolves to the treasure build", () => {
+    eq(ctx.resolveNikkeName("Bay (Treasure)"), "Bay", "resolved name");
+    eq(ctx.nikkeBuildEntry("Bay (Treasure)").build.bossing, "SS", "bossing");
+});
+
+check("migration renames Bay (Treasure), equips the doll, and keeps treasure priorities", () => {
+    ctx.seed = {
+        nikkes: [{
+            id: "bay1",
+            name: "Bay (Treasure)",
+            priorities: ctx.dbOverloadToPriorities("Bay (Treasure)"),
+            gear: {},
+        }],
+        savedPriorities: {},
+        teamRaids: [],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    const bay = vm.runInContext("state.nikkes[0]", ctx);
+    eq(bay.name, "Bay", "name");
+    eq(bay.doll && bay.doll.tid, bayDoll.id, "doll");
+    eq(ctx.nikkeBuildEntry(bay).build.bossing, "SS", "bossing");
+    eq(bay.priorities, ctx.dbOverloadToPriorities(bay), "priorities");
+});
+
+check("migration merges Bay and Bay (Treasure) into one roster Nikke", () => {
+    ctx.seed = {
+        nikkes: [
+            { id: "base", name: "Bay", gear: { Helmet: { lines: [{ stat: "ATK", val: "10", locked: false }] } } },
+            { id: "tre", name: "Bay (Treasure)", gear: {} },
+        ],
+        savedPriorities: { "Bay (Treasure)": [{ line: "ATK", tier: "Ideal", count: 1, targetTier: 10 }] },
+        teamRaids: [{ id: "r1", mode: "solo", entries: [{ nikkeId: "tre" }] }],
+    };
+    vm.runInContext("state = seed; migrateState();", ctx);
+    const nikkes = vm.runInContext("state.nikkes", ctx);
+    eq(nikkes.length, 1, "roster size");
+    eq(nikkes[0].name, "Bay", "name");
+    eq(nikkes[0].doll && nikkes[0].doll.tid, bayDoll.id, "doll");
+    eq(vm.runInContext("state.teamRaids[0].entries[0].nikkeId", ctx), nikkes[0].id, "team id");
+});
+
+check("scraper import of Bay with the treasure doll loads treasure priorities", () => {
+    const out = ctx.mergeScraperData(
+        { nikkes: [], savedPriorities: {}, cubeLevels: {} },
+        { 550: { name: "Bay", doll: { tid: bayDoll.id, lv: 0 } } },
+    );
+    eq(out.nikkes[0].name, "Bay", "name");
+    eq(ctx.nikkeBuildEntry(out.nikkes[0]).build.overload.priority, "Medium", "overload");
+    eq(out.nikkes[0].priorities, ctx.dbOverloadToPriorities(out.nikkes[0]), "priorities");
+});
+
+if (failures.length) {
+    console.error(failures.join("\n"));
+    console.error(`${passed} passed, ${failures.length} failed`);
+    process.exit(1);
+}
+console.log(`${passed} passed, 0 failed`);

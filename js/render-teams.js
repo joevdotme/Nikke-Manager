@@ -42,7 +42,7 @@ function tribeRosterName(key) {
 // of that manufacturer (its overspec units already qualify). The Pilgrim/Overspec
 // tower additionally admits Pilgrims and any overspec Nikke.
 function nikkeEligibleForTower(nikke, tower) {
-    const db = NIKKE_DB_MAP.get(nikke.name) || {};
+    const db = nikkeDbEntry(nikke) || {};
     if (tower === "PilgrimOverspec") return db.manufacturer === "Pilgrim" || db.overspec === true;
     return db.manufacturer === tower;
 }
@@ -994,7 +994,7 @@ function _teamWarningsHtml(raid, tnum, members) {
         // raises that stage's required count by 1. Viper only re-enters once her
         // SSR treasure ("First Phone and Phone Book") is equipped.
         const isReEnter = (n) => {
-            const db = NIKKE_DB_MAP.get(n.name) || {};
+            const db = nikkeDbEntry(n) || {};
             if (!db.burstReEnter) return false;
             if (n.name === "Viper") {
                 const doll = n.doll ? COLLECTION_DOLLS.find((d) => d.id === n.doll.tid) : null;
@@ -1234,12 +1234,12 @@ function nikkePassesTeamPickerFilters(n) {
     }
     if (
         _teamPickerManufacturerFilter &&
-        (NIKKE_DB_MAP.get(n.name) || {}).manufacturer !== _teamPickerManufacturerFilter
+        (nikkeDbEntry(n) || {}).manufacturer !== _teamPickerManufacturerFilter
     )
         return false;
     if (
         _teamPickerWeaponFilter &&
-        (n.weapon || (NIKKE_DB_MAP.get(n.name) || {}).weapon) !== _teamPickerWeaponFilter
+        (n.weapon || (nikkeDbEntry(n) || {}).weapon) !== _teamPickerWeaponFilter
     )
         return false;
     return true;
@@ -1931,7 +1931,7 @@ function getTeamRaidGaps(n) {
     // Skills. Targets follow the Rec/Max toggle (state.skillTarget) via the shared
     // skillTargetVals helper, so this tab matches the Nikkes/Overview screens.
     const skillGaps = [];
-    const db = NIKKE_DB_MAP.get(n.name);
+    const db = nikkeBuildEntry(n) || nikkeDbEntry(n);
     const skillTgt = db && db.build && db.build.skill && db.build.skill.pve ? skillTargetVals(db.build.skill.pve) : null;
     if (skillTgt) {
         const cur = [n.skill1 ?? 0, n.skill2 ?? 0, n.skill3 ?? 0];
@@ -1949,7 +1949,7 @@ function getTeamRaidGaps(n) {
     if (db) {
         const isTreasure = TREASURE_NAMES.has(n.name);
         if (isTreasure) {
-            const recDoll = COLLECTION_DOLLS.find((d) => d.treasure === n.name);
+            const recDoll = COLLECTION_DOLLS.find((d) => d.treasure === treasureBaseName(n.name));
             const done = !!(n.doll && recDoll && n.doll.tid === recDoll.id);
             if (!done && recDoll) {
                 dollGap = true;

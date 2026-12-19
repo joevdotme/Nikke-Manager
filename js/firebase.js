@@ -349,7 +349,11 @@ function filledGearLineCount(nikke) {
 function prioritiesAreDefault(nikke) {
     if (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) return true;
     if (typeof dbOverloadToPriorities !== "function" || typeof samePriorities !== "function") return false;
-    return samePriorities(nikke.priorities, dbOverloadToPriorities(nikke.name));
+    return (
+        samePriorities(nikke.priorities, dbOverloadToPriorities(nikke)) ||
+        samePriorities(nikke.priorities, dbOverloadToPriorities(treasureBaseName(nikke.name))) ||
+        samePriorities(nikke.priorities, dbOverloadToPriorities(treasureCatalogName(nikke.name)))
+    );
 }
 
 function mergeCrossoverRecord(survivor, dropped) {
@@ -428,6 +432,97 @@ function resolveRemappedId(id, idRemap) {
     return current;
 }
 
+function treasureDollRecord(baseName) {
+    return COLLECTION_DOLLS.find((doll) => doll.treasure === baseName) || null;
+}
+
+function equipTreasureDoll(nikke, baseName) {
+    const doll = treasureDollRecord(baseName);
+    if (!doll) {
+        nikke.treasureBuild = true;
+        return;
+    }
+    nikke.doll = { tid: doll.id, lv: nikke.doll && nikke.doll.lv != null ? nikke.doll.lv : 0, name: doll.name };
+    delete nikke.treasureBuild;
+}
+
+// Saved rosters that stored "Bay (Treasure)" become the base Nikke with the
+// treasure doll equipped, so recommendations stay on the treasure record.
+function migrateTreasureRosterNames() {
+    const idRemap = {};
+    const keptByName = new Map();
+    const next = [];
+    for (const nikke of state.nikkes) {
+        const treasureName = isTreasureCatalogName(nikke.name);
+        const baseName = treasureBaseName(nikke.name);
+        if (treasureName && NIKKE_DB_MAP.has(baseName)) {
+            nikke.name = baseName;
+            delete nikke.unrecognized;
+            equipTreasureDoll(nikke, baseName);
+            if (prioritiesAreDefault(nikke) && typeof dbOverloadToPriorities === "function") {
+                nikke.priorities = dbOverloadToPriorities(nikke);
+            }
+        }
+        const existing = keptByName.get(nikke.name);
+        if (!existing) {
+            keptByName.set(nikke.name, nikke);
+            next.push(nikke);
+            continue;
+        }
+        const keepIncoming = filledGearLineCount(nikke) > filledGearLineCount(existing);
+        const survivor = keepIncoming ? nikke : existing;
+        const dropped = keepIncoming ? existing : nikke;
+        const treasureEquipped = matchingTreasureDoll(survivor) || matchingTreasureDoll(dropped) || survivor.treasureBuild || dropped.treasureBuild;
+        mergeCrossoverRecord(survivor, dropped);
+        if (treasureEquipped) equipTreasureDoll(survivor, treasureBaseName(survivor.name));
+        if (prioritiesAreDefault(survivor) && typeof dbOverloadToPriorities === "function") {
+            survivor.priorities = dbOverloadToPriorities(survivor);
+        }
+        if (dropped.id !== survivor.id) {
+            idRemap[dropped.id] = survivor.id;
+            for (const [fromId, toId] of Object.entries(idRemap)) {
+                if (toId === dropped.id) idRemap[fromId] = survivor.id;
+            }
+        }
+        if (keepIncoming) {
+            next[next.indexOf(existing)] = nikke;
+            keptByName.set(nikke.name, nikke);
+        }
+    }
+    state.nikkes = next;
+
+    if (state.savedPriorities) {
+        for (const name of Object.keys(state.savedPriorities)) {
+            if (!isTreasureCatalogName(name)) continue;
+            const baseName = treasureBaseName(name);
+            if (!state.savedPriorities[baseName]) state.savedPriorities[baseName] = state.savedPriorities[name];
+            delete state.savedPriorities[name];
+        }
+    }
+
+    if (Object.keys(idRemap).length) {
+        (state.teamRaids || []).forEach((raid) => {
+            const sharesAcrossTeams = raid && (raid.mode === "campaign" || raid.mode === "tribe");
+            const seen = new Set();
+            raid.entries = (raid.entries || []).filter((entry) => {
+                entry.nikkeId = resolveRemappedId(entry.nikkeId, idRemap);
+                const key = sharesAcrossTeams ? `${entry.team || 0}:${entry.nikkeId}` : entry.nikkeId;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        });
+        state.selGear = resolveRemappedId(state.selGear, idRemap);
+        state.selPrio = resolveRemappedId(state.selPrio, idRemap);
+        try {
+            const lastGear = localStorage.getItem("nikke_selGear");
+            const lastPrio = localStorage.getItem("nikke_selPrio");
+            if (lastGear) localStorage.setItem("nikke_selGear", resolveRemappedId(lastGear, idRemap));
+            if (lastPrio) localStorage.setItem("nikke_selPrio", resolveRemappedId(lastPrio, idRemap));
+        } catch (e) {}
+    }
+}
+
 function migrateCrossoverRosterNames() {
     const idRemap = {};
     const keptByName = new Map();
@@ -503,6 +598,7 @@ function migrateState() {
     if (!state.cubeLevels) state.cubeLevels = {};
     if (!state.savedPriorities) state.savedPriorities = {};
     migrateCrossoverRosterNames();
+    migrateTreasureRosterNames();
     state.elementalBoss = true;
     if (state.gearElementFilter === undefined) state.gearElementFilter = "";
     if (state.gearBurstFilter === undefined) state.gearBurstFilter = "";
@@ -549,7 +645,7 @@ function migrateState() {
             n.burst2 = dbEntry ? dbEntry.burst2 || false : false;
             n.burst3 = dbEntry ? dbEntry.burst3 || false : true;
         }
-        if (!n.priorities) n.priorities = dbOverloadToPriorities(n.name);
+        if (!n.priorities) n.priorities = dbOverloadToPriorities(n);
         if (!Array.isArray(n.priorities)) n.priorities = [];
         n.priorities.forEach((p) => {
             if (!p.targetTier) p.targetTier = 11;
@@ -623,7 +719,7 @@ function migrateState() {
         // Leave unrecognized (not-in-database) Nikkes' weapon genuinely unknown
         // rather than backfilling a guessed "AR" default.
         if (!n.weapon && !n.unrecognized) {
-            n.weapon = (NIKKE_DB_MAP.get(n.name) && NIKKE_DB_MAP.get(n.name).weapon) || "AR";
+            n.weapon = (nikkeDbEntry(n) && nikkeDbEntry(n).weapon) || "AR";
         }
     });
 }
@@ -696,7 +792,7 @@ function importData(event) {
 function loadDbPriorities(nid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
-    n.priorities = dbOverloadToPriorities(n.name);
+    n.priorities = dbOverloadToPriorities(n);
     save();
     renderGear();
     renderOverview();
@@ -706,7 +802,7 @@ function loadAllDbPriorities() {
     if (!confirm("This will overwrite priorities for all Nikkes that have database recommendations. Continue?")) return;
     let count = 0;
     for (const n of state.nikkes) {
-        const prios = dbOverloadToPriorities(n.name);
+        const prios = dbOverloadToPriorities(n);
         if (prios.length > 0) {
             n.priorities = prios;
             count++;
