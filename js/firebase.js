@@ -380,10 +380,15 @@ function mergeCrossoverRecord(survivor, dropped) {
             if (!survivorSlot.tier && droppedSlot.tier) survivorSlot.tier = droppedSlot.tier;
             if (!Array.isArray(survivorSlot.lines)) survivorSlot.lines = [];
             const droppedLines = Array.isArray(droppedSlot.lines) ? droppedSlot.lines : [];
-            droppedLines.forEach((droppedLine, index) => {
-                if (!droppedLine || !droppedLine.stat) return;
-                const survivorLine = survivorSlot.lines[index];
-                if (!survivorLine || !survivorLine.stat) survivorSlot.lines[index] = droppedLine;
+            const keptStats = new Set(
+                survivorSlot.lines.filter((line) => line && line.stat).map((line) => line.stat),
+            );
+            droppedLines.forEach((droppedLine) => {
+                if (!droppedLine || !droppedLine.stat || keptStats.has(droppedLine.stat)) return;
+                const emptyIndex = survivorSlot.lines.findIndex((line) => !line || !line.stat);
+                if (emptyIndex === -1) return;
+                survivorSlot.lines[emptyIndex] = droppedLine;
+                keptStats.add(droppedLine.stat);
             });
         }
     }
