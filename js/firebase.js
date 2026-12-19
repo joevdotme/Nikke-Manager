@@ -461,6 +461,22 @@ function exportData() {
     URL.revokeObjectURL(url);
 }
 
+function isScraperEquipFile(imported) {
+    if (!imported || typeof imported !== "object" || Array.isArray(imported) || Array.isArray(imported.nikkes)) {
+        return false;
+    }
+    const entries = Object.values(imported);
+    if (!entries.length) return false;
+    return entries.every(
+        (entry) =>
+            entry &&
+            typeof entry === "object" &&
+            !Array.isArray(entry) &&
+            typeof entry.name === "string" &&
+            entry.name.length > 0,
+    );
+}
+
 function importData(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -468,6 +484,10 @@ function importData(event) {
     reader.onload = function (e) {
         try {
             const imported = JSON.parse(e.target.result);
+            if (isScraperEquipFile(imported)) {
+                _applyScraperImport(imported);
+                return;
+            }
             if (!imported.nikkes || !Array.isArray(imported.nikkes)) {
                 alert("Invalid backup file — missing nikkes array.");
                 return;
