@@ -899,7 +899,9 @@ function selectedPriorityConflictIds() {
 }
 
 function loadPriorityConflicts(ids) {
-    const wanted = new Set(ids && ids.length ? ids : listPriorityConflicts().map((c) => c.id));
+    const targetIds = Array.isArray(ids) ? ids : listPriorityConflicts().map((c) => c.id);
+    if (!targetIds.length) return 0;
+    const wanted = new Set(targetIds);
     let count = 0;
     for (const n of state.nikkes || []) {
         if (!wanted.has(n.id)) continue;
@@ -913,7 +915,9 @@ function loadPriorityConflicts(ids) {
 }
 
 function keepPriorityConflicts(ids) {
-    const wanted = new Set(ids && ids.length ? ids : listPriorityConflicts().map((c) => c.id));
+    const targetIds = Array.isArray(ids) ? ids : listPriorityConflicts().map((c) => c.id);
+    if (!targetIds.length) return;
+    const wanted = new Set(targetIds);
     if (!state.priorityConflictAck) state.priorityConflictAck = {};
     for (const n of state.nikkes || []) {
         if (!wanted.has(n.id)) continue;

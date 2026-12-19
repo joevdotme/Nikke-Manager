@@ -239,6 +239,7 @@ function sortNikkesBySidebar(nikkes) {
 
 function renderGear() {
     const el = document.getElementById("gear");
+    if (!el) return;
     // Render ALL nikkes (sorted). The element/burst/manufacturer/weapon filters
     // and the search box are applied as show/hide via applyGearSidebarFilters(),
     // so changing a filter updates the list in place rather than rebuilding the
@@ -1648,7 +1649,9 @@ function updateNikkeDoll(nid, tid) {
         }
     }
     save();
-    renderGearMain(n);
+    renderGear();
+    if (typeof renderOverview === "function") renderOverview();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 
 function updateNikkeAccessoryLv(nid, which, val) {

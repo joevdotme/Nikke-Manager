@@ -71,17 +71,21 @@ function renderPriorityConflictUI() {
         host.hidden = true;
         return;
     }
+    const prevChecks = new Map(
+        Array.from(host.querySelectorAll(".priority-conflict-check")).map((el) => [el.value, el.checked]),
+    );
     host.hidden = false;
     const rows = conflicts
-        .map(
-            (c) => `<label class="priority-conflict-row">
-        <input class="priority-conflict-check" type="checkbox" value="${escapePriorityHtml(c.id)}" checked />
+        .map((c) => {
+            const checked = prevChecks.has(c.id) ? prevChecks.get(c.id) : true;
+            return `<label class="priority-conflict-row">
+        <input class="priority-conflict-check" type="checkbox" value="${escapePriorityHtml(c.id)}"${checked ? " checked" : ""} />
         <span>
           <button type="button" class="priority-conflict-name" onclick="reviewPriorityConflict('${c.id}')">${escapePriorityHtml(c.name)}</button>
           <span class="mydata-settings-help">${c.kind === "empty" ? "No saved priorities" : "Custom"}: ${escapePriorityHtml(formatPrioritySummary(c.saved))}<br>Database: ${escapePriorityHtml(formatPrioritySummary(c.db))}</span>
         </span>
-      </label>`,
-        )
+      </label>`;
+        })
         .join("");
     host.innerHTML = `<div class="mydata-settings-title">Priority conflicts</div>
       <div class="mydata-settings-help">These saved lists differ from the current database build. Open a Nikke to review, then reload one, the checked Nikkes, or every conflict.</div>
