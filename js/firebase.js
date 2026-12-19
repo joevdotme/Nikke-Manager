@@ -317,11 +317,87 @@ function load() {
     } catch (e) {}
 }
 
+// Short names the catalog job briefly stored as separate Nikkes.
+// Saved rosters still using those names are moved onto the full-name records.
+const ROSTER_NAME_ALIASES = {
+    "Little Mermaid": "Siren",
+    Asuka: "Asuka Shikinami Langley",
+    Mari: "Mari Makinami Illustrious",
+    Misato: "Misato Katsuragi",
+    "Rei (Tentative Name)": "Rei Ayanami (Tentative Name)",
+    "Asuka: WILLE": "Asuka Shikinami Langley: Wille",
+    Ada: "Ada Wong",
+    Jill: "Jill Valentine",
+    Claire: "Claire Redfield",
+    Chisato: "Chisato Nishikigi",
+    Takina: "Takina Inoue",
+    "Queen (Makoto)": "Queen (Makoto Niijima)",
+    Yukiko: "Yukiko Amagi",
+};
+
+function filledGearLineCount(nikke) {
+    let count = 0;
+    if (!nikke || !nikke.gear) return 0;
+    for (const slot of Object.values(nikke.gear)) {
+        for (const line of (slot && slot.lines) || []) {
+            if (line && line.stat) count += 1;
+        }
+    }
+    return count;
+}
+
+function migrateCrossoverRosterNames() {
+    const idRemap = {};
+    const keptByName = new Map();
+    const next = [];
+    for (const nikke of state.nikkes) {
+        const canonical = ROSTER_NAME_ALIASES[nikke.name];
+        if (canonical) nikke.name = canonical;
+        const existing = keptByName.get(nikke.name);
+        if (!existing) {
+            keptByName.set(nikke.name, nikke);
+            next.push(nikke);
+            continue;
+        }
+        const keepIncoming = filledGearLineCount(nikke) > filledGearLineCount(existing);
+        if (keepIncoming) {
+            idRemap[existing.id] = nikke.id;
+            next[next.indexOf(existing)] = nikke;
+            keptByName.set(nikke.name, nikke);
+        } else {
+            idRemap[nikke.id] = existing.id;
+        }
+    }
+    state.nikkes = next;
+
+    for (const [shortName, canonical] of Object.entries(ROSTER_NAME_ALIASES)) {
+        if (state.savedPriorities[shortName] && !state.savedPriorities[canonical]) {
+            state.savedPriorities[canonical] = state.savedPriorities[shortName];
+        }
+        delete state.savedPriorities[shortName];
+    }
+
+    if (Object.keys(idRemap).length) {
+        (state.teamRaids || []).forEach((raid) => {
+            const seen = new Set();
+            raid.entries = (raid.entries || []).filter((entry) => {
+                if (idRemap[entry.nikkeId]) entry.nikkeId = idRemap[entry.nikkeId];
+                if (seen.has(entry.nikkeId)) return false;
+                seen.add(entry.nikkeId);
+                return true;
+            });
+        });
+        if (idRemap[state.selGear]) state.selGear = idRemap[state.selGear];
+        if (idRemap[state.selPrio]) state.selPrio = idRemap[state.selPrio];
+    }
+}
+
 // Migrate/normalize state shape (works on both local and cloud data)
 function migrateState() {
     if (!state.nikkes) state.nikkes = [];
     if (!state.cubeLevels) state.cubeLevels = {};
     if (!state.savedPriorities) state.savedPriorities = {};
+    migrateCrossoverRosterNames();
     state.elementalBoss = true;
     if (state.gearElementFilter === undefined) state.gearElementFilter = "";
     if (state.gearBurstFilter === undefined) state.gearBurstFilter = "";
