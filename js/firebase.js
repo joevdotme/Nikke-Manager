@@ -421,9 +421,11 @@ function migrateCrossoverRosterNames() {
         const survivor = keepIncoming ? nikke : existing;
         const dropped = keepIncoming ? existing : nikke;
         mergeCrossoverRecord(survivor, dropped);
-        idRemap[dropped.id] = survivor.id;
-        for (const [fromId, toId] of Object.entries(idRemap)) {
-            if (toId === dropped.id) idRemap[fromId] = survivor.id;
+        if (dropped.id !== survivor.id) {
+            idRemap[dropped.id] = survivor.id;
+            for (const [fromId, toId] of Object.entries(idRemap)) {
+                if (toId === dropped.id) idRemap[fromId] = survivor.id;
+            }
         }
         if (keepIncoming) {
             next[next.indexOf(existing)] = nikke;
@@ -441,12 +443,13 @@ function migrateCrossoverRosterNames() {
 
     if (Object.keys(idRemap).length) {
         (state.teamRaids || []).forEach((raid) => {
-            const seenOnTeam = new Set();
+            const sharesAcrossTeams = raid && (raid.mode === "campaign" || raid.mode === "tribe");
+            const seen = new Set();
             raid.entries = (raid.entries || []).filter((entry) => {
                 entry.nikkeId = resolveRemappedId(entry.nikkeId, idRemap);
-                const key = `${entry.team || 0}:${entry.nikkeId}`;
-                if (seenOnTeam.has(key)) return false;
-                seenOnTeam.add(key);
+                const key = sharesAcrossTeams ? `${entry.team || 0}:${entry.nikkeId}` : entry.nikkeId;
+                if (seen.has(key)) return false;
+                seen.add(key);
                 return true;
             });
         });
