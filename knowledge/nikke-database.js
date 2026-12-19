@@ -147,7 +147,17 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+            },
         },
     },
     {
@@ -201,13 +211,24 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
-            bossing: "D",
+            bossing: "C",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 5, s3: 1 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 5, s3: 1 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [{ name: "Max Ammo", amount: 4 }], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -223,8 +244,8 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "S",
-            collection: { pvePriority: 8 },
+            bossing: "B",
+            collection: { pvePriority: 6 },
             skill: {
                 pve: {
                     start: { s1: 4, s2: 4, s3: 4 },
@@ -236,7 +257,9 @@ const NIKKE_DATABASE = [
             },
             overload: {
                 priority: "Medium",
-                ideal: [{ name: "Max Ammo", amount: 2 }],
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
                 passable: [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
@@ -257,13 +280,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Adjutant Cube", "Onslaught Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 1, s3: 5 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 1, s3: 5 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -279,10 +311,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "S",
+            bossing: "A",
             collection: { pvePriority: 9 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 10, s2: 4, s3: 10 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 10, s2: 4, s3: 10 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Medium",
             },
             overload: {
@@ -311,7 +348,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Healing Cube", "Vigor Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
@@ -322,7 +359,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Low",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 3 }], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 3 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -339,10 +382,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -393,13 +448,28 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "E",
+            bossing: "S",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -417,7 +487,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Destruction Cube", "Assault Cube"] },
-            bossing: "S",
+            bossing: "A",
             collection: { pvePriority: 8 },
             skill: {
                 pve: {
@@ -497,18 +567,28 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Vigor Cube"] },
-            bossing: "D",
+            bossing: "A",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
                     max: { s1: 4, s2: 4, s3: 7 },
                 },
-                priority: null,
+                priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -524,7 +604,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Quantum Cube", "Wingman Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -537,7 +617,9 @@ const NIKKE_DATABASE = [
             },
             overload: {
                 priority: "Medium",
-                ideal: [{ name: "Max Ammo", amount: 2 }],
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
                 passable: [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
@@ -559,7 +641,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Destruction Cube", "Resilience Cube"] },
-            bossing: "S",
+            bossing: "B",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -597,10 +679,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Tempering Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -616,7 +710,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "A",
             collection: { pvePriority: 7 },
             skill: {
                 pve: {
@@ -651,7 +745,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "A",
+            bossing: "D",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -686,7 +780,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "E",
             collection: { pvePriority: 7 },
             skill: {
                 pve: {
@@ -722,7 +816,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -733,7 +827,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -750,13 +848,28 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "D",
+            bossing: "S",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 4, s3: 4 }, rec: null, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -772,10 +885,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -791,7 +916,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Healing Cube"] },
-            bossing: "C",
+            bossing: "SSS",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -800,9 +925,19 @@ const NIKKE_DATABASE = [
                     rec: { s1: 4, s2: 4, s3: 7 },
                     max: { s1: 4, s2: 4, s3: 10 },
                 },
-                priority: null,
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+            },
         },
     },
     {
@@ -818,7 +953,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Healing Cube", "Bastion Cube", "Resilience Cube"] },
-            bossing: "A",
+            bossing: "SSS",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -829,7 +964,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -845,8 +984,8 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Destruction Cube"] },
-            bossing: "A",
-            collection: { pvePriority: 8 },
+            bossing: "E",
+            collection: { pvePriority: 7 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
@@ -885,10 +1024,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -905,7 +1056,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "B",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -944,14 +1095,28 @@ const NIKKE_DATABASE = [
         manufacturer: "Missilis",
         class: "Defender",
         build: {
-            cube: { pve: ["Resilience Cube", "Vigor Cube", "Healing Cube"] },
-            bossing: "D",
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
+            bossing: "SS",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 4, s3: 4 }, rec: null, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -969,7 +1134,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "B",
+            bossing: "E",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
@@ -980,7 +1145,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Low",
             },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -996,7 +1165,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Rupture Cube", "Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "B",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -1073,8 +1242,8 @@ const NIKKE_DATABASE = [
         manufacturer: "Pilgrim",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "SSS",
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Piercing Cube"] },
+            bossing: "B",
             collection: { pvePriority: 10 },
             skill: {
                 pve: {
@@ -1093,8 +1262,8 @@ const NIKKE_DATABASE = [
                     { name: "Max Ammo", amount: 4 },
                 ],
                 passable: [
-                    { name: "Crit Rate", amount: 1 },
-                    { name: "Crit Dmg", amount: 1 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
                 ],
             },
         },
@@ -1114,8 +1283,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Healing Cube", "Vigor Cube", "Resilience Cube", "Bastion Cube"] },
             bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1142,7 +1323,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Low",
             },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1158,13 +1343,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Resilience Cube", "Bastion Cube"] },
-            bossing: "D",
+            bossing: "C",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1180,10 +1374,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "E",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1199,7 +1405,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "SSS",
+            bossing: "B",
             collection: { pvePriority: 10 },
             skill: {
                 pve: {
@@ -1238,7 +1444,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Wingman Cube"] },
-            bossing: "B",
+            bossing: "C",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -1249,7 +1455,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Low",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -1267,8 +1479,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Assault Cube"] },
             bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1284,7 +1508,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Wingman Cube", "Bastion Cube"] },
-            bossing: "A",
+            bossing: "D",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -1295,7 +1519,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Medium", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -1311,10 +1541,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1330,7 +1572,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "B",
+            bossing: "C",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -1339,7 +1581,7 @@ const NIKKE_DATABASE = [
                     rec: { s1: 7, s2: 1, s3: 1 },
                     max: { s1: 10, s2: 3, s3: 4 },
                 },
-                priority: null,
+                priority: "Medium",
             },
             overload: {
                 priority: "Very Low",
@@ -1367,17 +1609,23 @@ const NIKKE_DATABASE = [
         build: {
             cube: { pve: ["Bastion Cube", "Vigor Cube", "Healing Cube"] },
             bossing: "C",
-            collection: { pvePriority: 3 },
+            collection: { pvePriority: 2 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 1, s2: 4, s3: 4 },
-                    rec: { s1: 1, s2: 7, s3: 4 },
-                    max: { s1: 4, s2: 10, s3: 7 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: { s1: 4, s2: 10, s3: 4 },
                 },
                 priority: "Very Low",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 3 }], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -1394,7 +1642,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "SS",
+            bossing: "B",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -1432,18 +1680,24 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Onslaught Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
                     max: { s1: 7, s2: 7, s3: 4 },
                 },
                 priority: "Low",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -1459,7 +1713,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Destruction Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -1493,8 +1747,8 @@ const NIKKE_DATABASE = [
         seasonal: true,
         class: "Attacker",
         build: {
-            cube: { pve: ["Bastion Cube", "Piercing Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "SS",
+            cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "B",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -1532,31 +1786,25 @@ const NIKKE_DATABASE = [
         manufacturer: "Missilis",
         class: "Attacker",
         build: {
-            cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "S",
-            collection: { pvePriority: 9 },
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Wingman Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 4 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
                     min: { s1: 4, s2: 4, s3: 4 },
-                    rec: { s1: 10, s2: 4, s3: 7 },
-                    max: { s1: 10, s2: 10, s3: 10 },
+                    rec: null,
+                    max: null,
                 },
-                priority: "Medium",
+                priority: "Low",
             },
             overload: {
-                priority: "Medium",
+                priority: "Low",
                 ideal: [
-                    { name: "Max Ammo", amount: 1 },
-                    { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
                 ],
-                passable: [
-                    { name: "Max Ammo", amount: 3 },
-                    { name: "Crit Rate", amount: 3 },
-                    { name: "Crit Dmg", amount: 3 },
-                    { name: "Hit Rate", amount: 3 },
-                ],
+                passable: [],
             },
         },
     },
@@ -1574,7 +1822,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Destruction Cube", "Resilience Cube", "Bastion Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -1653,7 +1901,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "C",
+            bossing: "E",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -1689,7 +1937,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "C",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -1728,7 +1976,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "C",
+            bossing: "SS",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -1737,9 +1985,19 @@ const NIKKE_DATABASE = [
                     rec: { s1: 4, s2: 7, s3: 7 },
                     max: { s1: 7, s2: 10, s3: 7 },
                 },
-                priority: null,
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -1755,10 +2013,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Vigor Cube", "Bastion Cube", "Resilience Cube"] },
-            bossing: "F",
+            bossing: "C",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1812,7 +2082,12 @@ const NIKKE_DATABASE = [
             bossing: "D",
             collection: { pvePriority: 2 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -1838,10 +2113,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Assault Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1857,10 +2144,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Adjutant Cube"] },
-            bossing: "F",
+            bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -1915,7 +2214,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -1953,29 +2252,22 @@ const NIKKE_DATABASE = [
         manufacturer: "Tetra",
         class: "Supporter",
         build: {
-            cube: { pve: ["Adjutant Cube", "Onslaught Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "A",
-            collection: { pvePriority: 3 },
+            cube: { pve: ["Resilience Cube", "Adjutant Cube"] },
+            bossing: "E",
+            collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 1, s2: 7, s3: 4 },
-                    rec: { s1: 1, s2: 10, s3: 7 },
-                    max: { s1: 1, s2: 10, s3: 10 },
+                    min: null,
+                    rec: null,
+                    max: null,
                 },
-                priority: "Medium",
+                priority: null,
             },
             overload: {
-                priority: "Medium",
-                ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
-                ],
-                passable: [
-                    { name: "Charge Spd", amount: 4 },
-                    { name: "Crit Rate", amount: 4 },
-                    { name: "Crit Dmg", amount: 4 },
-                ],
+                priority: null,
+                ideal: [],
+                passable: [],
             },
         },
     },
@@ -1992,7 +2284,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
-            bossing: "D",
+            bossing: "B",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -2027,10 +2319,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Bastion Cube", "Resilience Cube", "Healing Cube"] },
-            bossing: "D",
+            bossing: "B",
             collection: { pvePriority: 2 },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2046,24 +2350,21 @@ const NIKKE_DATABASE = [
         manufacturer: "Tetra",
         class: "Supporter",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Adjutant Cube"] },
-            bossing: "C",
-            collection: { pvePriority: 2 },
+            cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 1, s2: 4, s3: 4 },
-                    rec: { s1: 1, s2: 7, s3: 7 },
-                    max: { s1: 1, s2: 10, s3: 10 },
+                    min: null,
+                    rec: null,
+                    max: null,
                 },
-                priority: "Very Low",
+                priority: null,
             },
             overload: {
                 priority: null,
-                ideal: [
-                    { name: "Max Ammo", amount: 2 },
-                    { name: "Charge Spd", amount: 4 },
-                ],
+                ideal: [],
                 passable: [],
             },
         },
@@ -2080,8 +2381,8 @@ const NIKKE_DATABASE = [
         manufacturer: "Pilgrim",
         class: "Supporter",
         build: {
-            cube: { pve: ["Destruction Cube", "Assault Cube", "Bastion Cube"] },
-            bossing: "S",
+            cube: { pve: ["Destruction Cube", "Assault Cube"] },
+            bossing: "B",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -2116,13 +2417,13 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 7, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 4 },
+                    rec: null,
                     max: { s1: 4, s2: 10, s3: 4 },
                 },
                 priority: null,
@@ -2152,7 +2453,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "E",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -2190,13 +2491,13 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 7, s2: 1, s3: 1 },
+                    min: { s1: 7, s2: 1, s3: 1 },
+                    rec: null,
                     max: { s1: 10, s2: 4, s3: 4 },
                 },
                 priority: "Low",
@@ -2225,10 +2526,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Onslaught Cube"] },
-            bossing: "F",
+            bossing: "B",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -2255,29 +2561,26 @@ const NIKKE_DATABASE = [
         manufacturer: "Elysion",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Destruction Cube", "Quantum Cube"] },
-            bossing: "SS",
-            collection: { pvePriority: 10 },
+            cube: { pve: ["Resilience Cube", "Healing Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 2 },
             skill: {
                 pve: {
-                    start: { s1: 4, s2: 4, s3: 4 },
-                    min: { s1: 7, s2: 7, s3: 7 },
-                    rec: { s1: 7, s2: 10, s3: 10 },
-                    max: { s1: 10, s2: 10, s3: 10 },
+                    start: { s1: 1, s2: 1, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 4, s2: 4, s3: 7 },
+                    max: { s1: 7, s2: 7, s3: 7 },
                 },
-                priority: "Meta",
+                priority: "Low",
             },
             overload: {
-                priority: "Meta",
+                priority: "Low",
                 ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
                 ],
                 passable: [
-                    { name: "Crit Rate", amount: 4 },
-                    { name: "Crit Dmg", amount: 4 },
-                    { name: "Charge Spd", amount: 4 },
-                    { name: "Max Ammo", amount: 1 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
                 ],
             },
         },
@@ -2297,7 +2600,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "A",
+            bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -2308,7 +2611,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2324,10 +2631,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Adjutant Cube"] },
-            bossing: "F",
+            bossing: "E",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2343,7 +2662,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "A",
+            bossing: "D",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -2378,10 +2697,28 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube"] },
-            bossing: "E",
+            bossing: "SSS",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -2397,35 +2734,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Destruction Cube"] },
-            bossing: "A",
-            collection: { pvePriority: 4 },
-            skill: {
-                pve: {
-                    start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 4, s2: 4, s3: 4 },
-                    rec: { s1: 7, s2: 7, s3: 7 },
-                    max: { s1: 10, s2: 10, s3: 10 },
-                },
-                priority: "Low",
-            },
-            overload: { priority: null, ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 150,
-        name: "Julia",
-        burst1: false,
-        burst2: false,
-        burst3: true,
-        element: "Iron",
-        weapon: "AR",
-        slug: "julia-treasure",
-        rarity: "SSR",
-        manufacturer: "Missilis",
-        class: "Attacker",
-        build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -2442,10 +2751,39 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [
-                    { name: "Max Ammo", amount: 1 },
-                    { name: "Crit Rate", amount: 3 },
-                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 150,
+        name: "Julia",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Iron",
+        weapon: "AR",
+        slug: "julia-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 1 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
             },
         },
     },
@@ -2462,7 +2800,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "C",
+            bossing: "E",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -2479,7 +2817,9 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Crit Dmg", amount: 4 }],
+                passable: [
+                    { name: "Crit Dmg", amount: 4 },
+                ],
             },
         },
     },
@@ -2497,7 +2837,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube"] },
-            bossing: "F",
+            bossing: "B",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -2527,18 +2867,27 @@ const NIKKE_DATABASE = [
         burst3: false,
         element: "Iron",
         weapon: "AR",
-        rarity: "SSR",
+        rarity: "SR",
         manufacturer: "Abnormal",
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 1, s2: 1, s3: 4 }, rec: null, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 1, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2554,7 +2903,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Tempering Cube"] },
-            bossing: "B",
+            bossing: "S",
             collection: { pvePriority: 8 },
             skill: {
                 pve: {
@@ -2563,9 +2912,20 @@ const NIKKE_DATABASE = [
                     rec: { s1: 1, s2: 7, s3: 1 },
                     max: { s1: 1, s2: 10, s3: 1 },
                 },
-                priority: null,
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 3 },
+                    { name: "Crit Dmg", amount: 3 },
+                ],
+            },
         },
     },
     {
@@ -2582,18 +2942,27 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "B",
-            collection: { pvePriority: 4 },
+            bossing: "D",
+            collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 4, s2: 4, s3: 7 },
-                    rec: { s1: 4, s2: 7, s3: 10 },
-                    max: { s1: 4, s2: 10, s3: 10 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
                 },
-                priority: null,
+                priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -2608,8 +2977,8 @@ const NIKKE_DATABASE = [
         manufacturer: "Missilis",
         class: "Attacker",
         build: {
-            cube: { pve: ["Vigor Cube", "Destruction Cube", "Resilience Cube"] },
-            bossing: "S",
+            cube: { pve: ["Piercing Cube"] },
+            bossing: "SS",
             collection: { pvePriority: 7 },
             skill: {
                 pve: {
@@ -2621,15 +2990,15 @@ const NIKKE_DATABASE = [
                 priority: "High",
             },
             overload: {
-                priority: null,
+                priority: "High",
                 ideal: [
-                    { name: "Max Ammo", amount: 4 },
                     { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
                 ],
                 passable: [
                     { name: "ATK", amount: 4 },
                     { name: "Crit Rate", amount: 4 },
-                    { name: "Crit DMG", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
                 ],
             },
         },
@@ -2647,7 +3016,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "B",
+            bossing: "D",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -2722,8 +3091,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
             bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2739,7 +3120,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Resilience Cube", "Bastion Cube"] },
-            bossing: "S",
+            bossing: "B",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -2750,7 +3131,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Very High",
             },
-            overload: { priority: "Medium", ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2766,7 +3151,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Tempering Cube"] },
-            bossing: "SS",
+            bossing: "S",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -2804,13 +3189,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "E",
+            bossing: "C",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 4, s3: 1 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 1 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2827,7 +3221,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "D",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -2866,9 +3260,17 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Destruction Cube"] },
-            bossing: "D",
+            bossing: "A",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
             overload: {
                 priority: "Very Low",
                 ideal: [
@@ -2911,7 +3313,9 @@ const NIKKE_DATABASE = [
                     { name: "ATK", amount: 4 },
                     { name: "Max Ammo", amount: 2 },
                 ],
-                passable: [{ name: "Charge Spd", amount: 3 }],
+                passable: [
+                    { name: "Charge Spd", amount: 3 },
+                ],
             },
         },
     },
@@ -2928,10 +3332,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "E",
+            bossing: "A",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -2947,7 +3363,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Vigor Cube", "Healing Cube", "Destruction Cube"] },
-            bossing: "B",
+            bossing: "A",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -2981,9 +3397,17 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Resilience Cube", "Vigor Cube", "Tempering Cube"] },
-            bossing: "B",
+            bossing: "C",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 4, s2: 4, s3: 1 }, min: null, rec: null, max: null }, priority: "Very Low" },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Very Low",
+            },
             overload: {
                 priority: null,
                 ideal: [
@@ -3007,7 +3431,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube"] },
-            bossing: "A",
+            bossing: "B",
             collection: { pvePriority: 7 },
             skill: {
                 pve: {
@@ -3042,7 +3466,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "B",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -3053,7 +3477,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Medium", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -3069,10 +3499,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Resilience Cube", "Vigor Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3089,14 +3531,25 @@ const NIKKE_DATABASE = [
         seasonal: true,
         class: "Supporter",
         build: {
-            cube: { pve: ["Healing Cube", "Vigor Cube", "Resilience Cube", "Resilience Cube"] },
-            bossing: "C",
+            cube: { pve: ["Healing Cube", "Vigor Cube", "Resilience Cube"] },
+            bossing: "D",
             collection: { pvePriority: 2 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Low",
             },
-            overload: { priority: null, ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -3112,18 +3565,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Assault Cube"] },
-            bossing: "C",
+            bossing: "B",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
                     max: { s1: 7, s2: 4, s3: 7 },
                 },
                 priority: "Very Low",
             },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3139,7 +3596,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "SS",
+            bossing: "B",
             collection: { pvePriority: 10 },
             skill: {
                 pve: {
@@ -3177,7 +3634,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "S",
+            bossing: "B",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -3213,10 +3670,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Adjutant Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3236,10 +3705,19 @@ const NIKKE_DATABASE = [
             bossing: "B",
             collection: { pvePriority: 2 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3255,10 +3733,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "F",
+            bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3275,7 +3765,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "SS",
+            bossing: "S",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -3314,14 +3804,14 @@ const NIKKE_DATABASE = [
         manufacturer: "Tetra",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Wingman Cube"] },
+            cube: { pve: ["Healing Cube", "Vigor Cube", "Bastion Cube", "Resilience Cube"] },
             bossing: "D",
-            collection: { pvePriority: 2 },
+            collection: { pvePriority: 1 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 4, s2: 4, s3: 4 },
-                    rec: { s1: 7, s2: 7, s3: 4 },
+                    min: null,
+                    rec: null,
                     max: null,
                 },
                 priority: null,
@@ -3329,10 +3819,7 @@ const NIKKE_DATABASE = [
             overload: {
                 priority: null,
                 ideal: [],
-                passable: [
-                    { name: "Max Ammo", amount: 1 },
-                    { name: "Charge Spd", amount: 4 },
-                ],
+                passable: [],
             },
         },
     },
@@ -3348,8 +3835,8 @@ const NIKKE_DATABASE = [
         manufacturer: "Tetra",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Piercing Cube"] },
-            bossing: "S",
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Vigor Cube", "Tempering Cube"] },
+            bossing: "D",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -3384,7 +3871,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "SS",
+            bossing: "B",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -3395,7 +3882,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "High",
             },
-            overload: { priority: "Medium", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -3411,24 +3904,21 @@ const NIKKE_DATABASE = [
         manufacturer: "Elysion",
         class: "Supporter",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
-            collection: { pvePriority: 6 },
+            cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 3 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
                     min: { s1: 1, s2: 4, s3: 4 },
-                    rec: { s1: 1, s2: 7, s3: 7 },
-                    max: { s1: 7, s2: 10, s3: 10 },
+                    rec: { s1: 4, s2: 4, s3: 7 },
+                    max: { s1: 4, s2: 7, s3: 10 },
                 },
-                priority: "Medium",
+                priority: "Low",
             },
             overload: {
-                priority: "Medium",
-                ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
-                ],
+                priority: "Low",
+                ideal: [],
                 passable: [],
             },
         },
@@ -3448,8 +3938,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
             bossing: "E",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3465,7 +3967,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -3503,29 +4005,22 @@ const NIKKE_DATABASE = [
         manufacturer: "Tetra",
         class: "Defender",
         build: {
-            cube: { pve: ["Tempering Cube", "Resilience Cube", "Vigor Cube", "Destruction Cube"] },
+            cube: { pve: ["Vigor Cube", "Healing Cube", "Tempering Cube", "Destruction Cube"] },
             bossing: "SS",
-            collection: { pvePriority: 10 },
+            collection: { pvePriority: 1 },
             skill: {
                 pve: {
-                    start: { s1: 4, s2: 4, s3: 4 },
-                    min: { s1: 4, s2: 7, s3: 7 },
-                    rec: { s1: 7, s2: 10, s3: 10 },
-                    max: { s1: 10, s2: 10, s3: 10 },
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
                 },
-                priority: "Meta",
+                priority: "Medium",
             },
             overload: {
                 priority: "Medium",
-                ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
-                ],
-                passable: [
-                    { name: "Crit Dmg", amount: 4 },
-                    { name: "Crit Rate", amount: 4 },
-                    { name: "DEF", amount: 4 },
-                ],
+                ideal: [],
+                passable: [],
             },
         },
     },
@@ -3546,10 +4041,19 @@ const NIKKE_DATABASE = [
             bossing: "E",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 1, s2: 4, s3: 4 }, rec: null, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3565,13 +4069,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Adjutant Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 1, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 1, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3587,7 +4100,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 7 },
             skill: {
                 pve: {
@@ -3663,10 +4176,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "E",
+            bossing: "B",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3686,7 +4211,15 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
             bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
             overload: {
                 priority: null,
                 ideal: [
@@ -3748,10 +4281,27 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "E",
+            bossing: "S",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -3767,10 +4317,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Assault Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 4, s3: 1 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 1 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -3796,13 +4351,24 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "E",
+            bossing: "B",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -3818,13 +4384,27 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "D",
+            bossing: "SSS",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -3878,13 +4458,27 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Resilience Cube"] },
-            bossing: "B",
+            bossing: "SS",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 4, s3: 4 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -3900,18 +4494,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
-            bossing: "C",
+            bossing: "E",
             collection: { pvePriority: null },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 1, s2: 1, s3: 7 },
+                    min: { s1: 1, s2: 1, s3: 7 },
+                    rec: null,
                     max: { s1: 4, s2: 4, s3: 10 },
                 },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -3927,10 +4525,24 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
+            bossing: "B",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -3946,13 +4558,27 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube", "Healing Cube", "Destruction Cube"] },
-            bossing: "D",
+            bossing: "A",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -4009,18 +4635,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Bastion Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "C",
+            bossing: "B",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
-                    start: { s1: 1, s2: 1, s3: 1 },
+                    start: { s1: 1, s2: 1, s3: 4 },
                     min: { s1: 4, s2: 4, s3: 4 },
                     rec: { s1: 4, s2: 4, s3: 7 },
                     max: { s1: 4, s2: 4, s3: 10 },
                 },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4036,9 +4666,17 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "D",
+            bossing: "C",
             collection: { pvePriority: 2 },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
             overload: {
                 priority: null,
                 ideal: [
@@ -4063,7 +4701,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "SS",
+            bossing: "B",
             collection: { pvePriority: 8 },
             skill: {
                 pve: {
@@ -4074,7 +4712,13 @@ const NIKKE_DATABASE = [
                 },
                 priority: "High",
             },
-            overload: { priority: "Medium", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -4090,28 +4734,22 @@ const NIKKE_DATABASE = [
         manufacturer: "Elysion",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Tempering Cube", "Vigor Cube", "Endurance Cube"] },
-            bossing: "SS",
-            collection: { pvePriority: 10 },
+            cube: { pve: ["Resilience Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 2 },
             skill: {
                 pve: {
-                    start: { s1: 4, s2: 4, s3: 4 },
-                    min: { s1: 7, s2: 7, s3: 7 },
-                    rec: { s1: 10, s2: 10, s3: 7 },
-                    max: { s1: 10, s2: 10, s3: 10 },
+                    start: { s1: 4, s2: 1, s3: 1 },
+                    min: { s1: 7, s2: 1, s3: 1 },
+                    rec: null,
+                    max: { s1: 10, s2: 4, s3: 4 },
                 },
-                priority: "Meta",
+                priority: "Low",
             },
             overload: {
-                priority: "Meta",
-                ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
-                ],
-                passable: [
-                    { name: "Crit Rate", amount: 4 },
-                    { name: "Crit Dmg", amount: 4 },
-                ],
+                priority: null,
+                ideal: [],
+                passable: [],
             },
         },
     },
@@ -4169,8 +4807,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Resilience Cube"] },
             bossing: "F",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4188,8 +4838,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube"] },
             bossing: "F",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4205,10 +4867,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "F",
+            bossing: "C",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4224,13 +4898,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Vigor Cube", "Tempering Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: 2 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4246,7 +4929,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "B",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -4287,10 +4970,28 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "E",
+            bossing: "A",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -4308,8 +5009,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Adjutant Cube"] },
             bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4325,13 +5038,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Assault Cube"] },
-            bossing: "F",
+            bossing: "E",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 3, s2: 3, s3: 3 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 3, s2: 3, s3: 3 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4348,7 +5070,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "SSS",
+            bossing: "A",
             collection: { pvePriority: 10 },
             skill: {
                 pve: {
@@ -4383,13 +5105,28 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Vigor Cube", "Bastion Cube", "Resilience Cube"] },
-            bossing: "B",
+            bossing: "SS",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -4408,10 +5145,19 @@ const NIKKE_DATABASE = [
             bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 4, s3: 4 }, rec: null, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4427,7 +5173,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "SS",
+            bossing: "C",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -4465,7 +5211,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Destruction Cube", "Bastion Cube", "Adjutant Cube"] },
-            bossing: "A",
+            bossing: "S",
             collection: { pvePriority: 9 },
             skill: {
                 pve: {
@@ -4483,7 +5229,9 @@ const NIKKE_DATABASE = [
                     { name: "Max Ammo", amount: 2 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Charge Spd", amount: 3 }],
+                passable: [
+                    { name: "Charge Spd", amount: 3 },
+                ],
             },
         },
     },
@@ -4501,10 +5249,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
+            bossing: "D",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4520,7 +5280,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "B",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -4593,7 +5353,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Healing Cube"] },
-            bossing: "B",
+            bossing: "E",
             collection: { pvePriority: 3 },
             skill: {
                 pve: {
@@ -4611,7 +5371,9 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Crit Dmg", amount: 4 }],
+                passable: [
+                    { name: "Crit Dmg", amount: 4 },
+                ],
             },
         },
     },
@@ -4628,10 +5390,27 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube"] },
-            bossing: "F",
+            bossing: "SS",
             collection: { pvePriority: null },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -4648,7 +5427,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "B",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -4659,7 +5438,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4675,8 +5458,8 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Wingman Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
-            collection: { pvePriority: 8 },
+            bossing: "D",
+            collection: { pvePriority: 7 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
@@ -4688,7 +5471,9 @@ const NIKKE_DATABASE = [
             },
             overload: {
                 priority: "Medium",
-                ideal: [{ name: "Max Ammo", amount: 2 }],
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
                 passable: [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
@@ -4709,13 +5494,28 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "D",
+            bossing: "SS",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 4, s3: 4 }, rec: null, max: null },
-                priority: null,
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
         },
     },
     {
@@ -4731,10 +5531,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube", "Destruction Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
             overload: {
@@ -4764,10 +5569,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube"] },
-            bossing: "E",
+            bossing: "D",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4783,18 +5600,24 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube"] },
-            bossing: "B",
+            bossing: "A",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
                     max: { s1: 4, s2: 4, s3: 7 },
                 },
                 priority: "Very Low",
             },
-            overload: { priority: null, ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -4810,13 +5633,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Vigor Cube", "Healing Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 1, s3: 1 }, rec: null, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 1, s3: 1 },
+                    rec: null,
+                    max: null,
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4850,7 +5682,9 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Crit Dmg", amount: 4 }],
+                passable: [
+                    { name: "Crit Dmg", amount: 4 },
+                ],
             },
         },
     },
@@ -4867,7 +5701,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "A",
+            bossing: "SS",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -4906,7 +5740,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Adjutant Cube"] },
-            bossing: "SS",
+            bossing: "A",
             collection: { pvePriority: 10 },
             skill: {
                 pve: {
@@ -4925,7 +5759,9 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Charge Spd", amount: 3 }],
+                passable: [
+                    { name: "Charge Spd", amount: 3 },
+                ],
             },
         },
     },
@@ -4942,10 +5778,22 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube"] },
-            bossing: "F",
+            bossing: "E",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4961,13 +5809,22 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Vigor Cube"] },
-            bossing: "E",
+            bossing: "D",
             collection: { pvePriority: null },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: { s1: 4, s2: 4, s3: 4 } },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: { s1: 4, s2: 4, s3: 4 },
+                },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -4983,13 +5840,24 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Healing Cube"] },
-            bossing: "D",
+            bossing: "B",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: { s1: 4, s2: 4, s3: 4 }, rec: null, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
         },
     },
     {
@@ -5005,13 +5873,13 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Destruction Cube", "Resilience Cube", "Bastion Cube", "Adjutant Cube"] },
-            bossing: "S",
+            bossing: "D",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: null,
-                    rec: { s1: 4, s2: 4, s3: 10 },
+                    min: { s1: 4, s2: 4, s3: 10 },
+                    rec: null,
                     max: { s1: 4, s2: 7, s3: 10 },
                 },
                 priority: "Medium",
@@ -5039,7 +5907,7 @@ const NIKKE_DATABASE = [
         manufacturer: "Pilgrim",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Piercing Cube", "Destruction Cube"] },
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
             bossing: "SSS",
             collection: { pvePriority: 10 },
             skill: {
@@ -5080,10 +5948,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "C",
+            bossing: "E",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -5109,10 +5982,22 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Healing Cube", "Bastion Cube", "Resilience Cube", "Vigor Cube"] },
-            bossing: "E",
+            bossing: "SS",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5169,8 +6054,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Resilience Cube"] },
             bossing: "F",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5188,8 +6085,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube", "Assault Cube"] },
             bossing: "F",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5207,8 +6116,20 @@ const NIKKE_DATABASE = [
             cube: { pve: ["Resilience Cube"] },
             bossing: "F",
             collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5224,9 +6145,17 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Wingman Cube"] },
-            bossing: "C",
+            bossing: "D",
             collection: { pvePriority: 1 },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
             overload: {
                 priority: null,
                 ideal: [
@@ -5250,7 +6179,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Vigor Cube"] },
-            bossing: "A",
+            bossing: "S",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -5289,7 +6218,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Healing Cube", "Vigor Cube"] },
-            bossing: "D",
+            bossing: "C",
             collection: { pvePriority: 1 },
             skill: {
                 pve: {
@@ -5300,7 +6229,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: null,
             },
-            overload: { priority: null, ideal: [], passable: [] },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5316,10 +6249,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Wingman Cube", "Destruction Cube"] },
-            bossing: "C",
+            bossing: "A",
             collection: { pvePriority: 3 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 1, s2: 5, s3: 5 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 5, s3: 5 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -5346,7 +6284,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Rupture Cube", "Destruction Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 8 },
             skill: {
                 pve: {
@@ -5386,7 +6324,7 @@ const NIKKE_DATABASE = [
         class: "Defender",
         build: {
             cube: { pve: ["Vigor Cube", "Resilience Cube", "Bastion Cube"] },
-            bossing: "A",
+            bossing: "C",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -5397,7 +6335,11 @@ const NIKKE_DATABASE = [
                 },
                 priority: "Medium",
             },
-            overload: { priority: "Low", ideal: [], passable: [] },
+            overload: {
+                priority: "Low",
+                ideal: [],
+                passable: [],
+            },
         },
     },
     {
@@ -5413,14 +6355,14 @@ const NIKKE_DATABASE = [
         manufacturer: "Missilis",
         class: "Supporter",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
-            bossing: "S",
-            collection: { pvePriority: 9 },
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 5 },
             skill: {
                 pve: {
                     start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 3, s2: 4, s3: 4 },
-                    rec: { s1: 6, s2: 7, s3: 7 },
+                    min: { s1: 9, s2: 4, s3: 4 },
+                    rec: { s1: 9, s2: 7, s3: 7 },
                     max: { s1: 9, s2: 10, s3: 10 },
                 },
                 priority: "Medium",
@@ -5428,11 +6370,9 @@ const NIKKE_DATABASE = [
             overload: {
                 priority: "Medium",
                 ideal: [
-                    { name: "Ele Dmg", amount: 4 },
-                    { name: "ATK", amount: 4 },
-                    { name: "Max Ammo", amount: 1 },
+                    { name: "Max Ammo", amount: 4 },
                 ],
-                passable: [{ name: "Max Ammo", amount: 4 }],
+                passable: [],
             },
         },
     },
@@ -5449,7 +6389,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube"] },
-            bossing: "A",
+            bossing: "SS",
             collection: { pvePriority: 4 },
             skill: {
                 pve: {
@@ -5486,7 +6426,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
-            bossing: "D",
+            bossing: "E",
             collection: { pvePriority: 2 },
             skill: {
                 pve: {
@@ -5521,7 +6461,7 @@ const NIKKE_DATABASE = [
         class: "Supporter",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Destruction Cube"] },
-            bossing: "S",
+            bossing: "C",
             collection: { pvePriority: 6 },
             skill: {
                 pve: {
@@ -5560,10 +6500,15 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Adjutant Cube", "Destruction Cube"] },
-            bossing: "E",
+            bossing: "D",
             collection: { pvePriority: 1 },
             skill: {
-                pve: { start: { s1: 1, s2: 1, s3: 1 }, min: null, rec: { s1: 4, s2: 4, s3: 4 }, max: null },
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
                 priority: "Very Low",
             },
             overload: {
@@ -5572,7 +6517,9 @@ const NIKKE_DATABASE = [
                     { name: "Ele Dmg", amount: 4 },
                     { name: "ATK", amount: 4 },
                 ],
-                passable: [{ name: "Charge Spd", amount: 4 }],
+                passable: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
             },
         },
     },
@@ -5589,7 +6536,7 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Resilience Cube", "Bastion Cube", "Wingman Cube"] },
-            bossing: "B",
+            bossing: "SSS",
             collection: { pvePriority: 8 },
             skill: {
                 pve: {
@@ -5631,7 +6578,1498 @@ const NIKKE_DATABASE = [
         class: "Attacker",
         build: {
             cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 4 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 431,
+        name: "Volume",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Wind",
+        weapon: "SMG",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Vigor Cube", "Tempering Cube", "Resilience Cube", "Bastion Cube"] },
+            bossing: "E",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 1, s3: 4 },
+                    rec: { s1: 1, s2: 4, s3: 4 },
+                    max: { s1: 1, s2: 7, s3: 7 },
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Very Low",
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 201,
+        name: "Yan",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Fire",
+        weapon: "RL",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Adjutant Cube"] },
+            bossing: "D",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 171,
+        name: "Yulha",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Fire",
+        weapon: "SR",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Wingman Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 1 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 1 },
+                    rec: { s1: 1, s2: 7, s3: 1 },
+                    max: { s1: 1, s2: 10, s3: 1 },
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 160,
+        name: "Yuni",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Fire",
+        weapon: "RL",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
+            bossing: "D",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 390,
+        name: "Zwei",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Electric",
+        weapon: "SG",
+        slug: "zwei-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Destruction Cube", "Bastion Cube", "Resilience Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 1 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 1, s3: 4 },
+                    rec: { s1: 7, s2: 4, s3: 7 },
+                    max: { s1: 10, s2: 7, s3: 10 },
+                },
+                priority: "Very Low",
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 304,
+        name: "iDoll Flower",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Wind",
+        weapon: "RL",
+        rarity: "R",
+        manufacturer: "Tetra",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Resilience Cube"] },
+            bossing: "E",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 305,
+        name: "iDoll Ocean",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Water",
+        weapon: "SMG",
+        rarity: "R",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube"] },
+            bossing: "F",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 308,
+        name: "iDoll Sun",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Iron",
+        weapon: "AR",
+        rarity: "R",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "F",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 52616164,
+        name: "Aigis",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Iron",
+        weapon: "SMG",
+        slug: "aigis",
+        rarity: "SR",
+        manufacturer: "Abnormal",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "E",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 1 },
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 92741104,
+        name: "Bay (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Fire",
+        weapon: "RL",
+        slug: "bay-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube"] },
+            bossing: "SS",
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: null,
+                    max: null,
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 34125046,
+        name: "Belorta: Pumpkin Witch",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Water",
+        weapon: "RL",
+        slug: "belorta-pumpkin-witch",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
             bossing: "B",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 18326671,
+        name: "Bready: Santa Stollen",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        burstReEnter: true,
+        element: "Wind",
+        weapon: "SR",
+        slug: "bready-santa-stollen",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "S",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 7 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 7442823,
+        name: "Centi (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Iron",
+        weapon: "RL",
+        slug: "centi-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "SSS",
+            collection: { pvePriority: 5 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 4 },
+                    rec: { s1: 10, s2: 10, s3: 4 },
+                    max: { s1: 10, s2: 10, s3: 7 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 2 },
+                ],
+            },
+        },
+    },
+    {
+        id: 76013409,
+        name: "Diesel (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Wind",
+        weapon: "MG",
+        slug: "diesel-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Bastion Cube", "Vigor Cube", "Healing Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 3 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 4 },
+                    rec: { s1: 1, s2: 7, s3: 4 },
+                    max: { s1: 4, s2: 10, s3: 7 },
+                },
+                priority: "Very Low",
+            },
+            overload: {
+                priority: "Very Low",
+                ideal: [
+                    { name: "Max Ammo", amount: 3 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 4899127,
+        name: "Drake (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Fire",
+        weapon: "SG",
+        slug: "drake-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube", "Wingman Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 9 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 10, s2: 4, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Max Ammo", amount: 1 },
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 3 },
+                    { name: "Crit Rate", amount: 3 },
+                    { name: "Crit Dmg", amount: 3 },
+                    { name: "Hit Rate", amount: 3 },
+                ],
+            },
+        },
+    },
+    {
+        id: 14504563,
+        name: "Drake: Great Villain",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Wind",
+        weapon: "SG",
+        slug: "drake-great-villain",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Vigor Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Charge Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 29632532,
+        name: "Exia (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Electric",
+        weapon: "SR",
+        slug: "exia-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Adjutant Cube", "Onslaught Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 3 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 7, s3: 4 },
+                    rec: { s1: 1, s2: 10, s3: 7 },
+                    max: { s1: 1, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 6649178,
+        name: "Flora (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Electric",
+        weapon: "MG",
+        slug: "flora-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Bastion Cube", "Resilience Cube", "Vigor Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: null,
+                },
+                priority: "Very High",
+            },
+            overload: {
+                priority: "Very High",
+                ideal: [],
+                passable: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 1329629,
+        name: "Frima (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Iron",
+        weapon: "SR",
+        slug: "frima-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Vigor Cube", "Adjutant Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 2 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 4 },
+                    rec: { s1: 1, s2: 7, s3: 7 },
+                    max: { s1: 1, s2: 10, s3: 10 },
+                },
+                priority: "Very Low",
+            },
+            overload: {
+                priority: null,
+                ideal: [
+                    { name: "Max Ammo", amount: 2 },
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 36469798,
+        name: "Guilty: Mighty Bunny",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Water",
+        weapon: "SR",
+        slug: "guilty-mighty-bunny",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Rupture Cube", "Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Charge Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 24749748,
+        name: "Helm (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Water",
+        weapon: "SR",
+        slug: "helm-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Destruction Cube", "Quantum Cube"] },
+            bossing: "SSS",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Meta",
+            },
+            overload: {
+                priority: "Meta",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+            },
+        },
+    },
+    {
+        id: 43325114,
+        name: "Julia (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Iron",
+        weapon: "AR",
+        slug: "julia-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 4 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 7, s2: 7, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 1 },
+                    { name: "Crit Rate", amount: 3 },
+                ],
+            },
+        },
+    },
+    {
+        id: 36897977,
+        name: "Laplace (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Iron",
+        weapon: "RL",
+        slug: "laplace-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Rupture Cube", "Destruction Cube", "Piercing Cube", "Resilience Cube"] },
+            bossing: "SS",
+            collection: { pvePriority: 6 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 7 },
+                    rec: { s1: 4, s2: 7, s3: 10 },
+                    max: { s1: 4, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Charge Spd", amount: 4 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+            },
+        },
+    },
+    {
+        id: 79288889,
+        name: "Marian: Queen",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Fire",
+        weapon: "MG",
+        slug: "marian-queen",
+        rarity: "SSR",
+        manufacturer: "Pilgrim",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "S",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 10 },
+                    max: null,
+                },
+                priority: "Meta",
+            },
+            overload: {
+                priority: "Meta",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 52340024,
+        name: "Maxwell: Ordinary Mechanic",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Wind",
+        weapon: "SR",
+        slug: "maxwell-ordinary-mechanic",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Vigor Cube", "Resilience Cube", "Destruction Cube", "Piercing Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 5 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 2 },
+                    { name: "Charge Spd", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 73233889,
+        name: "Milk (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Water",
+        weapon: "SR",
+        slug: "milk-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Wingman Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 2 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 7, s2: 7, s3: 4 },
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [
+                    { name: "Max Ammo", amount: 1 },
+                    { name: "Charge Spd", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 70811764,
+        name: "Miranda (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Fire",
+        weapon: "SMG",
+        slug: "miranda-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 6 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 1, s2: 4, s3: 4 },
+                    rec: { s1: 1, s2: 7, s3: 7 },
+                    max: { s1: 7, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 86444204,
+        name: "Moran (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Electric",
+        weapon: "AR",
+        slug: "moran-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Tempering Cube", "Resilience Cube", "Vigor Cube", "Destruction Cube"] },
+            bossing: "SSS",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Meta",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "DEF", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 85329166,
+        name: "Phantom (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Water",
+        weapon: "AR",
+        slug: "phantom-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 6 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 28706840,
+        name: "Poli (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Water",
+        weapon: "SG",
+        slug: "poli-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Defender",
+        build: {
+            cube: { pve: ["Bastion Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 2 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 4, s2: 4, s3: 7 },
+                    max: { s1: 4, s2: 4, s3: 10 },
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 42085415,
+        name: "Privaty (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Water",
+        weapon: "AR",
+        slug: "privaty-treasure",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Tempering Cube", "Vigor Cube", "Endurance Cube"] },
+            bossing: "SS",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Meta",
+            },
+            overload: {
+                priority: "Meta",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 83912274,
+        name: "Queen (Makoto Niijima)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Fire",
+        weapon: "SG",
+        slug: "queen-makoto",
+        rarity: "SSR",
+        manufacturer: "Abnormal",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Diffusion Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 7, s3: 4 },
+                    min: { s1: 7, s2: 10, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 31514426,
+        name: "Quiry: Blind Rudolph",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Wind",
+        weapon: "MG",
+        slug: "quiry-blind-rudolph",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Attacker",
+        build: {
+            cube: { pve: [] },
+            bossing: null,
+            collection: { pvePriority: null },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: null,
+                    rec: null,
+                    max: null,
+                },
+                priority: null,
+            },
+            overload: {
+                priority: null,
+                ideal: [],
+                passable: [],
+            },
+        },
+    },
+    {
+        id: 14321306,
+        name: "Rapunzel: Sanctuary",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Fire",
+        weapon: "RL",
+        slug: "rapunzel-sanctuary",
+        rarity: "SSR",
+        manufacturer: "Pilgrim",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 6 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 42259408,
+        name: "Rosanna (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Electric",
+        weapon: "MG",
+        slug: "rosanna-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
+            bossing: "SS",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "ATK", amount: 2 },
+                ],
+            },
+        },
+    },
+    {
+        id: 90768576,
+        name: "Scarlet: Goddeath",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Fire",
+        weapon: "AR",
+        slug: "scarlet-goddeath",
+        rarity: "SSR",
+        manufacturer: "Pilgrim",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Piercing Cube", "Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "SSS",
+            collection: { pvePriority: 10 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 10 },
+                    max: null,
+                },
+                priority: "Meta",
+            },
+            overload: {
+                priority: "Meta",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 100200699,
+        name: "Sin: Swift Bunny",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Water",
+        weapon: "SR",
+        slug: "sin-swift-bunny",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Rupture Cube", "Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 7 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 7, s2: 7, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Charge Dmg", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 4183599,
+        name: "Sky",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Iron",
+        weapon: "SR",
+        slug: "sky",
+        rarity: "SSR",
+        manufacturer: "Elysion",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "D",
+            collection: { pvePriority: 4 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 4, s2: 4, s3: 4 },
+                    rec: { s1: 7, s2: 7, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "Low",
+            },
+            overload: {
+                priority: "Low",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 37014326,
+        name: "Sugar (Treasure)",
+        burst1: false,
+        burst2: false,
+        burst3: true,
+        element: "Iron",
+        weapon: "SG",
+        slug: "sugar-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Bastion Cube", "Resilience Cube"] },
+            bossing: "A",
+            collection: { pvePriority: 8 },
+            skill: {
+                pve: {
+                    start: { s1: 4, s2: 4, s3: 4 },
+                    min: { s1: 4, s2: 7, s3: 7 },
+                    rec: { s1: 7, s2: 10, s3: 10 },
+                    max: { s1: 10, s2: 10, s3: 10 },
+                },
+                priority: "High",
+            },
+            overload: {
+                priority: "High",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 2 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 2 },
+                ],
+            },
+        },
+    },
+    {
+        id: 58376911,
+        name: "Tove (Treasure)",
+        burst1: true,
+        burst2: false,
+        burst3: false,
+        element: "Water",
+        weapon: "AR",
+        slug: "tove-treasure",
+        rarity: "SSR",
+        manufacturer: "Missilis",
+        class: "Supporter",
+        build: {
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube"] },
+            bossing: "B",
+            collection: { pvePriority: 9 },
+            skill: {
+                pve: {
+                    start: { s1: 1, s2: 1, s3: 1 },
+                    min: { s1: 3, s2: 4, s3: 4 },
+                    rec: { s1: 6, s2: 7, s3: 7 },
+                    max: { s1: 9, s2: 10, s3: 10 },
+                },
+                priority: "Medium",
+            },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "ATK", amount: 4 },
+                    { name: "Max Ammo", amount: 1 },
+                ],
+                passable: [
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
+        },
+    },
+    {
+        id: 85442699,
+        name: "Viper (Treasure)",
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Water",
+        weapon: "SG",
+        slug: "viper-treasure",
+        rarity: "SSR",
+        manufacturer: "Tetra",
+        class: "Attacker",
+        build: {
+            cube: { pve: ["Bastion Cube", "Resilience Cube", "Destruction Cube"] },
+            bossing: "A",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -5649,105 +8087,55 @@ const NIKKE_DATABASE = [
                     { name: "ATK", amount: 4 },
                     { name: "Ele Dmg", amount: 4 },
                 ],
-                passable: [{ name: "Hit Rate", amount: 4 }],
+                passable: [
+                    { name: "Hit Rate", amount: 4 },
+                ],
             },
         },
     },
     {
-        id: 431,
-        name: "Volume",
-        burst1: true,
-        burst2: false,
-        burst3: false,
-        element: "Wind",
-        weapon: "SMG",
-        rarity: "SSR",
-        manufacturer: "Tetra",
-        class: "Attacker",
-        build: {
-            cube: { pve: ["Vigor Cube", "Tempering Cube", "Resilience Cube", "Bastion Cube"] },
-            bossing: "A",
-            collection: { pvePriority: null },
-            skill: {
-                pve: {
-                    start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 1, s2: 1, s3: 4 },
-                    rec: { s1: 1, s2: 4, s3: 4 },
-                    max: { s1: 1, s2: 7, s3: 7 },
-                },
-                priority: "Low",
-            },
-            overload: { priority: "Very Low", ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 201,
-        name: "Yan",
-        burst1: true,
-        burst2: false,
-        burst3: false,
-        element: "Fire",
-        weapon: "RL",
-        rarity: "SSR",
-        manufacturer: "Tetra",
-        class: "Supporter",
-        build: {
-            cube: { pve: ["Vigor Cube", "Tempering Cube", "Endurance Cube", "Adjutant Cube"] },
-            bossing: "E",
-            collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 171,
-        name: "Yulha",
+        id: 60813149,
+        name: "Yukiko Amagi",
         burst1: false,
         burst2: false,
         burst3: true,
         element: "Fire",
-        weapon: "SR",
+        weapon: "MG",
+        slug: "yukiko",
         rarity: "SSR",
-        manufacturer: "Tetra",
+        manufacturer: "Abnormal",
         class: "Attacker",
         build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube", "Adjutant Cube", "Wingman Cube"] },
-            bossing: "B",
-            collection: { pvePriority: 1 },
+            cube: { pve: ["Resilience Cube", "Bastion Cube", "Destruction Cube", "Diffusion Cube"] },
+            bossing: "C",
+            collection: { pvePriority: 8 },
             skill: {
                 pve: {
-                    start: { s1: 1, s2: 1, s3: 1 },
-                    min: { s1: 1, s2: 4, s3: 1 },
-                    rec: { s1: 1, s2: 7, s3: 1 },
-                    max: { s1: 1, s2: 10, s3: 1 },
+                    start: { s1: 4, s2: 7, s3: 4 },
+                    min: { s1: 7, s2: 10, s3: 7 },
+                    rec: { s1: 10, s2: 10, s3: 7 },
+                    max: { s1: 10, s2: 10, s3: 10 },
                 },
-                priority: "Low",
+                priority: "Medium",
             },
-            overload: { priority: "Very Low", ideal: [{ name: "Max Ammo", amount: 2 }], passable: [] },
+            overload: {
+                priority: "Medium",
+                ideal: [
+                    { name: "Ele Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 3 },
+                ],
+                passable: [
+                    { name: "ATK", amount: 4 },
+                    { name: "Crit Rate", amount: 4 },
+                    { name: "Crit Dmg", amount: 4 },
+                    { name: "Max Ammo", amount: 4 },
+                ],
+            },
         },
     },
     {
-        id: 160,
-        name: "Yuni",
-        burst1: false,
-        burst2: true,
-        burst3: false,
-        element: "Fire",
-        weapon: "RL",
-        rarity: "SSR",
-        manufacturer: "Missilis",
-        class: "Defender",
-        build: {
-            cube: { pve: ["Healing Cube", "Vigor Cube", "Tempering Cube", "Endurance Cube"] },
-            bossing: "F",
-            collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 390,
-        name: "Zwei",
+        id: 70595513,
+        name: "Zwei (Treasure)",
         burst1: true,
         burst2: false,
         burst3: false,
@@ -5758,8 +8146,8 @@ const NIKKE_DATABASE = [
         manufacturer: "Elysion",
         class: "Supporter",
         build: {
-            cube: { pve: ["Resilience Cube", "Destruction Cube", "Piercing Cube"] },
-            bossing: "S",
+            cube: { pve: ["Resilience Cube", "Destruction Cube", "Quantum Cube"] },
+            bossing: "B",
             collection: { pvePriority: 5 },
             skill: {
                 pve: {
@@ -5782,63 +8170,6 @@ const NIKKE_DATABASE = [
                     { name: "Crit Dmg", amount: 2 },
                 ],
             },
-        },
-    },
-    {
-        id: 304,
-        name: "iDoll Flower",
-        burst1: true,
-        burst2: false,
-        burst3: false,
-        element: "Wind",
-        weapon: "RL",
-        rarity: "R",
-        manufacturer: "Tetra",
-        class: "Defender",
-        build: {
-            cube: { pve: ["Resilience Cube"] },
-            bossing: "F",
-            collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 305,
-        name: "iDoll Ocean",
-        burst1: true,
-        burst2: false,
-        burst3: false,
-        element: "Water",
-        weapon: "SMG",
-        rarity: "R",
-        manufacturer: "Tetra",
-        class: "Supporter",
-        build: {
-            cube: { pve: ["Resilience Cube"] },
-            bossing: "F",
-            collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
-        },
-    },
-    {
-        id: 308,
-        name: "iDoll Sun",
-        burst1: false,
-        burst2: false,
-        burst3: true,
-        element: "Iron",
-        weapon: "AR",
-        rarity: "R",
-        manufacturer: "Tetra",
-        class: "Supporter",
-        build: {
-            cube: { pve: ["Resilience Cube", "Bastion Cube"] },
-            bossing: "F",
-            collection: { pvePriority: null },
-            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
-            overload: { priority: null, ideal: [], passable: [] },
         },
     },
 ];
@@ -5887,6 +8218,11 @@ const SOLO_RAID_BOSSES = [
     { season: 37, name: "Ultra", element: "Fire", weakness: "Water" },
     { season: 38, name: "Annihilio", element: "Water", weakness: "Wind" },
     { season: 39, name: "Island Eater", element: "Electric", weakness: "Iron" },
+    { season: 40, name: "Luxurious Spider", element: "Wind", weakness: "Fire" },
+    { season: 41, name: "Liberalio Body", element: "Fire", weakness: "Water" },
+    { season: 42, name: "Altruia", element: "Water", weakness: "Electric" },
+    { season: 43, name: "Goddess of Victory", element: "Wind", weakness: "Fire" },
+    { season: 44, name: "Nostalgia", element: "Iron", weakness: "Wind" },
 ];
 
 // All possible overload stats

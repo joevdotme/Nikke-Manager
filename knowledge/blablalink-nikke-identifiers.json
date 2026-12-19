@@ -1,0 +1,1266 @@
+{
+  "source": "https://sg-tools-cdn.blablalink.com/yl-57/hd-03/1bf030193826e243c2e195f951a4be00.json",
+  "language": "en",
+  "checkedOn": "2026-12-10",
+  "count": 209,
+  "notes": [
+    "name_code is the four-digit-style name identifier from BlablaLink; it is distinct from character_id and resource_id.",
+    "Display names are preserved verbatim. Rei and Sakura each resolve to two distinct entries."
+  ],
+  "characters": [
+    {
+      "name_code": 1007,
+      "name": "D",
+      "character_id": 204001,
+      "resource_id": 40
+    },
+    {
+      "name_code": 1010,
+      "name": "Laplace",
+      "character_id": 110001,
+      "resource_id": 100
+    },
+    {
+      "name_code": 1012,
+      "name": "Sakura",
+      "character_id": 328201,
+      "resource_id": 282
+    },
+    {
+      "name_code": 1013,
+      "name": "Soldier EG",
+      "character_id": 230001,
+      "resource_id": 300
+    },
+    {
+      "name_code": 1014,
+      "name": "Soldier FA",
+      "character_id": 230101,
+      "resource_id": 301
+    },
+    {
+      "name_code": 1015,
+      "name": "Product 08",
+      "character_id": 130201,
+      "resource_id": 302
+    },
+    {
+      "name_code": 1016,
+      "name": "Product 12",
+      "character_id": 130301,
+      "resource_id": 303
+    },
+    {
+      "name_code": 1017,
+      "name": "iDoll Flower",
+      "character_id": 330401,
+      "resource_id": 304
+    },
+    {
+      "name_code": 1018,
+      "name": "iDoll Ocean",
+      "character_id": 330501,
+      "resource_id": 305
+    },
+    {
+      "name_code": 1019,
+      "name": "Mana",
+      "character_id": 129001,
+      "resource_id": 290
+    },
+    {
+      "name_code": 1020,
+      "name": "Jackal",
+      "character_id": 111101,
+      "resource_id": 111
+    },
+    {
+      "name_code": 1021,
+      "name": "Moran",
+      "character_id": 328101,
+      "resource_id": 281
+    },
+    {
+      "name_code": 1022,
+      "name": "Viper",
+      "character_id": 311201,
+      "resource_id": 112
+    },
+    {
+      "name_code": 1023,
+      "name": "iDoll Sun",
+      "character_id": 330801,
+      "resource_id": 308
+    },
+    {
+      "name_code": 1024,
+      "name": "Product 23",
+      "character_id": 130701,
+      "resource_id": 307
+    },
+    {
+      "name_code": 1025,
+      "name": "Soldier OW",
+      "character_id": 230601,
+      "resource_id": 306
+    },
+    {
+      "name_code": 3001,
+      "name": "Rapi",
+      "character_id": 201001,
+      "resource_id": 10
+    },
+    {
+      "name_code": 3002,
+      "name": "Neon",
+      "character_id": 201101,
+      "resource_id": 11
+    },
+    {
+      "name_code": 3003,
+      "name": "Delta",
+      "character_id": 202001,
+      "resource_id": 20
+    },
+    {
+      "name_code": 3004,
+      "name": "Rumani",
+      "character_id": 324001,
+      "resource_id": 240
+    },
+    {
+      "name_code": 3005,
+      "name": "Anis",
+      "character_id": 301201,
+      "resource_id": 12
+    },
+    {
+      "name_code": 3006,
+      "name": "Mihara",
+      "character_id": 116101,
+      "resource_id": 161
+    },
+    {
+      "name_code": 3007,
+      "name": "Belorta",
+      "character_id": 306001,
+      "resource_id": 60
+    },
+    {
+      "name_code": 3008,
+      "name": "Mica",
+      "character_id": 306101,
+      "resource_id": 61
+    },
+    {
+      "name_code": 3009,
+      "name": "N102",
+      "character_id": 112001,
+      "resource_id": 120
+    },
+    {
+      "name_code": 3010,
+      "name": "Ether",
+      "character_id": 129101,
+      "resource_id": 291
+    },
+    {
+      "name_code": 3011,
+      "name": "Neve",
+      "character_id": 319301,
+      "resource_id": 193
+    },
+    {
+      "name_code": 3012,
+      "name": "Himeno",
+      "character_id": 580201,
+      "resource_id": 802
+    },
+    {
+      "name_code": 3013,
+      "name": "Ram",
+      "character_id": 582201,
+      "resource_id": 822
+    },
+    {
+      "name_code": 3014,
+      "name": "Misato",
+      "character_id": 583301,
+      "resource_id": 833
+    },
+    {
+      "name_code": 3015,
+      "name": "Sakura",
+      "character_id": 583601,
+      "resource_id": 836
+    },
+    {
+      "name_code": 3016,
+      "name": "Lily",
+      "character_id": 585201,
+      "resource_id": 852
+    },
+    {
+      "name_code": 3017,
+      "name": "Claire",
+      "character_id": 584201,
+      "resource_id": 842
+    },
+    {
+      "name_code": 3018,
+      "name": "Kurumi",
+      "character_id": 586201,
+      "resource_id": 862
+    },
+    {
+      "name_code": 3019,
+      "name": "Aigis",
+      "character_id": 587201,
+      "resource_id": 872
+    },
+    {
+      "name_code": 5001,
+      "name": "Maxwell",
+      "character_id": 110201,
+      "resource_id": 102
+    },
+    {
+      "name_code": 5002,
+      "name": "Sugar",
+      "character_id": 314001,
+      "resource_id": 140
+    },
+    {
+      "name_code": 5003,
+      "name": "Exia",
+      "character_id": 321001,
+      "resource_id": 210
+    },
+    {
+      "name_code": 5004,
+      "name": "Alice",
+      "character_id": 319101,
+      "resource_id": 191
+    },
+    {
+      "name_code": 5005,
+      "name": "Emma",
+      "character_id": 209001,
+      "resource_id": 90
+    },
+    {
+      "name_code": 5006,
+      "name": "Yuni",
+      "character_id": 116001,
+      "resource_id": 160
+    },
+    {
+      "name_code": 5007,
+      "name": "Privaty",
+      "character_id": 217001,
+      "resource_id": 170
+    },
+    {
+      "name_code": 5008,
+      "name": "Blanc",
+      "character_id": 327001,
+      "resource_id": 270
+    },
+    {
+      "name_code": 5009,
+      "name": "Noir",
+      "character_id": 327101,
+      "resource_id": 271
+    },
+    {
+      "name_code": 5010,
+      "name": "Frima",
+      "character_id": 314201,
+      "resource_id": 142
+    },
+    {
+      "name_code": 5011,
+      "name": "Liter",
+      "character_id": 108201,
+      "resource_id": 82
+    },
+    {
+      "name_code": 5012,
+      "name": "Snow White",
+      "character_id": 422001,
+      "resource_id": 220
+    },
+    {
+      "name_code": 5013,
+      "name": "Isabel",
+      "character_id": 423101,
+      "resource_id": 231
+    },
+    {
+      "name_code": 5014,
+      "name": "Julia",
+      "character_id": 115001,
+      "resource_id": 150
+    },
+    {
+      "name_code": 5015,
+      "name": "Signal",
+      "character_id": 202201,
+      "resource_id": 22
+    },
+    {
+      "name_code": 5016,
+      "name": "Poli",
+      "character_id": 203001,
+      "resource_id": 30
+    },
+    {
+      "name_code": 5017,
+      "name": "Miranda",
+      "character_id": 203201,
+      "resource_id": 32
+    },
+    {
+      "name_code": 5018,
+      "name": "Brid",
+      "character_id": 207001,
+      "resource_id": 70
+    },
+    {
+      "name_code": 5019,
+      "name": "Soline",
+      "character_id": 207101,
+      "resource_id": 71
+    },
+    {
+      "name_code": 5020,
+      "name": "Diesel",
+      "character_id": 207201,
+      "resource_id": 72
+    },
+    {
+      "name_code": 5021,
+      "name": "Centi",
+      "character_id": 108001,
+      "resource_id": 80
+    },
+    {
+      "name_code": 5022,
+      "name": "Vesti",
+      "character_id": 209101,
+      "resource_id": 91
+    },
+    {
+      "name_code": 5023,
+      "name": "Eunhwa",
+      "character_id": 209201,
+      "resource_id": 92
+    },
+    {
+      "name_code": 5024,
+      "name": "Drake",
+      "character_id": 110101,
+      "resource_id": 101
+    },
+    {
+      "name_code": 5025,
+      "name": "Crow",
+      "character_id": 111001,
+      "resource_id": 110
+    },
+    {
+      "name_code": 5026,
+      "name": "Mary",
+      "character_id": 313001,
+      "resource_id": 130
+    },
+    {
+      "name_code": 5027,
+      "name": "Pepper",
+      "character_id": 113101,
+      "resource_id": 131
+    },
+    {
+      "name_code": 5028,
+      "name": "Milk",
+      "character_id": 314101,
+      "resource_id": 141
+    },
+    {
+      "name_code": 5029,
+      "name": "Yulha",
+      "character_id": 317101,
+      "resource_id": 171
+    },
+    {
+      "name_code": 5030,
+      "name": "Admi",
+      "character_id": 117201,
+      "resource_id": 172
+    },
+    {
+      "name_code": 5031,
+      "name": "Guillotine",
+      "character_id": 218001,
+      "resource_id": 180
+    },
+    {
+      "name_code": 5032,
+      "name": "Maiden",
+      "character_id": 218101,
+      "resource_id": 181
+    },
+    {
+      "name_code": 5033,
+      "name": "Ludmilla",
+      "character_id": 319001,
+      "resource_id": 190
+    },
+    {
+      "name_code": 5034,
+      "name": "Rupee",
+      "character_id": 320001,
+      "resource_id": 200
+    },
+    {
+      "name_code": 5035,
+      "name": "Yan",
+      "character_id": 320101,
+      "resource_id": 201
+    },
+    {
+      "name_code": 5036,
+      "name": "Dolla",
+      "character_id": 320201,
+      "resource_id": 202
+    },
+    {
+      "name_code": 5037,
+      "name": "Novel",
+      "character_id": 321201,
+      "resource_id": 212
+    },
+    {
+      "name_code": 5038,
+      "name": "Epinel",
+      "character_id": 324101,
+      "resource_id": 241
+    },
+    {
+      "name_code": 5039,
+      "name": "Folkwang",
+      "character_id": 324201,
+      "resource_id": 242
+    },
+    {
+      "name_code": 5040,
+      "name": "Rapunzel",
+      "character_id": 422101,
+      "resource_id": 221
+    },
+    {
+      "name_code": 5041,
+      "name": "Scarlet",
+      "character_id": 422201,
+      "resource_id": 222
+    },
+    {
+      "name_code": 5042,
+      "name": "Harran",
+      "character_id": 423001,
+      "resource_id": 230
+    },
+    {
+      "name_code": 5043,
+      "name": "Noah",
+      "character_id": 423201,
+      "resource_id": 232
+    },
+    {
+      "name_code": 5044,
+      "name": "Modernia",
+      "character_id": 426001,
+      "resource_id": 260
+    },
+    {
+      "name_code": 5045,
+      "name": "Rosanna",
+      "character_id": 228001,
+      "resource_id": 280
+    },
+    {
+      "name_code": 5046,
+      "name": "Ade",
+      "character_id": 331001,
+      "resource_id": 310
+    },
+    {
+      "name_code": 5048,
+      "name": "Marciana",
+      "character_id": 232101,
+      "resource_id": 321
+    },
+    {
+      "name_code": 5049,
+      "name": "Rouge",
+      "character_id": 327201,
+      "resource_id": 272
+    },
+    {
+      "name_code": 5050,
+      "name": "Cocoa",
+      "character_id": 331101,
+      "resource_id": 311
+    },
+    {
+      "name_code": 5051,
+      "name": "Soda",
+      "character_id": 331201,
+      "resource_id": 312
+    },
+    {
+      "name_code": 5053,
+      "name": "Kilo",
+      "character_id": 136101,
+      "resource_id": 361
+    },
+    {
+      "name_code": 5054,
+      "name": "Biscuit",
+      "character_id": 338101,
+      "resource_id": 381
+    },
+    {
+      "name_code": 5055,
+      "name": "Guilty",
+      "character_id": 140001,
+      "resource_id": 400
+    },
+    {
+      "name_code": 5056,
+      "name": "Nihilister",
+      "character_id": 426101,
+      "resource_id": 261
+    },
+    {
+      "name_code": 5059,
+      "name": "Sin",
+      "character_id": 140101,
+      "resource_id": 401
+    },
+    {
+      "name_code": 5061,
+      "name": "Dorothy",
+      "character_id": 423301,
+      "resource_id": 233
+    },
+    {
+      "name_code": 5063,
+      "name": "Anchor",
+      "character_id": 235101,
+      "resource_id": 351
+    },
+    {
+      "name_code": 5064,
+      "name": "Mary: Bay Goddess",
+      "character_id": 313201,
+      "resource_id": 132
+    },
+    {
+      "name_code": 5065,
+      "name": "Crown",
+      "character_id": 433001,
+      "resource_id": 330
+    },
+    {
+      "name_code": 5066,
+      "name": "Helm",
+      "character_id": 235201,
+      "resource_id": 352
+    },
+    {
+      "name_code": 5068,
+      "name": "Nero",
+      "character_id": 338001,
+      "resource_id": 380
+    },
+    {
+      "name_code": 5069,
+      "name": "Rei",
+      "character_id": 339201,
+      "resource_id": 392
+    },
+    {
+      "name_code": 5070,
+      "name": "Aria",
+      "character_id": 343201,
+      "resource_id": 432
+    },
+    {
+      "name_code": 5071,
+      "name": "Neon: Blue Ocean",
+      "character_id": 201401,
+      "resource_id": 14
+    },
+    {
+      "name_code": 5074,
+      "name": "Noise",
+      "character_id": 343001,
+      "resource_id": 430
+    },
+    {
+      "name_code": 5075,
+      "name": "Volume",
+      "character_id": 343101,
+      "resource_id": 431
+    },
+    {
+      "name_code": 5077,
+      "name": "Ein",
+      "character_id": 139101,
+      "resource_id": 391
+    },
+    {
+      "name_code": 5078,
+      "name": "Quency",
+      "character_id": 140201,
+      "resource_id": 402
+    },
+    {
+      "name_code": 5079,
+      "name": "Mast",
+      "character_id": 235001,
+      "resource_id": 350
+    },
+    {
+      "name_code": 5081,
+      "name": "Tove",
+      "character_id": 119201,
+      "resource_id": 192
+    },
+    {
+      "name_code": 5082,
+      "name": "Quiry",
+      "character_id": 203301,
+      "resource_id": 33
+    },
+    {
+      "name_code": 5085,
+      "name": "Anne: Miracle Fairy",
+      "character_id": 112101,
+      "resource_id": 121
+    },
+    {
+      "name_code": 5087,
+      "name": "Rupee: Winter Shopper",
+      "character_id": 320301,
+      "resource_id": 203
+    },
+    {
+      "name_code": 5088,
+      "name": "Zwei",
+      "character_id": 239001,
+      "resource_id": 390
+    },
+    {
+      "name_code": 5089,
+      "name": "Makima",
+      "character_id": 580001,
+      "resource_id": 800
+    },
+    {
+      "name_code": 5090,
+      "name": "Power",
+      "character_id": 580101,
+      "resource_id": 801
+    },
+    {
+      "name_code": 5092,
+      "name": "Leona",
+      "character_id": 338201,
+      "resource_id": 382
+    },
+    {
+      "name_code": 5094,
+      "name": "2B",
+      "character_id": 581001,
+      "resource_id": 810
+    },
+    {
+      "name_code": 5095,
+      "name": "A2",
+      "character_id": 581101,
+      "resource_id": 811
+    },
+    {
+      "name_code": 5096,
+      "name": "Pascal",
+      "character_id": 581201,
+      "resource_id": 812
+    },
+    {
+      "name_code": 5097,
+      "name": "Anis: Sparkling Summer",
+      "character_id": 301501,
+      "resource_id": 15
+    },
+    {
+      "name_code": 5098,
+      "name": "Helm: Aquamarine",
+      "character_id": 235301,
+      "resource_id": 353
+    },
+    {
+      "name_code": 5099,
+      "name": "Naga",
+      "character_id": 145001,
+      "resource_id": 450
+    },
+    {
+      "name_code": 5100,
+      "name": "Tia",
+      "character_id": 145101,
+      "resource_id": 451
+    },
+    {
+      "name_code": 5101,
+      "name": "Red Hood",
+      "character_id": 447001,
+      "resource_id": 470
+    },
+    {
+      "name_code": 5102,
+      "name": "Snow White: Innocent Days",
+      "character_id": 422401,
+      "resource_id": 224
+    },
+    {
+      "name_code": 5103,
+      "name": "Ludmilla: Winter Owner",
+      "character_id": 319401,
+      "resource_id": 194
+    },
+    {
+      "name_code": 5104,
+      "name": "Mica: Snow Buddy",
+      "character_id": 306201,
+      "resource_id": 62
+    },
+    {
+      "name_code": 5105,
+      "name": "Scarlet: Black Shadow",
+      "character_id": 422501,
+      "resource_id": 225
+    },
+    {
+      "name_code": 5106,
+      "name": "Privaty: Unkind Maid",
+      "character_id": 231301,
+      "resource_id": 313
+    },
+    {
+      "name_code": 5107,
+      "name": "Elegg",
+      "character_id": 150001,
+      "resource_id": 500
+    },
+    {
+      "name_code": 5108,
+      "name": "Rem",
+      "character_id": 582001,
+      "resource_id": 820
+    },
+    {
+      "name_code": 5109,
+      "name": "Emilia",
+      "character_id": 582101,
+      "resource_id": 821
+    },
+    {
+      "name_code": 5110,
+      "name": "D: Killer Wife",
+      "character_id": 204301,
+      "resource_id": 43
+    },
+    {
+      "name_code": 5111,
+      "name": "Bay",
+      "character_id": 355001,
+      "resource_id": 550
+    },
+    {
+      "name_code": 5112,
+      "name": "Trony",
+      "character_id": 150101,
+      "resource_id": 501
+    },
+    {
+      "name_code": 5113,
+      "name": "Soda: Twinkling Bunny",
+      "character_id": 331401,
+      "resource_id": 314
+    },
+    {
+      "name_code": 5114,
+      "name": "Alice: Wonderland Bunny",
+      "character_id": 319501,
+      "resource_id": 195
+    },
+    {
+      "name_code": 5115,
+      "name": "Clay",
+      "character_id": 355101,
+      "resource_id": 551
+    },
+    {
+      "name_code": 5116,
+      "name": "Rosanna: Chic Ocean",
+      "character_id": 328301,
+      "resource_id": 283
+    },
+    {
+      "name_code": 5117,
+      "name": "Sakura: Bloom in Summer",
+      "character_id": 328401,
+      "resource_id": 284
+    },
+    {
+      "name_code": 5118,
+      "name": "Asuka",
+      "character_id": 583001,
+      "resource_id": 830
+    },
+    {
+      "name_code": 5119,
+      "name": "Rei",
+      "character_id": 583101,
+      "resource_id": 831
+    },
+    {
+      "name_code": 5120,
+      "name": "Mari",
+      "character_id": 583201,
+      "resource_id": 832
+    },
+    {
+      "name_code": 5121,
+      "name": "Quency: Escape Queen",
+      "character_id": 140301,
+      "resource_id": 403
+    },
+    {
+      "name_code": 5122,
+      "name": "Phantom",
+      "character_id": 258001,
+      "resource_id": 580
+    },
+    {
+      "name_code": 5123,
+      "name": "Rapunzel: Pure Grace",
+      "character_id": 422601,
+      "resource_id": 226
+    },
+    {
+      "name_code": 5124,
+      "name": "Cinderella",
+      "character_id": 451101,
+      "resource_id": 511
+    },
+    {
+      "name_code": 5125,
+      "name": "Grave",
+      "character_id": 451401,
+      "resource_id": 514
+    },
+    {
+      "name_code": 5126,
+      "name": "Flora",
+      "character_id": 141101,
+      "resource_id": 411
+    },
+    {
+      "name_code": 5127,
+      "name": "Maiden: Ice Rose",
+      "character_id": 218301,
+      "resource_id": 183
+    },
+    {
+      "name_code": 5128,
+      "name": "Guillotine: Winter Slayer",
+      "character_id": 218201,
+      "resource_id": 182
+    },
+    {
+      "name_code": 5129,
+      "name": "Rapi: Red Hood",
+      "character_id": 201601,
+      "resource_id": 16
+    },
+    {
+      "name_code": 5130,
+      "name": "Mast: Romantic Maid",
+      "character_id": 235401,
+      "resource_id": 354
+    },
+    {
+      "name_code": 5131,
+      "name": "Anchor: Innocent Maid",
+      "character_id": 235501,
+      "resource_id": 355
+    },
+    {
+      "name_code": 5132,
+      "name": "Rei (Tentative Name)",
+      "character_id": 583401,
+      "resource_id": 834
+    },
+    {
+      "name_code": 5133,
+      "name": "Asuka: WILLE",
+      "character_id": 583501,
+      "resource_id": 835
+    },
+    {
+      "name_code": 5134,
+      "name": "Trina",
+      "character_id": 141201,
+      "resource_id": 412
+    },
+    {
+      "name_code": 5135,
+      "name": "Bready",
+      "character_id": 352001,
+      "resource_id": 520
+    },
+    {
+      "name_code": 5136,
+      "name": "Crust",
+      "character_id": 352101,
+      "resource_id": 521
+    },
+    {
+      "name_code": 5137,
+      "name": "Little Mermaid",
+      "character_id": 451301,
+      "resource_id": 513
+    },
+    {
+      "name_code": 5138,
+      "name": "Mihara: Bonding Chain",
+      "character_id": 116201,
+      "resource_id": 162
+    },
+    {
+      "name_code": 5139,
+      "name": "Mori",
+      "character_id": 159001,
+      "resource_id": 590
+    },
+    {
+      "name_code": 5140,
+      "name": "Arcana",
+      "character_id": 258101,
+      "resource_id": 581
+    },
+    {
+      "name_code": 5141,
+      "name": "K",
+      "character_id": 204101,
+      "resource_id": 41
+    },
+    {
+      "name_code": 5142,
+      "name": "EVE",
+      "character_id": 585001,
+      "resource_id": 850
+    },
+    {
+      "name_code": 5143,
+      "name": "Raven",
+      "character_id": 585101,
+      "resource_id": 851
+    },
+    {
+      "name_code": 5144,
+      "name": "Sora",
+      "character_id": 253201,
+      "resource_id": 532
+    },
+    {
+      "name_code": 5145,
+      "name": "Dorothy: Serendipity",
+      "character_id": 423401,
+      "resource_id": 234
+    },
+    {
+      "name_code": 5146,
+      "name": "Elegg: Boom and Shock",
+      "character_id": 150201,
+      "resource_id": 502
+    },
+    {
+      "name_code": 5147,
+      "name": "Emma: Tactical Upgrade",
+      "character_id": 209301,
+      "resource_id": 93
+    },
+    {
+      "name_code": 5148,
+      "name": "Vesti: Tactical Upgrade",
+      "character_id": 209401,
+      "resource_id": 94
+    },
+    {
+      "name_code": 5149,
+      "name": "Eunhwa: Tactical Upgrade",
+      "character_id": 209501,
+      "resource_id": 95
+    },
+    {
+      "name_code": 5150,
+      "name": "Milk: Blooming Bunny",
+      "character_id": 314301,
+      "resource_id": 143
+    },
+    {
+      "name_code": 5151,
+      "name": "Ade: Agent Bunny",
+      "character_id": 331501,
+      "resource_id": 315
+    },
+    {
+      "name_code": 5152,
+      "name": "Ada",
+      "character_id": 584001,
+      "resource_id": 840
+    },
+    {
+      "name_code": 5153,
+      "name": "Jill",
+      "character_id": 584101,
+      "resource_id": 841
+    },
+    {
+      "name_code": 5154,
+      "name": "Delta: Ninja Thief",
+      "character_id": 502301,
+      "resource_id": 23
+    },
+    {
+      "name_code": 5155,
+      "name": "Nayuta",
+      "character_id": 422301,
+      "resource_id": 223
+    },
+    {
+      "name_code": 5156,
+      "name": "Liberalio",
+      "character_id": 426201,
+      "resource_id": 262
+    },
+    {
+      "name_code": 5157,
+      "name": "Chime",
+      "character_id": 433101,
+      "resource_id": 331
+    },
+    {
+      "name_code": 5158,
+      "name": "Soline: Frost Ticket",
+      "character_id": 207401,
+      "resource_id": 74
+    },
+    {
+      "name_code": 5159,
+      "name": "Diesel: Winter Sweets",
+      "character_id": 207501,
+      "resource_id": 75
+    },
+    {
+      "name_code": 5160,
+      "name": "Brid: Silent Track",
+      "character_id": 207301,
+      "resource_id": 73
+    },
+    {
+      "name_code": 5161,
+      "name": "Snow White: Heavy Arms",
+      "character_id": 447101,
+      "resource_id": 471
+    },
+    {
+      "name_code": 5162,
+      "name": "Label",
+      "character_id": 258201,
+      "resource_id": 582
+    },
+    {
+      "name_code": 5163,
+      "name": "Velvet",
+      "character_id": 331601,
+      "resource_id": 316
+    },
+    {
+      "name_code": 5164,
+      "name": "Chisato",
+      "character_id": 586001,
+      "resource_id": 860
+    },
+    {
+      "name_code": 5165,
+      "name": "Takina",
+      "character_id": 586101,
+      "resource_id": 861
+    },
+    {
+      "name_code": 5166,
+      "name": "E.H.",
+      "character_id": 211301,
+      "resource_id": 113
+    },
+    {
+      "name_code": 5167,
+      "name": "Arcana: Fortune Mate",
+      "character_id": 258301,
+      "resource_id": 583
+    },
+    {
+      "name_code": 5168,
+      "name": "Snow Crane",
+      "character_id": 162001,
+      "resource_id": 620
+    },
+    {
+      "name_code": 5169,
+      "name": "Anis: Star",
+      "character_id": 301701,
+      "resource_id": 17
+    },
+    {
+      "name_code": 5170,
+      "name": "Neon: Vision Eye",
+      "character_id": 101801,
+      "resource_id": 18
+    },
+    {
+      "name_code": 5171,
+      "name": "Avistar",
+      "character_id": 244101,
+      "resource_id": 441
+    },
+    {
+      "name_code": 5172,
+      "name": "Mint",
+      "character_id": 360001,
+      "resource_id": 600
+    },
+    {
+      "name_code": 5173,
+      "name": "Prika",
+      "character_id": 360101,
+      "resource_id": 601
+    },
+    {
+      "name_code": 5174,
+      "name": "Ark Ranger Black",
+      "character_id": 357001,
+      "resource_id": 570
+    },
+    {
+      "name_code": 5175,
+      "name": "Cinderella: Crystal Wave",
+      "character_id": 451501,
+      "resource_id": 515
+    },
+    {
+      "name_code": 5176,
+      "name": "Marciana: Marine Study",
+      "character_id": 232201,
+      "resource_id": 322
+    },
+    {
+      "name_code": 5177,
+      "name": "Laplace: Ultimate Hero",
+      "character_id": 110301,
+      "resource_id": 103
+    },
+    {
+      "name_code": 5178,
+      "name": "Maxwell: Ordinary Mechanic",
+      "character_id": 110501,
+      "resource_id": 105
+    },
+    {
+      "name_code": 5179,
+      "name": "Queen (Makoto)",
+      "character_id": 587001,
+      "resource_id": 870
+    },
+    {
+      "name_code": 5180,
+      "name": "Yukiko",
+      "character_id": 587101,
+      "resource_id": 871
+    },
+    {
+      "name_code": 5181,
+      "name": "Drake: Great Villain",
+      "character_id": 110401,
+      "resource_id": 104
+    },
+    {
+      "name_code": 5182,
+      "name": "Guilty: Mighty Bunny",
+      "character_id": 140401,
+      "resource_id": 404
+    },
+    {
+      "name_code": 5183,
+      "name": "Sin: Swift Bunny",
+      "character_id": 140501,
+      "resource_id": 405
+    },
+    {
+      "name_code": 5184,
+      "name": "Belorta: Pumpkin Witch",
+      "character_id": 306301,
+      "resource_id": 63
+    },
+    {
+      "name_code": 5185,
+      "name": "Marian: Queen",
+      "character_id": 401901,
+      "resource_id": 19
+    },
+    {
+      "name_code": 5186,
+      "name": "Scarlet: Goddeath",
+      "character_id": 447201,
+      "resource_id": 472
+    },
+    {
+      "name_code": 5187,
+      "name": "Rapunzel: Sanctuary",
+      "character_id": 447301,
+      "resource_id": 473
+    },
+    {
+      "name_code": 5188,
+      "name": "Sky",
+      "character_id": 253001,
+      "resource_id": 530
+    },
+    {
+      "name_code": 5189,
+      "name": "Bready: Santa Stollen",
+      "character_id": 352201,
+      "resource_id": 522
+    },
+    {
+      "name_code": 5190,
+      "name": "Quiry: Blind Rudolph",
+      "character_id": 203401,
+      "resource_id": 34
+    }
+  ]
+}

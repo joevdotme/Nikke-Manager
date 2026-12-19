@@ -1,0 +1,2961 @@
+{
+  "source": "https://www.prydwen.gg/nikke/characters",
+  "indexSnapshot": "2026-12-10",
+  "pageCount": 230,
+  "preservedTemplateIds": 195,
+  "additionalProfiles": 35,
+  "notes": [
+    "Generated IDs are stable local keys, not official NIKKE game IDs. Replace them with verified game IDs if another importer requires them.",
+    "The JavaScript keeps the template shape. Numeric overload targets use the upper end of explicit ranges; unnumbered filler uses 4, as in the template. The exact ranges and alternatives are here.",
+    "Base and Treasure guides are separate entries. Existing portrait and asset paths are unchanged; portraits for newly added entries are not included.",
+    "Quiry: Blind Rudolph has no published bossing or PvE cube recommendation in the retrieved Prydwen snapshot. No rating or cube choice was assumed."
+  ],
+  "profiles": [
+    {
+      "name": "2B",
+      "id": 810,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/2b",
+      "pveSkillPath": "1/1/1 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4x Critical Damage"
+      ],
+      "overloadFiller": [
+        "4x Critical Rate",
+        "4× ATK"
+      ]
+    },
+    {
+      "name": "A2",
+      "id": 811,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/a2",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "1-2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Ada Wong",
+      "id": 840,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ada-wong",
+      "pveSkillPath": "4/4/4 → 10/4/4 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "1-2× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit DMG",
+        "4× Charge Speed"
+      ]
+    },
+    {
+      "name": "Ade",
+      "id": 310,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ade",
+      "pveSkillPath": "1/1/1 → 1/5/1",
+      "overloadIdeal": [
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Ade: Agent Bunny",
+      "id": 315,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ade-agent-bunny",
+      "pveSkillPath": "4/4/4 → 4/4/7 → 7/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× ELE",
+        "4× ATK"
+      ]
+    },
+    {
+      "name": "Admi",
+      "id": 172,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/admi",
+      "pveSkillPath": "1/1/1 → 1/1/5",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Aigis",
+      "id": 52616164,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/aigis",
+      "pveSkillPath": "1/1/1 → 1/4/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Alice",
+      "id": 191,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/alice",
+      "pveSkillPath": "1/1/1 → 10/4/10",
+      "overloadIdeal": [
+        "2× Charge Speed",
+        "3-4× ATK",
+        "2-3× Max Ammo",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Alice: Wonderland Bunny",
+      "id": 195,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/alice-wonderland-bunny",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/4 (→ 7/10/4)",
+      "overloadIdeal": [
+        "1-3× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Anchor",
+      "id": 351,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/anchor",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Anchor: Innocent Maid",
+      "id": 355,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/anchor-innocent-maid",
+      "pveSkillPath": "1/1/1 → 4/7/4 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Anis",
+      "id": 12,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/anis",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Anis: Sparkling Summer",
+      "id": 15,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sparkling-summer-anis",
+      "pveSkillPath": "4/4/5 → 7/7/9 → 10/10/9 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage",
+        "Hit Rate"
+      ]
+    },
+    {
+      "name": "Anis: Star",
+      "id": 17,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/anis-star",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Critical Rate",
+        "Critical Damage",
+        "Charge Damage"
+      ]
+    },
+    {
+      "name": "Anne: Miracle Fairy",
+      "id": 121,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/miracle-fairy-anne",
+      "pveSkillPath": "1/1/1 → 4/4/4 (→ 4/4/7)",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Arcana",
+      "id": 581,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/arcana",
+      "pveSkillPath": "4/4/4 → 7/7/4 → 10/10/4 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× ELE",
+        "4× ATK",
+        "2-4× Charge Speed"
+      ]
+    },
+    {
+      "name": "Arcana: Fortune Mate",
+      "id": 583,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/arcana-fortune-mate",
+      "pveSkillPath": "4/4/4 → 10/10/4 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Damage",
+        "4× Crit Rate",
+        "4× Hit Rate"
+      ]
+    },
+    {
+      "name": "Aria",
+      "id": 432,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/aria",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Ark Ranger Black",
+      "id": 570,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ark-ranger-black",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× Crit DMG",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Asuka Shikinami Langley",
+      "id": 830,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/asuka-shikinami-langley",
+      "pveSkillPath": "1/1/1 → 4/4/7 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental DMG",
+        "4× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Asuka Shikinami Langley: Wille",
+      "id": 835,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/asuka-shikinami-langley-wille",
+      "pveSkillPath": "1/1/1 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Avistar",
+      "id": 441,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/avistar",
+      "pveSkillPath": "1/1/1 → 1/4/1 → 4/7/1 (→ 7/10/1)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Bay",
+      "id": 550,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/bay",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Bay (Treasure)",
+      "id": 92741104,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/bay-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Belorta",
+      "id": 60,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/belorta",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Belorta: Pumpkin Witch",
+      "id": 34125046,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/belorta-pumpkin-witch",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Biscuit",
+      "id": 381,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/biscuit",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/4/7 (→ 4/4/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2-4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "0-2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Blanc",
+      "id": 270,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/blanc",
+      "pveSkillPath": "1/1/4 → 4/4/7 → 4/4/10",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Bready",
+      "id": 520,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/bready",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "1× Max Ammo",
+        "2-3× Charge Speed/Critical Rate/Critical Damage"
+      ]
+    },
+    {
+      "name": "Bready: Santa Stollen",
+      "id": 18326671,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/bready-santa-stollen",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/7 (→ 10/10/7)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Brid",
+      "id": 70,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/brid",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Brid: Silent Track",
+      "id": 73,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/brid-silent-track",
+      "pveSkillPath": "4/4/4 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× Crit Rate",
+        "4× Crit Damage",
+        "1-3× Max Ammo"
+      ]
+    },
+    {
+      "name": "Centi",
+      "id": 80,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/centi",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Centi (Treasure)",
+      "id": 7442823,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/centi-treasure",
+      "pveSkillPath": "4/4/4 → 7/7/4 → 10/10/4 (→ 10/10/7)",
+      "overloadIdeal": [
+        "4× Charge Speed",
+        "2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× ELE",
+        "2× ATK"
+      ]
+    },
+    {
+      "name": "Chime",
+      "id": 331,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/chime",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Chisato Nishikigi",
+      "id": 860,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/chisato-nishikigi",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "2-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "2× Hit Rate",
+        "2× Crit Rate",
+        "2× Crit Damage"
+      ]
+    },
+    {
+      "name": "Cinderella",
+      "id": 511,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/cinderella",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 10/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "1~3× Crit Rate/Crit Damage",
+        "1~2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Cinderella: Crystal Wave",
+      "id": 515,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/cinderella-crystal-wave",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "3-4× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit DMG",
+        "Crit Rate"
+      ]
+    },
+    {
+      "name": "Claire Redfield",
+      "id": 842,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/claire-redfield",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Clay",
+      "id": 551,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/clay",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/7/4 (→ 4/10/4)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Cocoa",
+      "id": 311,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/cocoa",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Crow",
+      "id": 110,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/crow",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Crown",
+      "id": 330,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/crown",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "2× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Crit Rate. Crit Damage",
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Crust",
+      "id": 521,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/crust",
+      "pveSkillPath": "1/1/1 → 3/3/3 → 4/4/4 (→ 5/5/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "D",
+      "id": 40,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/d",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "D: Killer Wife",
+      "id": 43,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/d-killer-wife",
+      "pveSkillPath": "4/4/4 → 4/7/4 → 7/10/4 (→ 10/10/7)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Delta",
+      "id": 20,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/delta",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Delta: Ninja Thief",
+      "id": 23,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/delta-ninja-thief",
+      "pveSkillPath": "1/1/1 → 4/1/1 → 7/1/1 (→ 10/3/4)",
+      "overloadIdeal": [],
+      "overloadFiller": [
+        "4× Max Ammo",
+        "4× ELE",
+        "4× ATK"
+      ]
+    },
+    {
+      "name": "Diesel",
+      "id": 72,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/diesel",
+      "pveSkillPath": "1/1/1 → 4/4/4 (→ 4/10/4)",
+      "overloadIdeal": [
+        "3-4× Max Ammo"
+      ],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Diesel (Treasure)",
+      "id": 76013409,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/diesel-treasure",
+      "pveSkillPath": "1/1/1 → 1/4/4 → 1/7/4 (→ 4/10/7)",
+      "overloadIdeal": [
+        "2~3x Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Diesel: Winter Sweets",
+      "id": 75,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/diesel-winter-sweets",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "1-2× Max Ammo",
+        "4× Crit Rate",
+        "4× Crit Damage"
+      ]
+    },
+    {
+      "name": "Dolla",
+      "id": 202,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/dolla",
+      "pveSkillPath": "1/1/1 → 4/4/4 (→ 7/7/4)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Dorothy",
+      "id": 233,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/dorothy",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 10/4/10 (→ 10/7/10)",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Dorothy: Serendipity",
+      "id": 234,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/dorothy-serendipity",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Drake",
+      "id": 101,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/drake",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Drake (Treasure)",
+      "id": 4899127,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/drake-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 10/4/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Max Ammo ×3",
+        "Crit Rate ×3",
+        "Crit Damage ×3",
+        "Hit Rate ×3"
+      ]
+    },
+    {
+      "name": "Drake: Great Villain",
+      "id": 14504563,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/drake-great-villain",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x ELE"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage",
+        "Charge Damage"
+      ]
+    },
+    {
+      "name": "E.H.",
+      "id": 113,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/e-h",
+      "pveSkillPath": "1/1/1 → 4/4/10 → 7/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "3× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Hit Rate",
+        "4× Crit Rate",
+        "4× Crit Damage"
+      ]
+    },
+    {
+      "name": "Ein",
+      "id": 391,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ein",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo",
+        "Charge Speed",
+        "CRIT Rate",
+        "CRIT DMG"
+      ]
+    },
+    {
+      "name": "Elegg",
+      "id": 500,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/elegg",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/4/7 (→ 7/7/10)",
+      "overloadIdeal": [
+        "2-3× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Elegg: Boom and Shock",
+      "id": 502,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/elegg-boom-and-shock",
+      "pveSkillPath": "1/1/1 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo",
+        "Crit DMG",
+        "Crit Rate"
+      ]
+    },
+    {
+      "name": "Emilia",
+      "id": 821,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/emilia",
+      "pveSkillPath": "1/1/1 → 4/4/7 → 4/7/7 (→ 7/10/7)",
+      "overloadIdeal": [
+        "4× Charge Speed",
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Emma",
+      "id": 90,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/emma",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Emma: Tactical Upgrade",
+      "id": 93,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/emma-tactical-upgrade",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x Elemental Damage",
+        "4x ATK",
+        "4x Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Epinel",
+      "id": 241,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/epinel",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Ether",
+      "id": 291,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ether",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Eunhwa",
+      "id": 92,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/eunhwa",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Eunhwa: Tactical Upgrade",
+      "id": 95,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/eunhwa-tactical-upgrade",
+      "pveSkillPath": "1/1/1 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x Elemental Damage",
+        "4x ATK",
+        "2x Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit DMG",
+        "Max Ammo",
+        "Crit Rate"
+      ]
+    },
+    {
+      "name": "Eve",
+      "id": 850,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/eve",
+      "pveSkillPath": "4/4/4 → 10/4/7 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× CRIT DMG"
+      ],
+      "overloadFiller": [
+        "1-2× CRIT Rate",
+        "1× MAX AMMO"
+      ]
+    },
+    {
+      "name": "Exia",
+      "id": 210,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/exia",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Exia (Treasure)",
+      "id": 29632532,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/exia-treasure",
+      "pveSkillPath": "1/1/1 → 1/7/4 → 1/10/7 (→ 1/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× Attack"
+      ],
+      "overloadFiller": [
+        "4× Charge Speed",
+        "Crit Rate",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Flora",
+      "id": 411,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/flora",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/7/7",
+      "overloadIdeal": [
+        "4× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Flora (Treasure)",
+      "id": 6649178,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/flora-treasure",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10",
+      "overloadIdeal": [],
+      "overloadFiller": [
+        "4× ELE",
+        "4× ATK",
+        "2-4× Max Ammo"
+      ]
+    },
+    {
+      "name": "Folkwang",
+      "id": 242,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/folkwang",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Frima (Treasure)",
+      "id": 1329629,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/frima-treasure",
+      "pveSkillPath": "1/1/1 → 1/4/4 → 1/7/7 (→ 1/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo",
+        "4× Charge Speed"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Grave",
+      "id": 514,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/grave",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 7/4/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Crit Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Guillotine",
+      "id": 180,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/guillotine",
+      "pveSkillPath": "1/1/1 → 4/7/4 (→ 4/10/4)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Guillotine: Winter Slayer",
+      "id": 182,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/guillotine-winter-slayer",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "2× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2× Hit Rate",
+        "2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Guilty",
+      "id": 400,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/guilty",
+      "pveSkillPath": "1/1/1 → 7/1/1 (→ 10/4/4)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Guilty: Mighty Bunny",
+      "id": 36469798,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/guilty-mighty-bunny",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Charge Speed",
+        "Crit.Rate",
+        "Crit.DMG >= Charge Damage"
+      ]
+    },
+    {
+      "name": "Harran",
+      "id": 230,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/harran",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Charge Speed",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Helm",
+      "id": 352,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/helm",
+      "pveSkillPath": "1/1/4 → 4/4/4 → 4/4/7 (→ 7/7/7)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Helm (Treasure)",
+      "id": 24749748,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/helm-treasure",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4x Crit Rate/Damage",
+        "4x Charge Speed",
+        "1× Ammo"
+      ]
+    },
+    {
+      "name": "Helm: Aquamarine",
+      "id": 353,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/aqua-marine-helm",
+      "pveSkillPath": "1/1/1 → 4/7/4 → 4/10/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Himeno",
+      "id": 802,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/himeno",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Isabel",
+      "id": 231,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/isabel",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Jackal",
+      "id": 111,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/jackal",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× Charge Speed",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Jill Valentine",
+      "id": 841,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/jill-valentine",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Julia",
+      "id": 150,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/julia",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Julia (Treasure)",
+      "id": 43325114,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/julia-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "1× Max Ammo",
+        "3× Crit Rate"
+      ]
+    },
+    {
+      "name": "K",
+      "id": 41,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/k",
+      "pveSkillPath": "4/4/4 → 7/7/4 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Damage"
+      ]
+    },
+    {
+      "name": "Kilo",
+      "id": 361,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/kilo",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/4/7",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4x Crit Rate",
+        "4x Crit Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Kurumi",
+      "id": 862,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/kurumi",
+      "pveSkillPath": "1/1/1 → 1/1/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Label",
+      "id": 582,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/label",
+      "pveSkillPath": "1/1/1 → 1/4/1 → 1/7/1 (→ 1/10/1)",
+      "overloadIdeal": [
+        "4× ELE",
+        "1-2× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2-3× Crit Rate",
+        "2-3× Crit DMG"
+      ]
+    },
+    {
+      "name": "Laplace",
+      "id": 100,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/laplace",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "4× Charge Speed"
+      ],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Laplace (Treasure)",
+      "id": 36897977,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/laplace-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/7 → 4/7/10 (→ 4/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "0-2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Laplace: Ultimate Hero",
+      "id": 103,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/laplace-ultimate-hero",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": [
+        "ATK",
+        "Crit Rate",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Leona",
+      "id": 382,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/leona",
+      "pveSkillPath": "1/1/1 → 4/7/4 → 7/7/7",
+      "overloadIdeal": [
+        "1-3× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Liberalio",
+      "id": 262,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/liberalio",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "3× Charge Speed",
+        "3× Critical DMG"
+      ]
+    },
+    {
+      "name": "Lily",
+      "id": 852,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/lily",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Liter",
+      "id": 82,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/liter",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 7/4/10 (→ 10/4/10)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Ludmilla",
+      "id": 190,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ludmilla",
+      "pveSkillPath": "1/1/1 → 1/4/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Ludmilla: Winter Owner",
+      "id": 194,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ludmilla-winter-owner",
+      "pveSkillPath": "4/4/4 → 7/4/5 → 10/4/10 (→ 10/7/10)",
+      "overloadIdeal": [
+        "2× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2× Max Ammo",
+        "2× Crit Rate",
+        "2× Crit Damage"
+      ]
+    },
+    {
+      "name": "Maiden",
+      "id": 181,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/maiden",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Maiden: Ice Rose",
+      "id": 183,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/maiden-ice-rose",
+      "pveSkillPath": "4/7/4 → 4/10/4 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "2-3× Charge Speed"
+      ]
+    },
+    {
+      "name": "Makima",
+      "id": 800,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/makima",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mana",
+      "id": 290,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mana",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Marciana",
+      "id": 321,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/marciana",
+      "pveSkillPath": "4/4/1",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Marciana: Marine Study",
+      "id": 322,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/marciana-marine-study",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "4× Crit DMG"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mari Makinami Illustrious",
+      "id": 832,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mari-makinami-illustrious",
+      "pveSkillPath": "4/4/4 → 4/4/7 → 7/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Marian: Queen",
+      "id": 79288889,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/marian-queen",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-4× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Mary",
+      "id": 130,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mary",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mary: Bay Goddess",
+      "id": 132,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/bay-goddess-mary",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mast",
+      "id": 350,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mast",
+      "pveSkillPath": "1/1/1 → 4/4/4 (→ 7/4/7)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mast: Romantic Maid",
+      "id": 354,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mast-romantic-maid",
+      "pveSkillPath": "1/1/1 → 4/7/4 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "3x Hit Rate",
+        "3x Max Ammo"
+      ]
+    },
+    {
+      "name": "Maxwell",
+      "id": 102,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/maxwell",
+      "pveSkillPath": "4/1/4 → 7/1/4 → 10/1/7 (→ 10/4/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2-4× Crit Damage",
+        "0-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Maxwell: Ordinary Mechanic",
+      "id": 52340024,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/maxwell-ordinary-mechanic",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "0-2× Max Ammo",
+        "0-4× Charge Speed",
+        "0-4× ATK"
+      ]
+    },
+    {
+      "name": "Mica",
+      "id": 61,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mica",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mica: Snow Buddy",
+      "id": 62,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mica-snow-buddy",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mihara",
+      "id": 161,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mihara",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mihara: Bonding Chain",
+      "id": 162,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mihara-bonding-chain",
+      "pveSkillPath": "1/1/1 → 5/5/5 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage",
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Milk",
+      "id": 141,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/milk",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Milk (Treasure)",
+      "id": 73233889,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/milk-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/4",
+      "overloadIdeal": [],
+      "overloadFiller": [
+        "1× Max Ammo",
+        "3-4× Charge Speed"
+      ]
+    },
+    {
+      "name": "Milk: Blooming Bunny",
+      "id": 143,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/milk-blooming-bunny",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× Max Ammo",
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Mint",
+      "id": 600,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mint",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 10/7/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Miranda",
+      "id": 32,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/miranda",
+      "pveSkillPath": "1/1/1 → 1/4/4 → 4/4/7 (→ 4/7/10)",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Miranda (Treasure)",
+      "id": 70811764,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/miranda-treasure",
+      "pveSkillPath": "1/1/1 → 1/4/4 → 1/7/7 (→ 7/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Misato Katsuragi",
+      "id": 833,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/misato-katsuragi",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Modernia",
+      "id": 260,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/modernia",
+      "pveSkillPath": "4/4/4 → 7/7/4 → 10/10/4",
+      "overloadIdeal": [
+        "4× Max Ammo",
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "1× Hit Rate",
+        "1-2× Crit Rate"
+      ]
+    },
+    {
+      "name": "Moran",
+      "id": 281,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/moran",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Moran (Treasure)",
+      "id": 86444204,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/moran-treasure",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Ele",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Damage",
+        "4× Crit Rate",
+        "4× Defense"
+      ]
+    },
+    {
+      "name": "Mori",
+      "id": 590,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/mori",
+      "pveSkillPath": "1/1/1 → 1/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "N102",
+      "id": 120,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/n102",
+      "pveSkillPath": "1/1/1 → 1/1/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Naga",
+      "id": 450,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/naga",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4x Crit Rate/Damage"
+      ]
+    },
+    {
+      "name": "Nayuta",
+      "id": 223,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/nayuta",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 10/5/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Rate",
+        "4× Crit Damage",
+        "4× Charge Damage"
+      ]
+    },
+    {
+      "name": "Neon",
+      "id": 11,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/neon",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Neon: Blue Ocean",
+      "id": 14,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/blue-ocean-neon",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Neon: Vision Eye",
+      "id": 18,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/neon-vision-eye",
+      "pveSkillPath": "4/4/4 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× CS",
+        "2-3× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Nero",
+      "id": 380,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/nero",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Neve",
+      "id": 193,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/neve",
+      "pveSkillPath": "1/1/1 → 1/4/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Nihilister",
+      "id": 261,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/nihilister",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Noah",
+      "id": 232,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/noah",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ]
+    },
+    {
+      "name": "Noir",
+      "id": 271,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/noir",
+      "pveSkillPath": "1/1/1 → 7/5/4 → 10/9/4 (→ 10/10/4)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "2-3x Ammo",
+        "4x ATK"
+      ],
+      "overloadFiller": [
+        "4x Crit Rate/Damage"
+      ]
+    },
+    {
+      "name": "Noise",
+      "id": 430,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/noise",
+      "pveSkillPath": "1/4/4 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ]
+    },
+    {
+      "name": "Novel",
+      "id": 212,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/novel",
+      "pveSkillPath": "1/1/1 → 1/1/7 (→ 4/4/10)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Pascal",
+      "id": 812,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/pascal",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "1-2× Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Pepper",
+      "id": 131,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/pepper",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "4× DF"
+      ]
+    },
+    {
+      "name": "Phantom",
+      "id": 580,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/phantom",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/4 (→ 10/10/7)",
+      "overloadIdeal": [
+        "4× Elemental DMG",
+        "4× ATK",
+        "2-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "2× Hit-Rate",
+        "1-2× CRIT DMG",
+        "1-2× CRIT Rate",
+        "2× Ammo"
+      ]
+    },
+    {
+      "name": "Phantom (Treasure)",
+      "id": 85329166,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/phantom-treasure",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Dmg",
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Poli",
+      "id": 30,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/poli",
+      "pveSkillPath": "1/1/4 → 4/4/4 → 4/4/7 (→ 4/4/10)",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Poli (Treasure)",
+      "id": 28706840,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/poli-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/4/7 (→ 4/4/10)",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Power",
+      "id": 801,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/power",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Charge Speed",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Prika",
+      "id": 601,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/prika",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/7)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Privaty",
+      "id": 170,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/privaty",
+      "pveSkillPath": "4/1/1 → 7/1/1 (→ 10/4/4)",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Privaty (Treasure)",
+      "id": 42085415,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/privaty-treasure",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x Ele",
+        "4x ATK"
+      ],
+      "overloadFiller": [
+        "4x Crit rate",
+        "4x Crit damage"
+      ]
+    },
+    {
+      "name": "Privaty: Unkind Maid",
+      "id": 313,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/privaty-unkind-maid",
+      "pveSkillPath": "1/1/4 → 4/4/4 → 7/7/4 (→ 10/10/7)",
+      "overloadIdeal": [
+        "3-4× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2-3× Hit Rate",
+        "2-3× Crit Rate",
+        "2-3× Crit Damage"
+      ]
+    },
+    {
+      "name": "Product 08",
+      "id": 302,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/product-08",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Product 12",
+      "id": 303,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/product-12",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Product 23",
+      "id": 307,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/product-23",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Queen (Makoto Niijima)",
+      "id": 83912274,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/queen-makoto",
+      "pveSkillPath": "4/7/4 → 7/10/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x Ele"
+      ],
+      "overloadFiller": [
+        "ATK",
+        "Crit Rate",
+        "Crit Damage",
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Quency",
+      "id": 402,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/quency",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Quency: Escape Queen",
+      "id": 403,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/quency-escape-queen",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/8 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2-3× Max Ammo",
+        "1-2 Hit Rate"
+      ],
+      "overloadFiller": [
+        "1-2× CRIT DMG",
+        "1-2× CRIT Rate",
+        "1× Hit Rate",
+        "1× Ammo"
+      ]
+    },
+    {
+      "name": "Quiry",
+      "id": 33,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/quiry",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Quiry: Blind Rudolph",
+      "id": 31514426,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/quiry-blind-rudolph",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "missing": [
+        "build.bossing",
+        "build.cube.pve"
+      ]
+    },
+    {
+      "name": "Ram",
+      "id": 822,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/ram",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rapi",
+      "id": 10,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rapi",
+      "pveSkillPath": "1/1/1 → 3/3/3",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rapi: Red Hood",
+      "id": 16,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rapi-red-hood",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rapunzel",
+      "id": 221,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rapunzel",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed",
+        "2-4× Ammo",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "4× ATK"
+      ]
+    },
+    {
+      "name": "Rapunzel: Pure Grace",
+      "id": 226,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rapunzel-pure-grace",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rapunzel: Sanctuary",
+      "id": 14321306,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/rapunzel-sanctuary",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo",
+        "Crit Damage",
+        "Crit Rate"
+      ]
+    },
+    {
+      "name": "Raven",
+      "id": 851,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/raven",
+      "pveSkillPath": "4/4/4 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage",
+        "1× Max Ammo"
+      ]
+    },
+    {
+      "name": "Red Hood",
+      "id": 470,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/red-hood",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "1-2× Max Ammo",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2-3× Charge Speed"
+      ]
+    },
+    {
+      "name": "Rei",
+      "id": 392,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rei",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rei Ayanami",
+      "id": 831,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rei-ayanami",
+      "pveSkillPath": "4/4/7 → 7/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rei Ayanami (Tentative Name)",
+      "id": 834,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rei-ayanami-tentative-name",
+      "pveSkillPath": "1/1/1 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2-4× Ammo"
+      ],
+      "overloadFiller": [
+        "2× Crit Damage",
+        "2× Crit Rate"
+      ]
+    },
+    {
+      "name": "Rem",
+      "id": 820,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rem",
+      "pveSkillPath": "4/4/4 → 7/4/4 → 10/4/7 (→ 10/7/10)",
+      "overloadIdeal": [
+        "4× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Damage"
+      ]
+    },
+    {
+      "name": "Rosanna",
+      "id": 280,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rosanna",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage"
+      ],
+      "overloadFiller": [
+        "4× Crit Rate"
+      ]
+    },
+    {
+      "name": "Rosanna (Treasure)",
+      "id": 42259408,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/rosanna-treasure",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x Ele",
+        "2x Ammo"
+      ],
+      "overloadFiller": [
+        "4x Ele",
+        "2x Ammo",
+        "4x Crit rate",
+        "2x ATK"
+      ]
+    },
+    {
+      "name": "Rosanna: Chic Ocean",
+      "id": 283,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rosanna-chic-ocean",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/7/10 (→ 7/10/10)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rouge",
+      "id": 272,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rouge",
+      "pveSkillPath": "1/1/1 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× ELE",
+        "4× ATK"
+      ]
+    },
+    {
+      "name": "Rumani",
+      "id": 240,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rumani",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "4× DEF"
+      ]
+    },
+    {
+      "name": "Rupee",
+      "id": 200,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/rupee",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Rupee: Winter Shopper",
+      "id": 203,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/winter-shopper-rupee",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sakura",
+      "id": 282,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sakura",
+      "pveSkillPath": "1/1/1 → 4/4/4 (→ 4/4/7)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sakura Suzuhara",
+      "id": 836,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sakura-suzuhara",
+      "pveSkillPath": "1/1/1 → 4/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sakura: Bloom in Summer",
+      "id": 284,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sakura-bloom-in-summer",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 5/7/7 (→ 7/10/10)",
+      "overloadIdeal": [
+        "4× Elemental DMG",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× CRIT DMG"
+      ]
+    },
+    {
+      "name": "Scarlet",
+      "id": 222,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/scarlet",
+      "pveSkillPath": "4/4/4 → 7/4/4 → 10/4/7 (→ 10/4/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Max Ammo"
+      ],
+      "overloadFiller": [
+        "1-2× Hit Rate",
+        "1-2× Crit Rate",
+        "1-2× Crit Damage"
+      ]
+    },
+    {
+      "name": "Scarlet: Black Shadow",
+      "id": 225,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/scarlet-black-shadow",
+      "pveSkillPath": "4/4/4 → 7/4/7 → 10/7/10",
+      "overloadIdeal": [
+        "1× Max Ammo",
+        "1× Charge Speed",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "3× Charge Speed"
+      ]
+    },
+    {
+      "name": "Scarlet: Goddeath",
+      "id": 90768576,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/scarlet-goddeath",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/10",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage"
+      ]
+    },
+    {
+      "name": "Signal",
+      "id": 22,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/signal",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sin",
+      "id": 401,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sin",
+      "pveSkillPath": "1/1/1 (→ 4/4/4)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sin: Swift Bunny",
+      "id": 100200699,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/sin-swift-bunny",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Crit Rate",
+        "Crit Damage",
+        "Charge Damage"
+      ]
+    },
+    {
+      "name": "Siren",
+      "id": 513,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/siren",
+      "pveSkillPath": "4/4/4 → 7/4/4 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Crit Rate",
+        "4× Crit Damage",
+        "4× Max Ammo"
+      ]
+    },
+    {
+      "name": "Sky",
+      "id": 4183599,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/sky",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Snow Crane",
+      "id": 620,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/snow-crane",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Snow White",
+      "id": 220,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/snow-white",
+      "pveSkillPath": "1/1/1 → 4/4/10 (→ 4/7/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "4× Crit Damage"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Snow White: Heavy Arms",
+      "id": 471,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/snow-white-heavy-arms",
+      "pveSkillPath": "4/4/4 → 7/7/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "1× Max Ammo",
+        "3~4× Crit Rate",
+        "3~4× Crit DMG"
+      ]
+    },
+    {
+      "name": "Snow White: Innocent Days",
+      "id": 224,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/innocent-dayss-snow-white",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soda",
+      "id": 312,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soda",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soda: Twinkling Bunny",
+      "id": 314,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soda-twinkling-bunny",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "1-2× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "1-2× Hit Rate",
+        "1-2× Crit Rate",
+        "1-2× Crit Damage"
+      ]
+    },
+    {
+      "name": "Soldier EG",
+      "id": 300,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soldier-eg",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soldier FA",
+      "id": 301,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soldier-fa",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soldier OW",
+      "id": 306,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soldier-ow",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soline",
+      "id": 71,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soline",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Soline: Frost Ticket",
+      "id": 74,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/soline-frost-ticket",
+      "pveSkillPath": "1/1/1 → 4/1/1 → 8/1/1 (→ 10/4/1)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "4× Critical DMG",
+        "4× Critical Rate",
+        "1-2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Sora",
+      "id": 532,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sora",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/7/4 (→ 4/10/4)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sugar",
+      "id": 140,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/sugar",
+      "pveSkillPath": "1/1/1 → 1/5/5",
+      "overloadIdeal": [
+        "2-3× Max Ammo",
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Sugar (Treasure)",
+      "id": 37014326,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/sugar-treasure",
+      "pveSkillPath": "4/4/4 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "1-2× Max Ammo"
+      ]
+    },
+    {
+      "name": "Takina Inoue",
+      "id": 861,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/takina-inoue",
+      "pveSkillPath": "1/1/1 → 4/7/7 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "4× ATK",
+        "2× Max Ammo"
+      ],
+      "overloadFiller": [
+        "2× Hit Rate",
+        "2× Crit Rate",
+        "2× Crit DMG"
+      ]
+    },
+    {
+      "name": "Tia",
+      "id": 451,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/tia",
+      "pveSkillPath": "4/1/1 → 7/4/4 → 10/4/4",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Tove",
+      "id": 192,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/tove",
+      "pveSkillPath": "1/1/1 → 9/4/4 → 9/7/7 (→ 9/10/10)",
+      "overloadIdeal": [
+        "1-4× Max Ammo"
+      ],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Tove (Treasure)",
+      "id": 58376911,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/tove-treasure",
+      "pveSkillPath": "1/1/1 → 3/4/4 → 6/7/7 (→ 9/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "1× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Trina",
+      "id": 412,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/trina",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/7/7 (→ 4/10/10)",
+      "overloadIdeal": [
+        "4× Charge speed",
+        "1-3× Max Ammo"
+      ],
+      "overloadFiller": [
+        "Elemental Damage",
+        "ATK"
+      ]
+    },
+    {
+      "name": "Trony",
+      "id": 501,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/trony",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 4/4/7 (→ 4/4/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK",
+        "2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Velvet",
+      "id": 316,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/velvet",
+      "pveSkillPath": "1/5/1 → 1/10/1 → 7/10/10 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× ELE",
+        "2-4× ATK",
+        "0-2× Max Ammo",
+        "2-4× Charge Speed"
+      ],
+      "overloadFiller": [
+        "4× Crit Damage",
+        "4× Crit Rate"
+      ]
+    },
+    {
+      "name": "Vesti",
+      "id": 91,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/vesti",
+      "pveSkillPath": "1/1/1 → 4/4/4",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "4× Charge Speed"
+      ]
+    },
+    {
+      "name": "Vesti: Tactical Upgrade",
+      "id": 94,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/vesti-tactical-upgrade",
+      "pveSkillPath": "1/1/1 → 4/7/7 → 7/10/10",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "2× Ammo",
+        "2× Charge Speed",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "Max Ammo",
+        "Crit Damage",
+        "Crit Rate"
+      ]
+    },
+    {
+      "name": "Viper",
+      "id": 112,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/viper",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [
+        "4× ATK",
+        "4× Elemental Damage",
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Viper (Treasure)",
+      "id": 85442699,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/viper-treasure",
+      "pveSkillPath": "1/1/1 → 4/4/4 → 7/4/7 (→ 10/4/10)",
+      "overloadIdeal": [
+        "0-4× Max Ammo",
+        "4x Attack",
+        "4x Elemental Damage"
+      ],
+      "overloadFiller": [
+        "1-4× Hit Rate"
+      ]
+    },
+    {
+      "name": "Volume",
+      "id": 431,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/volume",
+      "pveSkillPath": "1/1/1 → 1/1/4 → 1/4/4 (→ 1/7/7)",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Yan",
+      "id": 201,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/yan",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Yukiko Amagi",
+      "id": 60813149,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/yukiko",
+      "pveSkillPath": "4/7/4 → 7/10/7 → 10/10/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4x ELE",
+        "2-3x Max Ammo"
+      ],
+      "overloadFiller": [
+        "ATK",
+        "Crit Rate",
+        "Crit Damage",
+        "Max Ammo"
+      ]
+    },
+    {
+      "name": "Yulha",
+      "id": 171,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/yulha",
+      "pveSkillPath": "1/1/1 → 1/4/1 → 1/7/1 (→ 1/10/1)",
+      "overloadIdeal": [
+        "1-2× Max Ammo"
+      ],
+      "overloadFiller": []
+    },
+    {
+      "name": "Yuni",
+      "id": 160,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/yuni",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "Zwei",
+      "id": 390,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/zwei",
+      "pveSkillPath": "1/1/1 → 4/1/4 → 7/4/7 (→ 10/7/10)",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "Zwei (Treasure)",
+      "id": 70595513,
+      "idOrigin": "local-generated",
+      "url": "https://www.prydwen.gg/nikke/characters/zwei-treasure",
+      "pveSkillPath": "1/1/1 → 7/4/7 → 10/7/7 (→ 10/10/10)",
+      "overloadIdeal": [
+        "4× Elemental Damage",
+        "4× ATK"
+      ],
+      "overloadFiller": [
+        "2× Hit Rate",
+        "2× Crit Rate",
+        "2× Crit DMG"
+      ]
+    },
+    {
+      "name": "Frima",
+      "id": 142,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/frima",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": [],
+      "note": "The legacy portrait slug is kept. This base record now uses the base guide; the Treasure build is listed separately."
+    },
+    {
+      "name": "iDoll Flower",
+      "id": 304,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/idoll-flower",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "iDoll Ocean",
+      "id": 305,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/idoll-ocean",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    },
+    {
+      "name": "iDoll Sun",
+      "id": 308,
+      "idOrigin": "template",
+      "url": "https://www.prydwen.gg/nikke/characters/idoll-sun",
+      "pveSkillPath": "1/1/1",
+      "overloadIdeal": [],
+      "overloadFiller": []
+    }
+  ]
+}
