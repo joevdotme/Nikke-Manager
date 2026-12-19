@@ -93,11 +93,7 @@ function headIsOnMain() {
     }
 }
 
-function mainVersion() {
-    return git(["show", "origin/main:VERSION"]).trim();
-}
-
-function pushRelease(next) {
+function pushRelease(kind) {
     if (process.env.GITHUB_REPOSITORY !== "joevdotme/Nikke-Manager") {
         console.log("VERSION is bumped on joevdotme/Nikke-Manager only.");
         process.exit(0);
@@ -115,16 +111,19 @@ function pushRelease(next) {
         if (!err.status) throw err;
     }
     const remote = `https://x-access-token:${token}@github.com/joevdotme/Nikke-Manager.git`;
+    let next = null;
     for (let attempt = 1; attempt <= 5; attempt++) {
         fetchMain();
-        const current = fs.readFileSync(versionPath, "utf8").trim();
-        if (headIsOnMain() && mainVersion() !== current) {
-            console.log(`VERSION ${mainVersion()} is already on main.`);
+        if (attempt > 1 && headIsOnMain()) {
+            console.log(`Pushed VERSION ${next}`);
             return;
         }
+        git(["reset", "--hard", "origin/main"]);
+        const latest = fs.readFileSync(versionPath, "utf8").trim() || "0.0.0";
+        next = applyBump(latest, kind);
+        fs.writeFileSync(versionPath, `${next}\n`);
         git(["add", "--", "VERSION"]);
-        const dirty = git(["status", "--porcelain", "--", "VERSION"]).trim();
-        if (dirty) git(["commit", "-m", `chore(release): v${next} [skip ci]`]);
+        git(["commit", "-m", `chore(release): v${next} [skip ci]`]);
         try {
             execFileSync("git", ["push", remote, "HEAD:main"], { cwd: root, stdio: "inherit" });
             console.log(`Pushed VERSION ${next}`);
@@ -132,16 +131,6 @@ function pushRelease(next) {
         } catch (err) {
             if (attempt === 5) throw err;
             console.error(`VERSION push failed on attempt ${attempt}. Rebasing onto main.`);
-            git(["reset", "--hard", "origin/main"]);
-            const latest = fs.readFileSync(versionPath, "utf8").trim() || "0.0.0";
-            const kind = highestKind(commitMessages());
-            const recomputed = kind ? applyBump(latest, kind) : null;
-            if (!recomputed || recomputed === latest) {
-                console.log("No VERSION bump after main moved.");
-                return;
-            }
-            next = recomputed;
-            fs.writeFileSync(versionPath, `${next}\n`);
         }
     }
 }
@@ -162,8 +151,11 @@ function main() {
     }
     console.log(`${current} -> ${next} (${kind})`);
     if (!process.argv.includes("--write")) return;
+    if (process.argv.includes("--push")) {
+        pushRelease(kind);
+        return;
+    }
     fs.writeFileSync(versionPath, `${next}\n`);
-    if (process.argv.includes("--push")) pushRelease(next);
 }
 
 module.exports = { bumpKind, highestKind, applyBump };

@@ -57,11 +57,10 @@ if ! git push "$remote" "HEAD:refs/heads/${branch}"; then
         gh pr merge --repo joevdotme/Nikke-Manager "$existing" --squash --auto
         exit 0
     fi
-    if ! git ls-remote --exit-code "$remote" "refs/heads/${branch}" >/dev/null; then
+    if ! git push --force "$remote" "HEAD:refs/heads/${branch}"; then
         echo "Could not push ${branch}."
         exit 1
     fi
-    echo "Branch ${branch} is already on the remote. Opening the pull request for it."
 fi
 body="$(mktemp)"
 {
