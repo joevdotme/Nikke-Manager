@@ -50,7 +50,13 @@ const NAME_OVERRIDES = {
     Claire: "Claire Redfield",
     Misato: "Misato Katsuragi",
     "Little Mermaid": "Siren",
+    Yukiko: "Yukiko Amagi",
+    "Queen (Makoto)": "Queen (Makoto Niijima)",
 };
+
+const NAME_OVERRIDES_LOWER = Object.fromEntries(
+    Object.entries(NAME_OVERRIDES).map(([k, v]) => [k.toLowerCase(), v]),
+);
 
 // Keyed by the extension's game ID (BlablaLink resource_id; see
 // knowledge/blablalink-nikke-identifiers.json). Newer Nikkes arrive from the
@@ -79,9 +85,10 @@ const ID_OVERRIDES = {
 function resolveNikkeName(scraperName, gameId) {
     if (ID_OVERRIDES[gameId]) return ID_OVERRIDES[gameId];
     if (NAME_OVERRIDES[scraperName]) return NAME_OVERRIDES[scraperName];
+    const lower = String(scraperName || "").toLowerCase();
+    if (NAME_OVERRIDES_LOWER[lower]) return NAME_OVERRIDES_LOWER[lower];
     const exact = NIKKE_DATABASE.find((n) => n.name === scraperName);
     if (exact) return exact.name;
-    const lower = String(scraperName || "").toLowerCase();
     const ci = NIKKE_DATABASE.find((n) => n.name.toLowerCase() === lower);
     if (ci) return ci.name;
     return scraperName;
@@ -247,6 +254,7 @@ function mergeScraperData(prev, scraperData) {
         const resolvedName = resolveNikkeName(entry && entry.name, gameId);
         let rec = working.find((n) => n.gameId != null && String(n.gameId) === String(gameId));
         if (!rec) rec = working.find((n) => n.name === resolvedName);
+        if (!rec) rec = working.find((n) => resolveNikkeName(n.name) === resolvedName);
 
         if (rec && seen.has(rec)) {
             stats.duplicatesSkipped++;

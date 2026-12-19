@@ -352,7 +352,16 @@ function migrateCrossoverRosterNames() {
     const next = [];
     for (const nikke of state.nikkes) {
         const canonical = ROSTER_NAME_ALIASES[nikke.name];
-        if (canonical) nikke.name = canonical;
+        if (canonical) {
+            nikke.name = canonical;
+            delete nikke.unrecognized;
+            if (
+                (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) &&
+                typeof dbOverloadToPriorities === "function"
+            ) {
+                nikke.priorities = dbOverloadToPriorities(canonical);
+            }
+        }
         const existing = keptByName.get(nikke.name);
         if (!existing) {
             keptByName.set(nikke.name, nikke);

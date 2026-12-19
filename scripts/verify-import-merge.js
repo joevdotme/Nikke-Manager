@@ -254,6 +254,25 @@ check("13. mergeScraperData does not mutate its prev argument", () => {
     eq(JSON.stringify(prev), before, "prev unchanged");
 });
 
+check("14. manually added short-name row without gameId matches canonical import", () => {
+    const custom = [{ line: "ATK", tier: "Ideal", count: 4, targetTier: 11 }];
+    const asuka = Object.assign(mkNikke("Asuka", false, false, true, "Fire", "AR"), { priorities: custom });
+    const yukiko = Object.assign(mkNikke("Yukiko", false, false, true, "Fire", "SR"), { priorities: custom });
+    const out = mergeScraperData(prevState([asuka, yukiko]), {
+        "830": scrapeEntry({ name: "Asuka", power: 50000 }),
+        "871": scrapeEntry({ name: "Yukiko", power: 60000 }),
+    });
+
+    eq(out.nikkes.length, 2, "both matched, not duplicated or dropped");
+    eq(out.stats.updated, 2, "stats.updated");
+    eq(out.stats.added, 0, "stats.added");
+    eq(out.stats.removed, 0, "stats.removed");
+    eq(out.nikkes[0].name, "Asuka Shikinami Langley", "Asuka canonicalized");
+    eq(out.nikkes[0].priorities, custom, "Asuka custom priorities kept");
+    eq(out.nikkes[1].name, "Yukiko Amagi", "Yukiko canonicalized");
+    eq(out.nikkes[1].priorities, custom, "Yukiko custom priorities kept");
+});
+
 // ── Report ───────────────────────────────────────────────────
 console.log(`\n${passed} passed, ${failures.length} failed\n`);
 process.exit(failures.length ? 1 : 0);
