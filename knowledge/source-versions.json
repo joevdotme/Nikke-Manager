@@ -1,9 +1,9 @@
 {
   "game": {
-    "catalogHash": "3472fbe1f29c282628d4c00d2bdd4eb449c81e9b8f3b0cb0d6405325bfc2744c",
-    "syncedAt": "2026-11-24T04:39:22.814Z",
-    "buildId": "3203",
-    "versionName": "NIKKE.PC_Offcial_GL_153.6.10",
+    "catalogHash": "21d7c467e9c16a331f9ef0ef5fae017b8c0ad7ffbe69c65fc7dd0ba0d6548d52",
+    "syncedAt": "2026-12-18T01:49:50.567Z",
+    "buildId": "3284",
+    "versionName": "NIKKE.PC_Offcial_GL_154.8.6",
     "cdnRoot": "https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587"
   },
   "prydwen": {},
