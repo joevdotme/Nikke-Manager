@@ -317,11 +317,192 @@ function load() {
     } catch (e) {}
 }
 
+// Short names the catalog job briefly stored as separate Nikkes.
+// Saved rosters still using those names are moved onto the full-name records.
+const ROSTER_NAME_ALIASES = {
+    "Little Mermaid": "Siren",
+    Asuka: "Asuka Shikinami Langley",
+    Mari: "Mari Makinami Illustrious",
+    Misato: "Misato Katsuragi",
+    "Rei (Tentative Name)": "Rei Ayanami (Tentative Name)",
+    "Asuka: WILLE": "Asuka Shikinami Langley: Wille",
+    Ada: "Ada Wong",
+    Jill: "Jill Valentine",
+    Claire: "Claire Redfield",
+    Chisato: "Chisato Nishikigi",
+    Takina: "Takina Inoue",
+    "Queen (Makoto)": "Queen (Makoto Niijima)",
+    Yukiko: "Yukiko Amagi",
+};
+
+function filledGearLineCount(nikke) {
+    let count = 0;
+    if (!nikke || !nikke.gear) return 0;
+    for (const slot of Object.values(nikke.gear)) {
+        for (const line of (slot && slot.lines) || []) {
+            if (line && line.stat) count += 1;
+        }
+    }
+    return count;
+}
+
+function prioritiesAreDefault(nikke) {
+    if (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) return true;
+    if (typeof dbOverloadToPriorities !== "function" || typeof samePriorities !== "function") return false;
+    return samePriorities(nikke.priorities, dbOverloadToPriorities(nikke.name));
+}
+
+function mergeCrossoverRecord(survivor, dropped) {
+    if (!survivor.gameId && dropped.gameId) survivor.gameId = dropped.gameId;
+    for (const field of ["power", "bond", "limitBreak", "cores"]) {
+        if (!survivor[field] && dropped[field]) survivor[field] = dropped[field];
+    }
+    for (const field of ["skill1", "skill2", "skill3"]) {
+        if ((survivor[field] == null || survivor[field] === 1) && dropped[field] > 1) {
+            survivor[field] = dropped[field];
+        }
+    }
+    if (!survivor.cube && dropped.cube) survivor.cube = dropped.cube;
+    if (!survivor.doll && dropped.doll) survivor.doll = dropped.doll;
+    if (prioritiesAreDefault(survivor) && Array.isArray(dropped.priorities) && dropped.priorities.length) {
+        survivor.priorities = dropped.priorities;
+    }
+    if (dropped.gear && typeof dropped.gear === "object") {
+        if (!survivor.gear || typeof survivor.gear !== "object") survivor.gear = {};
+        for (const [slotName, droppedSlot] of Object.entries(dropped.gear)) {
+            if (!droppedSlot || typeof droppedSlot !== "object") continue;
+            const survivorSlot = survivor.gear[slotName];
+            if (!survivorSlot || typeof survivorSlot !== "object") {
+                survivor.gear[slotName] = droppedSlot;
+                continue;
+            }
+            if (!survivorSlot.lv && droppedSlot.lv) survivorSlot.lv = droppedSlot.lv;
+            if (!survivorSlot.tier && droppedSlot.tier) survivorSlot.tier = droppedSlot.tier;
+            if (!Array.isArray(survivorSlot.lines)) survivorSlot.lines = [];
+            while (survivorSlot.lines.length < 3) {
+                survivorSlot.lines.push({ stat: "", val: "", locked: false });
+            }
+            const droppedLines = Array.isArray(droppedSlot.lines) ? droppedSlot.lines : [];
+            const canonicalStat = (stat) => {
+                const renamed = {
+                    "Elemental Damage": "Ele Dmg",
+                    "Elemental Dmg": "Ele Dmg",
+                    "Critical Rate": "Crit Rate",
+                    "Critical Damage": "Crit Dmg",
+                    "Critical Dmg": "Crit Dmg",
+                    "Charge Speed": "Charge Spd",
+                };
+                return (stat && renamed[stat]) || stat || "";
+            };
+            droppedLines.forEach((droppedLine, index) => {
+                if (!droppedLine || !droppedLine.stat) return;
+                const droppedStat = canonicalStat(droppedLine.stat);
+                const existing = survivorSlot.lines.find(
+                    (line) => line && canonicalStat(line.stat) === droppedStat,
+                );
+                if (existing) {
+                    if ((existing.val === "" || existing.val == null) && droppedLine.val !== "" && droppedLine.val != null) {
+                        existing.val = droppedLine.val;
+                        if (droppedLine.locked) existing.locked = true;
+                    }
+                    return;
+                }
+                if (index < survivorSlot.lines.length && (!survivorSlot.lines[index] || !survivorSlot.lines[index].stat)) {
+                    survivorSlot.lines[index] = droppedLine;
+                    return;
+                }
+                const emptyIndex = survivorSlot.lines.findIndex((line) => !line || !line.stat);
+                if (emptyIndex !== -1) survivorSlot.lines[emptyIndex] = droppedLine;
+            });
+        }
+    }
+}
+
+function resolveRemappedId(id, idRemap) {
+    const seen = new Set();
+    let current = id;
+    while (current != null && idRemap[current] && !seen.has(current)) {
+        seen.add(current);
+        current = idRemap[current];
+    }
+    return current;
+}
+
+function migrateCrossoverRosterNames() {
+    const idRemap = {};
+    const keptByName = new Map();
+    const next = [];
+    for (const nikke of state.nikkes) {
+        const canonical = ROSTER_NAME_ALIASES[nikke.name];
+        if (canonical) {
+            nikke.name = canonical;
+            delete nikke.unrecognized;
+            if (
+                (!Array.isArray(nikke.priorities) || nikke.priorities.length === 0) &&
+                typeof dbOverloadToPriorities === "function"
+            ) {
+                nikke.priorities = dbOverloadToPriorities(canonical);
+            }
+        }
+        const existing = keptByName.get(nikke.name);
+        if (!existing) {
+            keptByName.set(nikke.name, nikke);
+            next.push(nikke);
+            continue;
+        }
+        const keepIncoming = filledGearLineCount(nikke) > filledGearLineCount(existing);
+        const survivor = keepIncoming ? nikke : existing;
+        const dropped = keepIncoming ? existing : nikke;
+        mergeCrossoverRecord(survivor, dropped);
+        if (dropped.id !== survivor.id) {
+            idRemap[dropped.id] = survivor.id;
+            for (const [fromId, toId] of Object.entries(idRemap)) {
+                if (toId === dropped.id) idRemap[fromId] = survivor.id;
+            }
+        }
+        if (keepIncoming) {
+            next[next.indexOf(existing)] = nikke;
+            keptByName.set(nikke.name, nikke);
+        }
+    }
+    state.nikkes = next;
+
+    for (const [shortName, canonical] of Object.entries(ROSTER_NAME_ALIASES)) {
+        if (state.savedPriorities[shortName] && !state.savedPriorities[canonical]) {
+            state.savedPriorities[canonical] = state.savedPriorities[shortName];
+        }
+        delete state.savedPriorities[shortName];
+    }
+
+    if (Object.keys(idRemap).length) {
+        (state.teamRaids || []).forEach((raid) => {
+            const sharesAcrossTeams = raid && (raid.mode === "campaign" || raid.mode === "tribe");
+            const seen = new Set();
+            raid.entries = (raid.entries || []).filter((entry) => {
+                entry.nikkeId = resolveRemappedId(entry.nikkeId, idRemap);
+                const key = sharesAcrossTeams ? `${entry.team || 0}:${entry.nikkeId}` : entry.nikkeId;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        });
+        state.selGear = resolveRemappedId(state.selGear, idRemap);
+        state.selPrio = resolveRemappedId(state.selPrio, idRemap);
+        try {
+            const lastGear = localStorage.getItem("nikke_selGear");
+            const lastPrio = localStorage.getItem("nikke_selPrio");
+            if (lastGear) localStorage.setItem("nikke_selGear", resolveRemappedId(lastGear, idRemap));
+            if (lastPrio) localStorage.setItem("nikke_selPrio", resolveRemappedId(lastPrio, idRemap));
+        } catch (e) {}
+    }
+}
+
 // Migrate/normalize state shape (works on both local and cloud data)
 function migrateState() {
     if (!state.nikkes) state.nikkes = [];
     if (!state.cubeLevels) state.cubeLevels = {};
     if (!state.savedPriorities) state.savedPriorities = {};
+    migrateCrossoverRosterNames();
     state.elementalBoss = true;
     if (state.gearElementFilter === undefined) state.gearElementFilter = "";
     if (state.gearBurstFilter === undefined) state.gearBurstFilter = "";

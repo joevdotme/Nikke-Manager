@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { canonicalNikkeName } = require("./nikke-aliases");
 
 // Same slug knowledge/nikke-database.js builds when an entry has no slug field.
 function portraitSlug(name) {
@@ -54,8 +55,9 @@ async function ensurePortraits(characters, nikkes, dir) {
     fs.mkdirSync(dir, { recursive: true });
     for (const character of characters) {
         if (!character.icon) continue;
-        const entry = byName.get(character.name.toLowerCase());
-        const slug = (entry && entry.slug) || portraitSlug(character.name);
+        const canonical = canonicalNikkeName(character.name, character.resourceId);
+        const entry = byName.get(String(canonical).toLowerCase()) || byName.get(character.name.toLowerCase());
+        const slug = (entry && entry.slug) || portraitSlug(canonical || character.name);
         const dest = path.join(dir, `${slug}.webp`);
         if (fs.existsSync(dest)) continue;
         try {
