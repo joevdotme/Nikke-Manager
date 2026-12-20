@@ -13,6 +13,9 @@ let state = {
     gearElementFilter: "",
     gearManufacturerFilter: "",
     gearWeaponFilter: "",
+    gearShowOptimal: true,
+    gearShowNoRec: true,
+    gearShowNeedsOl: true,
     gearSidebarSort: "power",
     gearSidebarSortDir: "desc",
     // Teams tab

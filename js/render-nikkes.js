@@ -15,6 +15,9 @@ let _nikkeListCollapsed = true;
 // module var so it survives sidebar re-renders (which fire on every filter
 // change) instead of snapping shut after each pick.
 let _gearFiltersExpanded = false;
+// Collapsible Nikkes-tab legend. View-only; kept in a module var so sidebar
+// rebuilds do not snap it shut after a sort or selection change.
+let _gearLegendExpanded = true;
 // Clear the sidebar's search + dropdown filters back to their defaults. Not
 // saved — this only resets the current view (sort order is left untouched).
 function resetGearFilters() {
@@ -23,6 +26,9 @@ function resetGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
+    state.gearShowOptimal = true;
+    state.gearShowNoRec = true;
+    state.gearShowNeedsOl = true;
 }
 // Whether the mobile bottom sheet is currently animated-in (has the `.show`
 // class). Distinct from _nikkeListCollapsed: during the close animation the
@@ -123,7 +129,12 @@ function nikkePassesGearFilters(n) {
         (n.weapon || (nikkeDbEntry(n) || {}).weapon) !== state.gearWeaponFilter
     )
         return false;
+    if (typeof nikkePassesStatusFilters === "function" && !nikkePassesStatusFilters(n)) return false;
     return true;
+}
+
+function gearStatusFiltersActive() {
+    return state.gearShowOptimal === false || state.gearShowNoRec === false || state.gearShowNeedsOl === false;
 }
 
 // Apply the dropdown filters + search box to the sidebar list by toggling each
@@ -136,7 +147,8 @@ function applyGearSidebarFilters() {
         !!state.gearElementFilter ||
         !!state.gearBurstFilter ||
         !!state.gearManufacturerFilter ||
-        !!state.gearWeaponFilter;
+        !!state.gearWeaponFilter ||
+        gearStatusFiltersActive();
     const byId = new Map(state.nikkes.map((n) => [String(n.id), n]));
     const items = listEl.querySelectorAll(".nikke-item");
     let anyVisible = false;
@@ -183,6 +195,13 @@ function syncGearFilterSelects() {
     set("gear-filter-burst", state.gearBurstFilter || "");
     set("gear-filter-manufacturer", state.gearManufacturerFilter || "");
     set("gear-filter-weapon", state.gearWeaponFilter || "");
+    const setCheck = (id, on) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = on;
+    };
+    setCheck("gear-filter-optimal", state.gearShowOptimal !== false);
+    setCheck("gear-filter-norec", state.gearShowNoRec !== false);
+    setCheck("gear-filter-needsol", state.gearShowNeedsOl !== false);
 }
 
 // Rebuild the chip's active-count badge and the active-filter pills in place,
@@ -199,6 +218,12 @@ function refreshGearFilterUI() {
         active.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         active.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
+    if (state.gearShowOptimal === false)
+        active.push({ label: "Hide optimal", clear: "setGearStatusFilter('optimal', true)" });
+    if (state.gearShowNoRec === false)
+        active.push({ label: "Hide no rec", clear: "setGearStatusFilter('norec', true)" });
+    if (state.gearShowNeedsOl === false)
+        active.push({ label: "Hide needs OL", clear: "setGearStatusFilter('needsol', true)" });
 
     const chip = bar.querySelector(".gear-filter-chip");
     if (chip) chip.classList.toggle("has-active", active.length > 0);
@@ -304,7 +329,16 @@ function renderGear() {
         activeFilters.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         activeFilters.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
+    if (state.gearShowOptimal === false)
+        activeFilters.push({ label: "Hide optimal", clear: "setGearStatusFilter('optimal', true)" });
+    if (state.gearShowNoRec === false)
+        activeFilters.push({ label: "Hide no rec", clear: "setGearStatusFilter('norec', true)" });
+    if (state.gearShowNeedsOl === false)
+        activeFilters.push({ label: "Hide needs OL", clear: "setGearStatusFilter('needsol', true)" });
     const activeCount = activeFilters.length;
+    const showOptimal = state.gearShowOptimal !== false;
+    const showNoRec = state.gearShowNoRec !== false;
+    const showNeedsOl = state.gearShowNeedsOl !== false;
     const pillsHtml = activeFilters
         .map(
             (f) =>
@@ -312,7 +346,7 @@ function renderGear() {
         )
         .join("");
 
-    const filterHtml = `${typeof gearStatusLegendHtml === "function" ? gearStatusLegendHtml() : ""}<div style="margin-bottom:6px">
+    const filterHtml = `<div style="margin-bottom:6px">
     <input id="nikke-sidebar-search" class="form-input" placeholder="Search Nikke..." value="${_gearSidebarSearch.replace(/"/g, "&quot;")}" oninput="filterGearSidebarList()" data-kbnav-list="#gear .nikke-list" style="font-size:13px;padding:4px 8px;width:100%"/>
   </div>
   <div class="gear-filter-bar" style="margin-bottom:6px">
@@ -329,6 +363,11 @@ function renderGear() {
       </button>
     </div>
     <div class="gear-filter-chips">${pillsHtml}</div>
+    <div class="gear-status-filters">
+      <label title="Fully optimal on skills, OL, bond, and doll"><input type="checkbox" id="gear-filter-optimal" ${showOptimal ? "checked" : ""} onchange="setGearStatusFilter('optimal', this.checked)"> Optimal</label>
+      <label title="No Ideal or Passable OL recommendations"><input type="checkbox" id="gear-filter-norec" ${showNoRec ? "checked" : ""} onchange="setGearStatusFilter('norec', this.checked)"> No rec</label>
+      <label title="Has OL recommendations that are not yet Ideal"><input type="checkbox" id="gear-filter-needsol" ${showNeedsOl ? "checked" : ""} onchange="setGearStatusFilter('needsol', this.checked)"> Needs OL</label>
+    </div>
     <div class="gear-filter-panel${_gearFiltersExpanded ? " show" : ""}">
       <div style="display:flex;gap:4px;margin-bottom:6px">
         <div style="display:flex;flex-direction:column;gap:2px;flex:1">
@@ -375,6 +414,7 @@ function renderGear() {
 
         // Add Nikke button (opens the modal popup built below)
         const addHtml = `<button class="add-line-btn add-nikke-cta" onclick="showGearAddForm()" style="margin-top:6px;width:100%">+ Add Nikke</button>`;
+        const legendHtml = typeof gearLegendCardHtml === "function" ? gearLegendCardHtml(_gearLegendExpanded) : "";
 
         // The Nikkes list opens as a modal popup (not an inline dropdown), so the
         // button carries a "pop-out" icon + haspopup semantics rather than a
@@ -396,7 +436,7 @@ function renderGear() {
         // Include `show` when the sheet is already open so a re-render (e.g. a
         // sort change) mounts it in place rather than replaying the slide-up.
         const shownCls = !_nikkeListCollapsed && _nikkeSheetShown ? " show" : "";
-        const collapsibleHtml = `<div class="nikke-list-collapsible${shownCls}" onclick="if(event.target===this)closeNikkeListPopup()"><div class="nikke-list-panel">${popupHeader}${filterHtml}${addHtml}<div class="nikke-list">${list}</div></div></div>`;
+        const collapsibleHtml = `<div class="nikke-list-collapsible${shownCls}" onclick="if(event.target===this)closeNikkeListPopup()"><div class="nikke-list-panel">${popupHeader}${filterHtml}${addHtml}${legendHtml}<div class="nikke-list">${list}</div></div></div>`;
         const sidebarEl = document.getElementById("gear-sidebar-inner");
         if (!sidebarEl) {
             el.innerHTML = `<div class="two-col">
@@ -437,6 +477,19 @@ function updateGearDots(nikke) {
     if (hdr && state.selGear === nikke.id) {
         hdr.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
     }
+    applyGearSidebarFilters();
+}
+
+function onGearLegendToggle(open) {
+    _gearLegendExpanded = !!open;
+}
+
+function setGearStatusFilter(kind, on) {
+    if (kind === "optimal") state.gearShowOptimal = !!on;
+    else if (kind === "norec") state.gearShowNoRec = !!on;
+    else if (kind === "needsol") state.gearShowNeedsOl = !!on;
+    save();
+    applyGearFilterUpdate();
 }
 
 function setGearBurstFilter(val) {
@@ -463,6 +516,9 @@ function clearGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
+    state.gearShowOptimal = true;
+    state.gearShowNoRec = true;
+    state.gearShowNeedsOl = true;
     save();
     applyGearFilterUpdate();
 }

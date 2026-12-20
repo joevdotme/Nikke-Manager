@@ -138,15 +138,47 @@ function gearDotsHtml(nikke) {
     return `<span class="gear-dots-mini">${dots}</span>`;
 }
 
-function gearStatusLegendHtml() {
-    return `<div class="gear-status-legend" aria-label="Gear square colors">
-      <span><i class="done"></i>Ideal</span>
+function gearStatusLegendItemsHtml(options) {
+    const glowLabel = options && options.glowDetail
+        ? "Optimal for skill, OL, bond, and doll"
+        : "Optimal";
+    return `<span><i class="done"></i>Ideal</span>
       <span><i class="passable"></i>Passable</span>
       <span><i class="partial"></i>Needs work</span>
       <span><i class="warn"></i>Reroll</span>
       <span><i class="none"></i>Not ready</span>
       <span><i class="norec"></i>No rec</span>
+      <span title="Green glow around the avatar"><i class="optimal"></i>${glowLabel}</span>`;
+}
+
+function gearStatusLegendHtml(options) {
+    return `<div class="gear-status-legend" aria-label="Gear square colors and optimal glow">
+      ${gearStatusLegendItemsHtml(options)}
     </div>`;
+}
+
+function gearLegendCardHtml(expanded) {
+    return `<details class="gear-legend-card"${expanded ? " open" : ""} ontoggle="onGearLegendToggle(this.open)">
+      <summary>Legend</summary>
+      ${gearStatusLegendHtml({ glowDetail: true })}
+    </details>`;
+}
+
+function nikkeNeedsOl(n) {
+    return nikkeHasOlRecs(n) && olBuildLevel(n) !== "ideal";
+}
+
+// All three status boxes on shows every Nikke. Unchecking boxes keeps only the
+// remaining checked groups, so Optimal alone lists fully finished Nikkes.
+function nikkePassesStatusFilters(n) {
+    const showOptimal = typeof state === "undefined" || state.gearShowOptimal !== false;
+    const showNoRec = typeof state === "undefined" || state.gearShowNoRec !== false;
+    const showNeedsOl = typeof state === "undefined" || state.gearShowNeedsOl !== false;
+    if (showOptimal && showNoRec && showNeedsOl) return true;
+    if (showOptimal && typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n)) return true;
+    if (showNoRec && !nikkeHasOlRecs(n)) return true;
+    if (showNeedsOl && nikkeNeedsOl(n)) return true;
+    return false;
 }
 
 function dollMeetsOverviewRule(n) {

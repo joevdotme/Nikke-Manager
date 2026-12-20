@@ -631,6 +631,9 @@ function migrateState() {
     state.elementalBoss = true;
     if (state.gearElementFilter === undefined) state.gearElementFilter = "";
     if (state.gearBurstFilter === undefined) state.gearBurstFilter = "";
+    if (state.gearShowOptimal === undefined) state.gearShowOptimal = true;
+    if (state.gearShowNoRec === undefined) state.gearShowNoRec = true;
+    if (state.gearShowNeedsOl === undefined) state.gearShowNeedsOl = true;
     if (state.gearSidebarSort === undefined) state.gearSidebarSort = "power";
     if (state.gearSidebarSortDir === undefined) state.gearSidebarSortDir = "desc";
     if (state.overviewElementFilter === undefined) state.overviewElementFilter = "";

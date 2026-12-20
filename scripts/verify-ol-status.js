@@ -44,12 +44,15 @@ load("js/helpers.js", [
     "dotStatus",
     "gearDotsHtml",
     "gearStatusLegendHtml",
+    "gearLegendCardHtml",
     "nikkeHasOlRecs",
+    "nikkeNeedsOl",
+    "nikkePassesStatusFilters",
+    "nikkeFullyOptimal",
     "olLineCounts",
     "olStatName",
     "pieceReadyForOl",
     "olBuildLevel",
-    "nikkeFullyOptimal",
 ]);
 ctx.nikkeIcon = () => "";
 load("js/render-overview.js", ["buildEquipmentView"]);
@@ -261,6 +264,80 @@ check("fully optimal Cinderella requires Ideal gear plus skills, cube, doll, and
     eq(ctx.nikkeFullyOptimal(n), true, "optimal");
     n.bond = 10;
     eq(ctx.nikkeFullyOptimal(n), false, "bond short");
+});
+
+check("legends include the optimal avatar glow", () => {
+    const overview = ctx.gearStatusLegendHtml();
+    if (!overview.includes('class="optimal"') || !overview.includes(">Optimal<")) {
+        throw new Error(`overview legend missing optimal glow: ${overview}`);
+    }
+    const card = ctx.gearLegendCardHtml(true);
+    if (!card.includes("gear-legend-card") || !card.includes("Optimal for skill, OL, bond, and doll")) {
+        throw new Error(`nikkes legend card missing glow detail: ${card}`);
+    }
+});
+
+check("status filters keep everyone when all boxes are on, and isolate each group otherwise", () => {
+    const optimal = mk("Cinderella", [
+        { line: "Ele Dmg", tier: "Ideal", count: 4, targetTier: 10 },
+        { line: "ATK", tier: "Ideal", count: 4, targetTier: 10 },
+        { line: "Max Ammo", tier: "Ideal", count: 2, targetTier: 10 },
+        { line: "Crit Rate", tier: "Passable", count: 3, targetTier: 10 },
+        { line: "Crit Dmg", tier: "Passable", count: 3, targetTier: 10 },
+    ]);
+    fillLines(optimal, [
+        "Ele Dmg", "ATK", "Max Ammo",
+        "Ele Dmg", "ATK", "Max Ammo",
+        "Ele Dmg", "ATK",
+        "Ele Dmg", "ATK",
+    ]);
+    optimal.skill1 = 10;
+    optimal.skill2 = 7;
+    optimal.skill3 = 10;
+    optimal.limitBreak = 3;
+    optimal.bond = 40;
+    const cubeTid = Object.keys(ctx.HARMONY_CUBES).find((tid) => ctx.HARMONY_CUBES[tid] === "Resilience Cube");
+    optimal.cube = { tid: cubeTid, name: "Resilience Cube" };
+    const sr = ctx.COLLECTION_DOLLS.find((d) => d.rarity === "SR" && d.weapon === "RL");
+    optimal.doll = { tid: sr.id, lv: 15 };
+
+    const needsOl = mk("Rouge", rougePri);
+    fillLines(needsOl, ["DEF", "DEF", "DEF"]);
+    const noRec = mk("Admi", []);
+    noRec.gear.Helmet.tier = 10;
+
+    ctx.state.gearShowOptimal = true;
+    ctx.state.gearShowNoRec = true;
+    ctx.state.gearShowNeedsOl = true;
+    eq(ctx.nikkeFullyOptimal(optimal), true, "seed optimal");
+    eq(ctx.nikkeNeedsOl(needsOl), true, "rouge needs OL");
+    eq(ctx.nikkeHasOlRecs(noRec), false, "admi no rec");
+    eq(ctx.nikkePassesStatusFilters(optimal), true, "all on keeps optimal");
+    eq(ctx.nikkePassesStatusFilters(needsOl), true, "all on keeps needs OL");
+    eq(ctx.nikkePassesStatusFilters(noRec), true, "all on keeps no rec");
+
+    ctx.state.gearShowOptimal = true;
+    ctx.state.gearShowNoRec = false;
+    ctx.state.gearShowNeedsOl = false;
+    eq(ctx.nikkePassesStatusFilters(optimal), true, "optimal only keeps optimal");
+    eq(ctx.nikkePassesStatusFilters(needsOl), false, "optimal only hides needs OL");
+    eq(ctx.nikkePassesStatusFilters(noRec), false, "optimal only hides no rec");
+
+    ctx.state.gearShowOptimal = false;
+    ctx.state.gearShowNoRec = true;
+    ctx.state.gearShowNeedsOl = false;
+    eq(ctx.nikkePassesStatusFilters(noRec), true, "no rec only keeps no rec");
+    eq(ctx.nikkePassesStatusFilters(optimal), false, "no rec only hides optimal");
+
+    ctx.state.gearShowOptimal = false;
+    ctx.state.gearShowNoRec = false;
+    ctx.state.gearShowNeedsOl = true;
+    eq(ctx.nikkePassesStatusFilters(needsOl), true, "needs OL only keeps needs OL");
+    eq(ctx.nikkePassesStatusFilters(optimal), false, "needs OL only hides optimal");
+
+    ctx.state.gearShowOptimal = true;
+    ctx.state.gearShowNoRec = true;
+    ctx.state.gearShowNeedsOl = true;
 });
 
 if (failures.length) {
