@@ -73,6 +73,8 @@ function olLineCounts(nikke) {
         if (!gear || !Array.isArray(gear.lines)) return;
         gear.lines.forEach((l) => {
             if (!l || !l.stat) return;
+            const v = parseFloat(l.val);
+            if (!Number.isFinite(v) || v <= 0) return;
             const stat = olStatName(l.stat);
             current[stat] = (current[stat] || 0) + 1;
         });
@@ -120,8 +122,8 @@ function dotStatus(nikke, slot) {
     if (level === "ideal") return "done";
     if (level === "passable") return "passable";
     const v = typeof getVerdict === "function" ? getVerdict(nikke, slot) : null;
-    if (v && v.cls === "v-ok") return "partial";
-    return "warn";
+    if (v && v.cls === "v-reroll") return "warn";
+    return "partial";
 }
 
 function gearDotsHtml(nikke) {

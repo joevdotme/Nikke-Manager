@@ -173,6 +173,33 @@ check("unfinished ready gear is amber or red, not green", () => {
     }
 });
 
+check("keep and null verdicts on unfinished gear show partial, only reroll shows warn", () => {
+    const n = mk("Rouge", rougePri);
+    n.gear.Helmet.tier = 10;
+    n.gear.Helmet.lines[0] = { stat: "DEF", val: "11.81", locked: false };
+    n.gear.Torso.tier = 10; // Overloaded with no effects entered -> v-keep
+    eq(ctx.getVerdict(n, "Helmet").cls, "v-reroll", "helmet verdict");
+    eq(ctx.dotStatus(n, "Helmet"), "warn", "reroll piece is warn");
+    eq(ctx.getVerdict(n, "Torso").cls, "v-keep", "torso verdict");
+    eq(ctx.dotStatus(n, "Torso"), "partial", "empty T10 keep piece is partial, not warn");
+
+    const passOnly = mk("Rouge", [{ line: "ATK", tier: "Passable", count: 2, targetTier: 10 }]);
+    passOnly.gear.Helmet.tier = 9;
+    passOnly.gear.Helmet.lv = 5;
+    eq(ctx.getVerdict(passOnly, "Helmet"), null, "passable-only fresh verdict");
+    eq(ctx.dotStatus(passOnly, "Helmet"), "partial", "passable-only ready piece is partial, not warn");
+});
+
+check("blank overload line values do not count as Ideal or Passable", () => {
+    const n = mk("Rouge", rougePri);
+    n.gear.Helmet.tier = 10;
+    n.gear.Helmet.lines[0] = { stat: "Max Ammo", val: "", locked: false };
+    n.gear.Helmet.lines[1] = { stat: "Max Ammo", val: "", locked: false };
+    eq(ctx.olBuildLevel(n), "short", "blank values stay short");
+    eq(ctx.dotStatus(n, "Helmet"), "partial", "blank values stay partial");
+    eq(ctx.nikkeFullyOptimal(n), false, "blank values not optimal");
+});
+
 check("fully optimal Cinderella requires Ideal gear plus skills, cube, doll, and bond", () => {
     const n = mk("Cinderella", [
         { line: "Ele Dmg", tier: "Ideal", count: 4, targetTier: 10 },
