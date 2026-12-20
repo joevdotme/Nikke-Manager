@@ -383,6 +383,12 @@ html.modal-open {
 .rank-row.nikke-optimal .ov-name {
     overflow: visible;
 }
+.ov-name-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 .del-btn {
     font-size: 14px;
     background: none;
