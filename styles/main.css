@@ -385,6 +385,9 @@ html.modal-open {
     background: #121826;
     color: #e2e8f0;
 }
+.gear-legend-card:hover {
+    background: #1a2235;
+}
 .gear-legend-card summary {
     cursor: pointer;
     font-size: 15px;
@@ -392,8 +395,20 @@ html.modal-open {
     list-style: none;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
+}
+.gear-legend-card-mark {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    flex-shrink: 0;
+    box-shadow:
+        0 0 0 2px #86efac,
+        0 0 6px 1px rgba(134, 239, 172, 0.7);
+}
+.gear-legend-card summary span:nth-child(2) {
+    flex: 1;
 }
 .gear-legend-card summary::-webkit-details-marker {
     display: none;

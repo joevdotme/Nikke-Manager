@@ -159,7 +159,7 @@ function gearStatusLegendHtml(options) {
 
 function gearLegendCardHtml(expanded) {
     return `<details class="gear-legend-card"${expanded ? " open" : ""} ontoggle="onGearLegendToggle(this.open)">
-      <summary>Legend</summary>
+      <summary><span class="gear-legend-card-mark" aria-hidden="true"></span><span>Legend</span></summary>
       ${gearStatusLegendHtml({ glowDetail: true })}
     </details>`;
 }

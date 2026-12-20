@@ -272,7 +272,7 @@ check("legends include the optimal avatar glow", () => {
         throw new Error(`overview legend missing optimal glow: ${overview}`);
     }
     const card = ctx.gearLegendCardHtml(true);
-    if (!card.includes("gear-legend-card") || !card.includes("Optimal for skill, OL, bond, and doll")) {
+    if (!card.includes("gear-legend-card") || !card.includes("gear-legend-card-mark") || !card.includes("Optimal for skill, OL, bond, and doll")) {
         throw new Error(`nikkes legend card missing glow detail: ${card}`);
     }
 });
