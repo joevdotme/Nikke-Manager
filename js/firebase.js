@@ -468,7 +468,14 @@ function equipTreasureDoll(nikke, baseName) {
         nikke.treasureBuild = true;
         return;
     }
-    nikke.doll = { tid: doll.id, lv: nikke.doll && nikke.doll.lv != null ? nikke.doll.lv : 0, name: doll.name };
+    const prevDoll = nikke.doll
+        ? typeof collectionDollById === "function"
+            ? collectionDollById(nikke.doll.tid, nikke)
+            : COLLECTION_DOLLS.find((d) => d.id === nikke.doll.tid)
+        : null;
+    const prevLv = prevDoll && prevDoll.treasure != null ? nikke.doll.lv : 1;
+    const lv = typeof treasurePhase === "function" ? treasurePhase(prevLv) : Math.max(1, Math.min(3, Number(prevLv) || 1));
+    nikke.doll = { tid: doll.id, lv, name: doll.name };
     delete nikke.treasureBuild;
 }
 

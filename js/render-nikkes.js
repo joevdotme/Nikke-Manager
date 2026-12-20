@@ -1467,7 +1467,7 @@ function renderFieldPopover() {
         </div>
       </div>`;
         } else if (dollObj && isTreasure) {
-            const phase = typeof treasurePhase === "function" ? Math.max(1, treasurePhase(dollObj.lv) || 1) : Math.max(1, Math.min(3, dollObj.lv || 1));
+            const phase = typeof treasurePhase === "function" ? treasurePhase(dollObj.lv) : Math.max(1, Math.min(3, Number(dollObj.lv) || 1));
             lvRow = `<div class="skills-pop-row">
         <span class="skills-pop-label">Phase</span>
         <div class="stepper">
@@ -1595,7 +1595,13 @@ function fieldPopoverDollLv(delta) {
     if (!n || !n.doll) return;
     const dollDb = typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : COLLECTION_DOLLS.find((d) => d.id === n.doll.tid);
     const isTreasure = dollDb && dollDb.treasure != null;
-    const cur = n.doll.lv != null ? n.doll.lv : isTreasure ? 1 : 0;
+    const cur = isTreasure
+        ? typeof treasurePhase === "function"
+            ? treasurePhase(n.doll.lv)
+            : Math.max(1, Math.min(3, Number(n.doll.lv) || 1))
+        : n.doll.lv != null
+          ? n.doll.lv
+          : 0;
     n.doll.lv = isTreasure ? Math.max(1, Math.min(3, cur + delta)) : Math.max(0, Math.min(15, cur + delta));
     save();
     renderGearMain(n);
@@ -1770,11 +1776,25 @@ function updateNikkeDoll(nid, tid) {
     } else {
         const tnum = parseInt(tid, 10);
         const dollDb = typeof collectionDollById === "function" ? collectionDollById(tnum, n) : COLLECTION_DOLLS.find((d) => d.id === tnum);
-        const isTreasure = dollDb && dollDb.treasure != null;
-        const prevLv = n.doll && n.doll.lv != null ? n.doll.lv : isTreasure ? 1 : 0;
+        const prevDollDb = n.doll
+            ? typeof collectionDollById === "function"
+                ? collectionDollById(n.doll.tid, n)
+                : COLLECTION_DOLLS.find((d) => d.id === n.doll.tid)
+            : null;
+        const wasTreasure = Boolean(prevDollDb && prevDollDb.treasure != null);
+        const isTreasure = Boolean(dollDb && dollDb.treasure != null);
+        const lv = isTreasure
+            ? wasTreasure
+                ? typeof treasurePhase === "function"
+                    ? treasurePhase(n.doll.lv)
+                    : Math.max(1, Math.min(3, Number(n.doll.lv) || 1))
+                : 1
+            : !wasTreasure && n.doll && n.doll.lv != null
+              ? n.doll.lv
+              : 0;
         n.doll = {
             tid: tnum,
-            lv: isTreasure ? Math.max(1, Math.min(3, prevLv || 1)) : prevLv,
+            lv,
             name: (dollDb && dollDb.name) ?? null,
         };
     }

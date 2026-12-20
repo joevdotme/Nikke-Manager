@@ -196,13 +196,12 @@ function nikkeHasTreasure(n) {
 
 function treasurePhase(lv) {
     const phase = Number(lv);
-    if (!Number.isFinite(phase) || phase <= 0) return 0;
-    return Math.min(3, Math.round(phase));
+    if (!Number.isFinite(phase) || phase <= 0) return 1;
+    return Math.max(1, Math.min(3, Math.round(phase)));
 }
 
 function treasureStarsHtml(lv) {
     const phase = treasurePhase(lv);
-    if (!phase) return "";
     return `<span class="treasure-stars" title="Treasure phase ${phase}">${"★".repeat(phase)}</span>`;
 }
 
