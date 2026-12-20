@@ -107,6 +107,7 @@ Your data is stored in your browser's local storage automatically. To back it up
 
 - Click **My Data** in the top bar to export a `.json` file
 - Re-import it from the same menu on any browser
+- In that same menu, **Load all priorities from database** refreshes saved overload priorities from the current catalog. Turn on **Auto-load priorities and builds from the database** to fill empty lists and refresh matching Nikkes on every reload and import. Custom lists that differ from the database stay in place and are flagged so you can open each Nikke, reload the checked conflicts, or reload every conflict at once. A Nikke with the treasure doll equipped uses the treasure record.
 
 **Cloud sync (optional):** Click **Sign In** and log in with Google to sync your data across devices automatically via Firebase.
 

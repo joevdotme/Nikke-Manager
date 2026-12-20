@@ -97,6 +97,16 @@ async function uploadLocalToCloud() {
     }
 }
 
+function adoptCloudData(cloudData) {
+    Object.assign(state, cloudData);
+    state.autoLoadDbPriorities = !!cloudData.autoLoadDbPriorities;
+    if (!cloudData || !cloudData.priorityConflictAck || typeof cloudData.priorityConflictAck !== "object") {
+        state.priorityConflictAck = {};
+    }
+    delete state._updatedAt;
+    migrateState();
+}
+
 // Auth state change handler.
 // NOTE: this callback calls render(), which is defined in app.js — a script that
 // loads *after* this file. Firebase can restore a persisted session and fire this
@@ -119,9 +129,7 @@ async function onAuthChanged(user) {
                         `OK = Use cloud data\nCancel = Keep local data (will overwrite cloud)`,
                 );
                 if (useCloud) {
-                    Object.assign(state, cloudData);
-                    delete state._updatedAt;
-                    migrateState();
+                    adoptCloudData(cloudData);
                     {
                         const _lastG = localStorage.getItem("nikke_selGear");
                         const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -139,9 +147,7 @@ async function onAuthChanged(user) {
                 }
             } else if (state.nikkes.length === 0) {
                 // No local data — use cloud (this is the normal post-sign-out re-sign-in path)
-                Object.assign(state, cloudData);
-                delete state._updatedAt;
-                migrateState();
+                adoptCloudData(cloudData);
                 {
                     const _lastG = localStorage.getItem("nikke_selGear");
                     const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -165,9 +171,7 @@ async function onAuthChanged(user) {
                 const localTime = state._localUpdatedAt || 0;
                 if (cloudTime > localTime) {
                     // Cloud is newer — use cloud data
-                    Object.assign(state, cloudData);
-                    delete state._updatedAt;
-                    migrateState();
+                    adoptCloudData(cloudData);
                     {
                         const _lastG = localStorage.getItem("nikke_selGear");
                         const _sorted = sortNikkesBySidebar(state.nikkes);
@@ -643,6 +647,10 @@ function migrateState() {
     if (state.teamRaidGap === undefined) state.teamRaidGap = null;
     if (state.rankSortAsc === undefined) state.rankSortAsc = false;
     if (state.skillTarget === undefined) state.skillTarget = "rec";
+    if (state.autoLoadDbPriorities === undefined) state.autoLoadDbPriorities = false;
+    if (!state.priorityConflictAck || typeof state.priorityConflictAck !== "object") {
+        state.priorityConflictAck = {};
+    }
     // Migrate old slot names (Chest→Torso, Gloves→Arms, Boots→Legs)
     const SLOT_RENAMES = { Chest: "Torso", Gloves: "Arms", Boots: "Legs" };
     state.nikkes.forEach((n) => {
@@ -747,6 +755,8 @@ function migrateState() {
             n.weapon = (nikkeDbEntry(n) && nikkeDbEntry(n).weapon) || "AR";
         }
     });
+
+    if (state.autoLoadDbPriorities) applyDbPrioritiesToRoster({ preserveCustom: true });
 }
 
 // ── Backup / Restore ─────────────────────────────────────────
@@ -814,27 +824,142 @@ function importData(event) {
     event.target.value = ""; // reset so same file can be re-restored
 }
 
+function priorityListSignature(list) {
+    return JSON.stringify(Array.isArray(list) ? list : []);
+}
+
+function dbPrioritySignature(nikke) {
+    if (typeof dbOverloadToPriorities !== "function") return "[]";
+    return priorityListSignature(dbOverloadToPriorities(nikke));
+}
+
+function prioritiesMatchDatabase(nikke) {
+    if (!nikke || typeof dbOverloadToPriorities !== "function") return true;
+    const saved = Array.isArray(nikke.priorities) ? nikke.priorities : [];
+    const db = dbOverloadToPriorities(nikke);
+    if (typeof samePriorities === "function") return samePriorities(saved, db);
+    return priorityListSignature(saved) === priorityListSignature(db);
+}
+
+function nikkePriorityConflict(nikke) {
+    if (!nikke || nikke.unrecognized) return null;
+    if (typeof dbOverloadToPriorities !== "function") return null;
+    if (prioritiesMatchDatabase(nikke)) return null;
+    const saved = Array.isArray(nikke.priorities) ? nikke.priorities : [];
+    const db = dbOverloadToPriorities(nikke);
+    if (!saved.length && !db.length) return null;
+    const ack = state.priorityConflictAck && state.priorityConflictAck[nikke.id];
+    if (ack && ack === dbPrioritySignature(nikke)) return null;
+    return {
+        id: nikke.id,
+        name: nikke.name,
+        kind: saved.length ? "custom" : "empty",
+        saved,
+        db,
+    };
+}
+
+function listPriorityConflicts() {
+    return (state.nikkes || []).map(nikkePriorityConflict).filter(Boolean);
+}
+
+function clearPriorityConflictAck(nid) {
+    if (state.priorityConflictAck && nid) delete state.priorityConflictAck[nid];
+}
+
+function applyDbPrioritiesToRoster(options) {
+    if (typeof dbOverloadToPriorities !== "function") return 0;
+    const preserveCustom = !!(options && options.preserveCustom);
+    let count = 0;
+    for (const n of state.nikkes || []) {
+        const saved = Array.isArray(n.priorities) ? n.priorities : [];
+        if (preserveCustom && saved.length && !prioritiesMatchDatabase(n)) {
+            continue;
+        }
+        n.priorities = dbOverloadToPriorities(n);
+        clearPriorityConflictAck(n.id);
+        count++;
+    }
+    return count;
+}
+
 function loadDbPriorities(nid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
     n.priorities = dbOverloadToPriorities(n);
+    clearPriorityConflictAck(nid);
     save();
     renderGear();
     renderOverview();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
+}
+
+function selectedPriorityConflictIds() {
+    return Array.from(document.querySelectorAll(".priority-conflict-check:checked")).map((el) => el.value);
+}
+
+function loadPriorityConflicts(ids) {
+    const targetIds = Array.isArray(ids) ? ids : listPriorityConflicts().map((c) => c.id);
+    if (!targetIds.length) return 0;
+    const wanted = new Set(targetIds);
+    let count = 0;
+    for (const n of state.nikkes || []) {
+        if (!wanted.has(n.id)) continue;
+        n.priorities = dbOverloadToPriorities(n);
+        clearPriorityConflictAck(n.id);
+        count++;
+    }
+    save();
+    render();
+    return count;
+}
+
+function keepPriorityConflicts(ids) {
+    const targetIds = Array.isArray(ids) ? ids : listPriorityConflicts().map((c) => c.id);
+    if (!targetIds.length) return;
+    const wanted = new Set(targetIds);
+    if (!state.priorityConflictAck) state.priorityConflictAck = {};
+    for (const n of state.nikkes || []) {
+        if (!wanted.has(n.id)) continue;
+        state.priorityConflictAck[n.id] = dbPrioritySignature(n);
+    }
+    save();
+    render();
+}
+
+function reviewPriorityConflict(nid) {
+    if (typeof dismissMyData === "function") dismissMyData();
+    if (typeof switchTab === "function") switchTab("gear");
+    state.selGear = nid;
+    try {
+        localStorage.setItem("nikke_selGear", nid);
+    } catch (e) {}
+    if (typeof switchGearSubTab === "function") switchGearSubTab("priorities");
+    renderGear();
+    const n = state.nikkes.find((x) => x.id === nid);
+    if (n && typeof renderGearMain === "function") renderGearMain(n);
+    if (typeof switchGearSubTab === "function") switchGearSubTab("priorities");
+}
+
+function openPriorityConflictReview() {
+    if (typeof showMyData === "function") showMyData();
 }
 
 function loadAllDbPriorities() {
-    if (!confirm("This will overwrite priorities for all Nikkes that have database recommendations. Continue?")) return;
-    let count = 0;
-    for (const n of state.nikkes) {
-        const prios = dbOverloadToPriorities(n);
-        if (prios.length > 0) {
-            n.priorities = prios;
-            count++;
-        }
-    }
+    if (
+        !confirm(
+            "This will overwrite saved overload priorities for every Nikke with the current database build. Treasure dolls use the treasure record. Continue?",
+        )
+    )
+        return;
+    const count = applyDbPrioritiesToRoster();
     save();
-    renderGear();
-    renderOverview();
-    alert(`Loaded priorities for ${count} Nikke(s) from database.`);
+    render();
+    alert(`Loaded priorities for ${count} Nikke(s) from the database.`);
+}
+
+function setAutoLoadDbPriorities(enabled) {
+    state.autoLoadDbPriorities = !!enabled;
+    save();
+    render();
 }

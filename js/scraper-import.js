@@ -362,6 +362,9 @@ function _applyScraperImport(scraperData, opts) {
     state.nikkes = merged.nikkes;
     state.savedPriorities = merged.savedPriorities;
     state.cubeLevels = merged.cubeLevels;
+    if (state.autoLoadDbPriorities && typeof applyDbPrioritiesToRoster === "function") {
+        applyDbPrioritiesToRoster({ preserveCustom: true });
+    }
 
     // Prune Team entries that reference Nikkes no longer in the roster
     const validIds = new Set(state.nikkes.map((n) => n.id));

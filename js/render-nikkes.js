@@ -239,6 +239,7 @@ function sortNikkesBySidebar(nikkes) {
 
 function renderGear() {
     const el = document.getElementById("gear");
+    if (!el) return;
     // Render ALL nikkes (sorted). The element/burst/manufacturer/weapon filters
     // and the search box are applied as show/hide via applyGearSidebarFilters(),
     // so changing a filter updates the list in place rather than rebuilding the
@@ -255,12 +256,16 @@ function renderGear() {
                 const badge = n.unrecognized
                     ? `<span class="nikke-badge" title="Not in database — burst, element and weapon are unknown. These fill in automatically once the database is updated.">not in DB</span>`
                     : "";
+                const conflictBadge =
+                    typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n)
+                        ? `<span class="nikke-badge nikke-badge-conflict" title="Saved priorities differ from the current database build">review</span>`
+                        : "";
                 // Burst icon (I / II / III / All) alongside the element icon.
                 const bd = burstDisplay(n);
                 const burstNum = bd === "All" ? "All" : bd === "III" ? 3 : bd === "II" ? 2 : bd === "I" ? 1 : null;
                 const burst = burstNum ? burstIcon(burstNum, 20) : "";
                 return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
-      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
+      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
     </div>`;
                 } catch (e) {
                     console.error("Error rendering nikke sidebar item:", n.name || n.id, e);
@@ -360,7 +365,7 @@ function renderGear() {
     // Filters are no longer part of the key — they're applied as show/hide in
     // place, so a filter change never needs a full rebuild. Rebuild only when
     // the sort, per-nikke gear dots, or selection change.
-    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs")).join(",")}|${state.selGear}`;
+    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "")).join(",")}|${state.selGear}`;
 
     if (sidebarKey !== _gearSidebarCache || !el.innerHTML) {
         _gearSidebarCache = sidebarKey;
@@ -1038,8 +1043,11 @@ ${tierOpts}
     </div>`;
     const gearTabHtml = attrTable + slots; // + dmgCalcHtml (Damage Impact card disabled)
     const prioTabHtml = renderPrioContent(nikke);
+    const conflictBanner =
+        typeof priorityConflictBannerHtml === "function" ? priorityConflictBannerHtml(nikke) : "";
     const bodyHtml =
         statsPanel +
+        conflictBanner +
         subTabBar +
         `<div id="gear-subtab-gear"${sub === "gear" ? "" : ' style="display:none"'}>${gearTabHtml}</div>` +
         `<div id="gear-subtab-priorities"${sub === "priorities" ? "" : ' style="display:none"'}>${prioTabHtml}</div>`;
@@ -1605,6 +1613,7 @@ function updateNikkeCube(nid, tid) {
 function updateNikkeDoll(nid, tid) {
     const n = state.nikkes.find((x) => x.id === nid);
     if (!n) return;
+    const previousBuild = nikkeBuildEntry(n);
     const previousDefaults =
         typeof dbOverloadToPriorities === "function" ? dbOverloadToPriorities(n) : [];
     const prioritiesWereDefault =
@@ -1622,11 +1631,27 @@ function updateNikkeDoll(nid, tid) {
         };
     }
     if (matchingTreasureDoll(n)) delete n.treasureBuild;
-    if (prioritiesWereDefault && typeof dbOverloadToPriorities === "function") {
-        n.priorities = dbOverloadToPriorities(n);
+    const buildChanged = nikkeBuildEntry(n) !== previousBuild;
+    if (
+        typeof dbOverloadToPriorities === "function" &&
+        (prioritiesWereDefault || (state.autoLoadDbPriorities && buildChanged))
+    ) {
+        const saved = Array.isArray(n.priorities) ? n.priorities : [];
+        const keepCustom =
+            state.autoLoadDbPriorities &&
+            !prioritiesWereDefault &&
+            saved.length &&
+            typeof prioritiesMatchDatabase === "function" &&
+            !prioritiesMatchDatabase(n);
+        if (!keepCustom) {
+            n.priorities = dbOverloadToPriorities(n);
+            if (typeof clearPriorityConflictAck === "function") clearPriorityConflictAck(n.id);
+        }
     }
     save();
-    renderGearMain(n);
+    renderGear();
+    if (typeof renderOverview === "function") renderOverview();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 
 function updateNikkeAccessoryLv(nid, which, val) {

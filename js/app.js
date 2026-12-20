@@ -256,6 +256,7 @@ function render() {
     renderWeights();
     renderCubes();
     renderWishlist();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 
 load();
@@ -309,6 +310,9 @@ function showMyData() {
     if (cloudSection) {
         cloudSection.style.display = currentUser ? "flex" : "none";
     }
+    const autoLoad = document.getElementById("autoload-db-priorities");
+    if (autoLoad) autoLoad.checked = !!state.autoLoadDbPriorities;
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
 }
 function dismissMyData() {
     document.getElementById("mydata-overlay").classList.remove("show");
@@ -330,9 +334,7 @@ async function pullCloudData() {
         )
     )
         return;
-    Object.assign(state, cloudData);
-    delete state._updatedAt;
-    migrateState();
+    adoptCloudData(cloudData);
     state.selGear = state.nikkes.length ? state.nikkes[0].id : null;
     try {
         localStorage.setItem("nikke_v8", JSON.stringify(state));
@@ -376,6 +378,9 @@ function clearAllData() {
         gearElementFilter: "",
         gearSidebarSort: "power",
         gearSidebarSortDir: "desc",
+        autoLoadDbPriorities: false,
+        priorityConflictAck: {},
+        savedPriorities: {},
     };
     // Clear independent selection keys so stale IDs don't persist
     try {

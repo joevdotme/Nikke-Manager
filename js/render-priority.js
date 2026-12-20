@@ -8,6 +8,93 @@
 function refreshGearPrio() {
     renderGear();
     renderOverview();
+    if (typeof renderPriorityConflictUI === "function") renderPriorityConflictUI();
+}
+
+function escapePriorityHtml(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/"/g, "&quot;");
+}
+
+function formatPrioritySummary(list) {
+    if (!Array.isArray(list) || !list.length) return "none";
+    return list
+        .map((p) => `${p.line || "—"} ${p.tier || "Ideal"} ×${parseInt(p.count, 10) || 1}`)
+        .join(", ");
+}
+
+function priorityConflictBannerHtml(nikke) {
+    const conflicts = typeof listPriorityConflicts === "function" ? listPriorityConflicts() : [];
+    const current = nikke && typeof nikkePriorityConflict === "function" ? nikkePriorityConflict(nikke) : null;
+    if (!conflicts.length && !current) return "";
+    const currentHtml = current
+        ? `<div class="priority-conflict-banner">
+        <div>
+          <strong>${escapePriorityHtml(nikke.name)} priorities differ from the database.</strong>
+          Saved: ${escapePriorityHtml(formatPrioritySummary(current.saved))}.
+          Database: ${escapePriorityHtml(formatPrioritySummary(current.db))}.
+        </div>
+        <div class="priority-conflict-actions">
+          <button type="button" class="btn btn-sm" onclick="loadDbPriorities('${nikke.id}')">Reload this Nikke</button>
+          <button type="button" class="btn btn-sm" onclick="keepPriorityConflicts(['${nikke.id}'])">Keep saved</button>
+          <button type="button" class="btn btn-sm" onclick="openPriorityConflictReview()">Review all conflicts</button>
+        </div>
+      </div>`
+        : "";
+    const rosterHtml =
+        conflicts.length && !current
+            ? `<div class="priority-conflict-banner">
+        <div><strong>${conflicts.length} Nikke${conflicts.length === 1 ? "" : "s"}</strong> ${conflicts.length === 1 ? "has" : "have"} saved priorities that differ from the database.</div>
+        <div class="priority-conflict-actions">
+          <button type="button" class="btn btn-sm" onclick="openPriorityConflictReview()">Review conflicts</button>
+        </div>
+      </div>`
+            : conflicts.length > 1
+              ? `<div class="priority-conflict-banner">
+        <div><strong>${conflicts.length} Nikkes</strong> have saved priorities that differ from the database.</div>
+        <div class="priority-conflict-actions">
+          <button type="button" class="btn btn-sm" onclick="openPriorityConflictReview()">Review all conflicts</button>
+        </div>
+      </div>`
+              : "";
+    return currentHtml + rosterHtml;
+}
+
+function renderPriorityConflictUI() {
+    const host = document.getElementById("mydata-priority-conflicts");
+    if (!host) return;
+    const conflicts = typeof listPriorityConflicts === "function" ? listPriorityConflicts() : [];
+    if (!conflicts.length) {
+        host.innerHTML = "";
+        host.hidden = true;
+        return;
+    }
+    const prevChecks = new Map(
+        Array.from(host.querySelectorAll(".priority-conflict-check")).map((el) => [el.value, el.checked]),
+    );
+    host.hidden = false;
+    const rows = conflicts
+        .map((c) => {
+            const checked = prevChecks.has(c.id) ? prevChecks.get(c.id) : true;
+            return `<label class="priority-conflict-row">
+        <input class="priority-conflict-check" type="checkbox" value="${escapePriorityHtml(c.id)}"${checked ? " checked" : ""} />
+        <span>
+          <button type="button" class="priority-conflict-name" onclick="reviewPriorityConflict('${c.id}')">${escapePriorityHtml(c.name)}</button>
+          <span class="mydata-settings-help">${c.kind === "empty" ? "No saved priorities" : "Custom"}: ${escapePriorityHtml(formatPrioritySummary(c.saved))}<br>Database: ${escapePriorityHtml(formatPrioritySummary(c.db))}</span>
+        </span>
+      </label>`;
+        })
+        .join("");
+    host.innerHTML = `<div class="mydata-settings-title">Priority conflicts</div>
+      <div class="mydata-settings-help">These saved lists differ from the current database build. Open a Nikke to review, then reload one, the checked Nikkes, or every conflict.</div>
+      <div class="priority-conflict-list">${rows}</div>
+      <div class="priority-conflict-actions">
+        <button type="button" class="btn btn-sm" onclick="loadPriorityConflicts(selectedPriorityConflictIds())">Reload checked</button>
+        <button type="button" class="btn btn-sm" onclick="loadPriorityConflicts()">Reload all conflicts</button>
+        <button type="button" class="btn btn-sm" onclick="keepPriorityConflicts(selectedPriorityConflictIds())">Keep checked</button>
+      </div>`;
 }
 
 function prioStepperHtml(nid, i, value, min, max, stepFn, changeFn) {
