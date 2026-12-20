@@ -39,6 +39,7 @@ load("knowledge/nikke-database.js", [
     "treasureBaseName",
 ]);
 load("js/state.js", []);
+load("js/helpers.js", ["treasurePhase", "normalizeTreasureDollPhase"]);
 load("js/scraper-import.js", ["dbOverloadToPriorities", "mergeScraperData", "resolveNikkeName"]);
 load("js/firebase.js", [
     "migrateState",
@@ -107,6 +108,7 @@ check("migration renames Bay (Treasure), equips the doll, and keeps treasure pri
     const bay = vm.runInContext("state.nikkes[0]", ctx);
     eq(bay.name, "Bay", "name");
     eq(bay.doll && bay.doll.tid, bayDoll.id, "doll");
+    eq(bay.doll && bay.doll.lv, 1, "treasure phase");
     eq(ctx.nikkeBuildEntry(bay).build.bossing, "SS", "bossing");
     eq(bay.priorities, ctx.dbOverloadToPriorities(bay), "priorities");
 });
@@ -162,6 +164,7 @@ check("a leftover treasure stash does not block a doll priority refresh", () => 
     );
     eq(out.nikkes[0].priorities, ctx.dbOverloadToPriorities(out.nikkes[0]), "priorities");
     eq(ctx.nikkeBuildEntry(out.nikkes[0]).build.overload.priority, "Medium", "overload");
+    eq(out.nikkes[0].doll && out.nikkes[0].doll.lv, 1, "imported unset treasure phase");
 });
 
 check("migration keeps a custom treasure stash when the base stash is only a default", () => {

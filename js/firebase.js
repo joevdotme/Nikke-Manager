@@ -449,13 +449,33 @@ function treasureDollRecord(baseName) {
     return COLLECTION_DOLLS.find((doll) => doll.treasure === baseName) || null;
 }
 
+// Older catalogs reused Exia's treasure id for Centi's Metal Pendant. Imports
+// already stored the real id 201601, while a manual SSR pick could save 200201.
+function migrateCentiTreasureDollId() {
+    (state.nikkes || []).forEach((nikke) => {
+        if (!nikke || !nikke.doll) return;
+        const base = typeof treasureBaseName === "function" ? treasureBaseName(nikke.name) : nikke.name;
+        if (base !== "Centi") return;
+        if (Number(nikke.doll.tid) !== 200201) return;
+        nikke.doll.tid = 201601;
+        nikke.doll.name = "Metal Pendant";
+    });
+}
+
 function equipTreasureDoll(nikke, baseName) {
     const doll = treasureDollRecord(baseName);
     if (!doll) {
         nikke.treasureBuild = true;
         return;
     }
-    nikke.doll = { tid: doll.id, lv: nikke.doll && nikke.doll.lv != null ? nikke.doll.lv : 0, name: doll.name };
+    const prevDoll = nikke.doll
+        ? typeof collectionDollById === "function"
+            ? collectionDollById(nikke.doll.tid, nikke)
+            : COLLECTION_DOLLS.find((d) => d.id === nikke.doll.tid)
+        : null;
+    const prevLv = prevDoll && prevDoll.treasure != null ? nikke.doll.lv : 1;
+    const lv = typeof treasurePhase === "function" ? treasurePhase(prevLv) : Math.max(1, Math.min(3, Number(prevLv) || 1));
+    nikke.doll = { tid: doll.id, lv, name: doll.name };
     delete nikke.treasureBuild;
 }
 
@@ -634,6 +654,12 @@ function migrateState() {
     state.gearShowOptimal = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowOptimal) : "include";
     state.gearShowNoRec = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNoRec) : "include";
     state.gearShowNeedsOl = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsOl) : "include";
+    state.gearShowNeedsT9L5 = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsT9L5) : "include";
+    state.gearShowTreasure = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowTreasure) : "include";
+    migrateCentiTreasureDollId();
+    if (typeof normalizeTreasureDollPhase === "function") {
+        (state.nikkes || []).forEach((nikke) => normalizeTreasureDollPhase(nikke));
+    }
     if (state.gearSidebarSort === undefined) state.gearSidebarSort = "power";
     if (state.gearSidebarSortDir === undefined) state.gearSidebarSortDir = "desc";
     if (state.overviewElementFilter === undefined) state.overviewElementFilter = "";

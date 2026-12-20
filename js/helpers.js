@@ -168,6 +168,56 @@ function nikkeNeedsOl(n) {
     return nikkeHasOlRecs(n) && olBuildLevel(n) !== "ideal";
 }
 
+function nikkeNeedsT9L5(n) {
+    const slots = typeof SLOTS !== "undefined" ? SLOTS : ["Helmet", "Torso", "Arms", "Legs"];
+    return slots.some((slot) => !pieceReadyForOl(n && n.gear && n.gear[slot]));
+}
+
+function collectionDollById(tid, nikke) {
+    const dolls = typeof COLLECTION_DOLLS !== "undefined" ? COLLECTION_DOLLS : [];
+    const id = Number(tid);
+    if (!Number.isFinite(id)) return null;
+    const matches = dolls.filter((d) => d.id === id);
+    if (!matches.length) return null;
+    if (matches.length === 1 || !nikke) return matches[0];
+    const base = typeof treasureBaseName === "function" ? treasureBaseName(nikke.name) : nikke.name;
+    return matches.find((d) => d.treasure === base) || matches.find((d) => !d.treasure) || matches[0];
+}
+
+function nikkeHasTreasure(n) {
+    if (!n) return false;
+    const base = typeof treasureBaseName === "function" ? treasureBaseName(n.name) : n.name;
+    const dolls = typeof COLLECTION_DOLLS !== "undefined" ? COLLECTION_DOLLS : [];
+    if (dolls.some((d) => d.treasure === base)) return true;
+    return typeof NIKKE_DB_MAP !== "undefined" && typeof treasureCatalogName === "function"
+        ? NIKKE_DB_MAP.has(treasureCatalogName(base))
+        : false;
+}
+
+// Equipped treasure dolls are phase 1–3. Older saves stored 0 because phase
+// was unused, and a normal doll level is not a treasure phase.
+function treasurePhase(lv) {
+    const phase = Number(lv);
+    if (!Number.isFinite(phase) || phase <= 0) return 1;
+    return Math.max(1, Math.min(3, Math.round(phase)));
+}
+
+function normalizeTreasureDollPhase(nikke) {
+    if (!nikke || !nikke.doll) return;
+    const doll = collectionDollById(nikke.doll.tid, nikke);
+    if (!doll || doll.treasure == null) return;
+    nikke.doll.lv = treasurePhase(nikke.doll.lv);
+}
+
+function treasureStarsHtml(lv) {
+    const phase = treasurePhase(lv);
+    return `<span class="treasure-stars" title="Treasure phase ${phase}">${"★".repeat(phase)}</span>`;
+}
+
+function treasureIconHtml() {
+    return `<span class="treasure-icon" title="Treasure Nikke" aria-label="Treasure Nikke"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M2.2 6.1h11.6c.4 0 .7.3.7.7v1.1H1.5V6.8c0-.4.3-.7.7-.7zm-.7 2.5h13v4.2c0 .7-.6 1.2-1.2 1.2H2.7c-.7 0-1.2-.5-1.2-1.2V8.6zM4.1 2.8h7.8c.9 0 1.6.7 1.6 1.6v1.1H2.5V4.4c0-.9.7-1.6 1.6-1.6zm3.2 6.4h1.4v1.7H7.3V9.2z"/></svg></span>`;
+}
+
 function gearStatusFilterMode(value) {
     if (value === "exclude" || value === false) return "exclude";
     if (value === "only") return "only";
@@ -186,16 +236,20 @@ function nikkeStatusFlags(n) {
         optimal: typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n),
         norec: !nikkeHasOlRecs(n),
         needsol: nikkeNeedsOl(n),
+        needst9: nikkeNeedsT9L5(n),
+        treasure: nikkeHasTreasure(n),
     };
 }
 
 // Include keeps a group visible, Exclude hides it, and Only restricts the list
-// to the Only groups. All three Include shows every Nikke.
+// to the Only groups. All Include shows every Nikke.
 function nikkePassesStatusFilters(n) {
     const modes = {
         optimal: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowOptimal),
         norec: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNoRec),
         needsol: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNeedsOl),
+        needst9: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNeedsT9L5),
+        treasure: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowTreasure),
     };
     const flags = nikkeStatusFlags(n);
     const onlyKeys = Object.keys(modes).filter((key) => modes[key] === "only");
@@ -215,15 +269,16 @@ function dollMeetsOverviewRule(n) {
     const dolls = typeof COLLECTION_DOLLS !== "undefined" ? COLLECTION_DOLLS : [];
     const treasureNames = new Set(dolls.filter((d) => d.treasure).map((d) => d.treasure));
     const base = typeof treasureBaseName === "function" ? treasureBaseName(n.name) : n.name;
-    const isTreasure = treasureNames.has(base);
+    const isTreasure = treasureNames.has(base) || nikkeHasTreasure(n);
     const usesTreasure = typeof nikkeUsesTreasureBuild === "function" && nikkeUsesTreasureBuild(n);
     const effIdx = isTreasure && !usesTreasure && idx < 999 ? Math.max(0, idx - 1) : idx;
     if (effIdx > order.indexOf("S")) return true;
     if (isTreasure) {
         const recDoll = dolls.find((d) => d.treasure === base);
-        return !!(n.doll && recDoll && n.doll.tid === recDoll.id);
+        const eq = n.doll ? collectionDollById(n.doll.tid, n) : null;
+        return !!(n.doll && recDoll && (n.doll.tid === recDoll.id || (eq && eq.treasure === base)));
     }
-    const eq = n.doll ? dolls.find((d) => d.id === n.doll.tid) : null;
+    const eq = n.doll ? collectionDollById(n.doll.tid, n) : null;
     return !!(eq && eq.rarity === "SR" && n.doll.lv === 15);
 }
 

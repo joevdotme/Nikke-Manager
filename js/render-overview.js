@@ -171,7 +171,8 @@ function ovRowOpen(nikkeId, name) {
     return `<tr class="rank-row${glow}" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
 }
 function ovNameCell(name) {
-    return `<td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span class="ov-name-text">${name}</span></div></td>`;
+    const treasure = typeof nikkeHasTreasure === "function" && nikkeHasTreasure({ name }) && typeof treasureIconHtml === "function" ? treasureIconHtml() : "";
+    return `<td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span class="ov-name-text">${name}</span>${treasure}</div></td>`;
 }
 function ovTierCell(tierLabel) {
     return `<td style="color:#94a3b8">${tierLabel || "—"}</td>`;
@@ -253,16 +254,17 @@ function buildDollsView() {
         const db = nikkeDbEntry(n);
         if (!db) continue;
         const rawIdx = bossingIdxOf(n);
-        const isTreasure = TREASURE_NAMES.has(treasureBaseName(n.name));
+        const isTreasure = TREASURE_NAMES.has(treasureBaseName(n.name)) || (typeof nikkeHasTreasure === "function" && nikkeHasTreasure(n));
         const effIdx = isTreasure && !nikkeUsesTreasureBuild(n) && rawIdx < 999 ? Math.max(0, rawIdx - 1) : rawIdx;
         if (effIdx > S_IDX) continue;
         let recDoll, done;
         if (isTreasure) {
             recDoll = COLLECTION_DOLLS.find((d) => d.treasure === treasureBaseName(n.name));
-            done = !!(n.doll && recDoll && n.doll.tid === recDoll.id);
+            const eq = n.doll && typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : n.doll ? COLLECTION_DOLLS.find((d) => d.id === n.doll.tid) : null;
+            done = !!(n.doll && recDoll && (n.doll.tid === recDoll.id || (eq && eq.treasure === treasureBaseName(n.name))));
         } else {
             recDoll = COLLECTION_DOLLS.find((d) => d.rarity === "SR" && d.weapon === db.weapon);
-            const eq = n.doll ? COLLECTION_DOLLS.find((d) => d.id === n.doll.tid) : null;
+            const eq = n.doll && typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : n.doll ? COLLECTION_DOLLS.find((d) => d.id === n.doll.tid) : null;
             done = !!(eq && eq.rarity === "SR" && n.doll.lv === 15);
         }
         if (done) continue;
@@ -277,9 +279,13 @@ function buildDollsView() {
     });
     const curDollLabel = (n) => {
         if (!n.doll) return `<span style="color:#64748b">None</span>`;
-        const d = COLLECTION_DOLLS.find((x) => x.id === n.doll.tid);
+        const d = typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : COLLECTION_DOLLS.find((x) => x.id === n.doll.tid);
         if (!d) return `<span style="color:#64748b">None</span>`;
-        const lv = d.treasure ? "" : ` Lv${n.doll.lv ?? 0}`;
+        const lv = d.treasure
+            ? typeof treasureStarsHtml === "function"
+                ? ` ${treasureStarsHtml(n.doll.lv)}`
+                : ""
+            : ` Lv${n.doll.lv ?? 0}`;
         return `[${d.rarity}] ${d.name}${lv}`;
     };
     const recDollLabel = (r) => {
@@ -293,7 +299,7 @@ function buildDollsView() {
         .map(
             (r, i) => `${ovRowOpen(r.n.id, r.n.name)}
         <td style="color:#475569">${i + 1}</td>
-        <td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(r.n.name, 22)}<span class="ov-name-text">${r.n.name}</span>${r.isTreasure ? `<span style="color:#60a5fa;font-size:11px;flex-shrink:0" title="Has treasure doll">★</span>` : ""}</div></td>
+        ${ovNameCell(r.n.name)}
         ${ovPowerCell(r.n.power)}
         <td style="color:#94a3b8">${curDollLabel(r.n)}</td>
         <td style="color:#4ade80">${recDollLabel(r)}</td>
@@ -301,7 +307,7 @@ function buildDollsView() {
         )
         .join("");
     const html = rows.length
-        ? `<div class="section-label" style="margin-top:1rem">Doll recommendations<span style="font-size:12px;color:#475569;font-weight:400"> (★ = treasure boost)</span></div>
+        ? `<div class="section-label" style="margin-top:1rem">Doll recommendations<span style="font-size:12px;color:#475569;font-weight:400"> (chest = treasure Nikke, ★ = treasure boost)</span></div>
     <table class="attr-table" style="width:100%;table-layout:fixed">
       <colgroup><col style="width:5%"><col style="width:30%"><col style="width:12%"><col style="width:27%"><col style="width:26%"></colgroup>
       <tr><th>Prio.</th><th>Nikke</th><th>Power</th><th>Current doll</th><th>Recommended</th></tr>

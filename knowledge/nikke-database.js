@@ -69,15 +69,19 @@ const COLLECTION_DOLLS = [
     { id: 200601, name: "Sheet of Paper", rarity: "SSR", weapon: "SMG", treasure: "Miranda" },
     { id: 200701, name: "Antique Compass", rarity: "SSR", weapon: "SR", treasure: "Helm" },
     { id: 200801, name: "Villain Figurine", rarity: "SSR", weapon: "SG", treasure: "Drake" },
-    { id: 200901, name: "Scouring Pad", rarity: "SSR", weapon: "SR", treasure: "Milk" },
+    { id: 200901, name: "Lover Mug", rarity: "SSR", weapon: "SR", treasure: "Milk" },
     { id: 201001, name: "Police Notebook", rarity: "SSR", weapon: "SG", treasure: "Poli" },
     { id: 201101, name: "Fire Starter", rarity: "SSR", weapon: "AR", treasure: "Tove" },
     { id: 201201, name: "Music Notebook", rarity: "SSR", weapon: "AR", treasure: "Julia" },
     { id: 201301, name: "Practice Shoes", rarity: "SSR", weapon: "RL", treasure: "Bay" },
     { id: 201401, name: "Central Government Special Medal", rarity: "SSR", weapon: "AR", treasure: "Privaty" },
     { id: 201501, name: "Four-Leaf Clover Bookmark", rarity: "SSR", weapon: "SG", treasure: "Zwei" },
-    { id: 200201, name: "Metal Pendant", rarity: "SSR", weapon: "RL", treasure: "Centi" },
+    { id: 201601, name: "Metal Pendant", rarity: "SSR", weapon: "RL", treasure: "Centi" },
     { id: 201701, name: "Peony Hairpin", rarity: "SSR", weapon: "AR", treasure: "Moran" },
+    { id: 201801, name: "Precious Masks", rarity: "SSR", weapon: "AR", treasure: "Phantom" },
+    { id: 201901, name: "Planter We Made Together", rarity: "SSR", weapon: "MG", treasure: "Flora" },
+    { id: 202001, name: "Signet Ring", rarity: "SSR", weapon: "MG", treasure: "Rosanna" },
+    { id: 202101, name: "Commemorative Keychain", rarity: "SSR", weapon: "SG", treasure: "Sugar" },
 ];
 
 const PRIORITY_TIERS = ["Ideal", "Passable"];
