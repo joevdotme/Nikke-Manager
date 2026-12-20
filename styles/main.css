@@ -134,6 +134,11 @@ html.modal-open {
     overflow-x: hidden;
     padding: 3px 2px;
 }
+/* Keep a couple of Nikke rows visible when the legend, filters, and Add
+   button take most of a short sidebar or sheet. The panel scrolls if needed. */
+#gear .nikke-list {
+    min-height: 132px;
+}
 .nikke-list-collapsible .nikke-list,
 .roster-list-collapsible .nikke-list {
     margin-top: 6px;
@@ -282,6 +287,9 @@ html.modal-open {
         flex-direction: column;
         flex: 1;
         min-height: 0;
+    }
+    #gear .nikke-list-panel {
+        overflow-y: auto;
     }
     /* Desktop roster panel has no flex gap (unlike the mobile popup), so give the
        search bar breathing room above the Type filter that follows it. */
@@ -4030,6 +4038,13 @@ details[open] > .verdict-title {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
+    }
+    #gear .nikke-list-panel {
+        overflow-y: auto;
+        min-height: 0;
+    }
+    #gear .nikke-list-panel .nikke-list {
+        min-height: 132px;
     }
     .nikke-list-popup-header {
         display: flex;
