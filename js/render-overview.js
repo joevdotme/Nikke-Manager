@@ -81,23 +81,15 @@ function buildEquipmentView() {
         if (!ideal.length && !passable.length) continue;
 
         // Count how many of the recommended lines the user currently has across all gear
-        const currentStats = {};
-        SLOTS.forEach((slot) => {
-            if (!n.gear[slot]) return;
-            n.gear[slot].lines.forEach((l) => {
-                if (l.stat) {
-                    currentStats[l.stat] = (currentStats[l.stat] || 0) + 1;
-                }
-            });
-        });
+        const currentStats = olLineCounts(n);
 
         const defs = [];
         ideal.forEach((rec) => {
-            const cur = currentStats[rec.name] || 0;
+            const cur = currentStats[olStatName(rec.name)] || 0;
             if (cur < rec.amount) defs.push({ name: rec.name, cur, rec: rec.amount, tier: "Ideal" });
         });
         passable.forEach((rec) => {
-            const cur = currentStats[rec.name] || 0;
+            const cur = currentStats[olStatName(rec.name)] || 0;
             if (cur < rec.amount) defs.push({ name: rec.name, cur, rec: rec.amount, tier: "Passable" });
         });
         if (!defs.length) continue;

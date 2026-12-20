@@ -42,11 +42,17 @@ load("knowledge/overload-math.js", ["normStat", "getVerdict"]);
 load("js/state.js", ["state"]);
 load("js/helpers.js", [
     "dotStatus",
+    "gearDotsHtml",
+    "gearStatusLegendHtml",
     "nikkeHasOlRecs",
+    "olLineCounts",
+    "olStatName",
     "pieceReadyForOl",
     "olBuildLevel",
     "nikkeFullyOptimal",
 ]);
+ctx.nikkeIcon = () => "";
+load("js/render-overview.js", ["buildEquipmentView"]);
 load("js/render-nikkes.js", ["bondMaxFor"]);
 
 let passed = 0;
@@ -212,6 +218,20 @@ check("blank overload line values do not count as Ideal or Passable", () => {
     eq(ctx.olBuildLevel(n), "short", "blank values stay short");
     eq(ctx.dotStatus(n, "Helmet"), "partial", "blank values stay partial");
     eq(ctx.nikkeFullyOptimal(n), false, "blank values not optimal");
+});
+
+check("Overview Equipment ignores blank or non-positive overload line values", () => {
+    const n = mk("Rouge", rougePri);
+    n.gear.Helmet.tier = 10;
+    n.gear.Helmet.lines[0] = { stat: "Max Ammo", val: "", locked: false };
+    n.gear.Helmet.lines[1] = { stat: "Max Ammo", val: "0", locked: false };
+    ctx.state.nikkes = [n];
+    const view = ctx.buildEquipmentView();
+    eq(view.count, 1, "Rouge remains in Equipment table");
+    if (!view.html.includes("Max Ammo 0/2")) {
+        throw new Error(`expected Max Ammo 0/2 in Equipment table, got: ${view.html}`);
+    }
+    ctx.state.nikkes = [];
 });
 
 check("fully optimal Cinderella requires Ideal gear plus skills, cube, doll, and bond", () => {
