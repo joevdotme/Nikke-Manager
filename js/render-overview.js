@@ -171,7 +171,7 @@ function ovRowOpen(nikkeId, name) {
     return `<tr class="rank-row${glow}" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
 }
 function ovNameCell(name) {
-    return `<td style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span>${name}</span></div></td>`;
+    return `<td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span>${name}</span></div></td>`;
 }
 function ovTierCell(tierLabel) {
     return `<td style="color:#94a3b8">${tierLabel || "—"}</td>`;
@@ -293,7 +293,7 @@ function buildDollsView() {
         .map(
             (r, i) => `${ovRowOpen(r.n.id, r.n.name)}
         <td style="color:#475569">${i + 1}</td>
-        <td style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(r.n.name, 22)}<span>${r.n.name}</span>${r.isTreasure ? `<span style="color:#60a5fa;font-size:11px" title="Has treasure doll">★</span>` : ""}</div></td>
+        <td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(r.n.name, 22)}<span>${r.n.name}</span>${r.isTreasure ? `<span style="color:#60a5fa;font-size:11px" title="Has treasure doll">★</span>` : ""}</div></td>
         ${ovPowerCell(r.n.power)}
         <td style="color:#94a3b8">${curDollLabel(r.n)}</td>
         <td style="color:#4ade80">${recDollLabel(r)}</td>

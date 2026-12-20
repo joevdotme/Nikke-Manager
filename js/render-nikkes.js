@@ -262,17 +262,13 @@ function renderGear() {
                     typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n)
                         ? `<span class="nikke-badge nikke-badge-conflict" title="Saved priorities differ from the current database build">review</span>`
                         : "";
-                const noRecBadge =
-                    typeof nikkeHasOlRecs === "function" && !nikkeHasOlRecs(n)
-                        ? `<span class="nikke-badge nikke-badge-norec" title="No Ideal or Passable overload recommendations">no rec</span>`
-                        : "";
                 const optimalCls = typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
                 // Burst icon (I / II / III / All) alongside the element icon.
                 const bd = burstDisplay(n);
                 const burstNum = bd === "All" ? "All" : bd === "III" ? 3 : bd === "II" ? 2 : bd === "I" ? 1 : null;
                 const burst = burstNum ? burstIcon(burstNum, 20) : "";
                 return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}${optimalCls}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
-      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}${noRecBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
+      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
     </div>`;
                 } catch (e) {
                     console.error("Error rendering nikke sidebar item:", n.name || n.id, e);
@@ -372,7 +368,7 @@ function renderGear() {
     // Filters are no longer part of the key — they're applied as show/hide in
     // place, so a filter change never needs a full rebuild. Rebuild only when
     // the sort, per-nikke gear dots, or selection change.
-    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "") + (typeof nikkeHasOlRecs === "function" && !nikkeHasOlRecs(n) ? "n" : "") + (typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? "o" : "")).join(",")}|${state.selGear}`;
+    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "") + (typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? "o" : "")).join(",")}|${state.selGear}`;
 
     if (sidebarKey !== _gearSidebarCache || !el.innerHTML) {
         _gearSidebarCache = sidebarKey;
