@@ -29,7 +29,8 @@ catalog-prydwen: ## Retired name for catalog-fandom
 catalog-enikk: ## Scrape the enikk solo raid season only. Does not open a pull request
 	node scripts/rebuild-catalog.js --source enikk --write
 
-verify: ## Run the import-merge gate, treasure-build gate, and the weapon gate. Neither script writes the database
+verify: ## Run the import-merge gate, treasure-build gate, weapon gate, and overload-status gate. Neither script writes the database
 	node scripts/verify-import-merge.js
 	node scripts/verify-treasure-build.js
 	node scripts/verify-weapons.js
+	node scripts/verify-ol-status.js

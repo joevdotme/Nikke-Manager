@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/**
+ * Overload square status: readiness, Ideal, Passable, unfinished, and no recs.
+ *
+ *   node scripts/verify-ol-status.js
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.join(__dirname, "..");
+const ctx = {
+    console,
+    window: { addEventListener() {}, NIKKE_FEATURES: {} },
+    document: { getElementById() { return null; }, body: { appendChild() {}, removeChild() {} } },
+    localStorage: {
+        store: {},
+        getItem(key) { return this.store[key] ?? null; },
+        setItem(key, value) { this.store[key] = String(value); },
+        removeItem(key) { delete this.store[key]; },
+    },
+};
+vm.createContext(ctx);
+
+function load(rel, names) {
+    const src = fs.readFileSync(path.join(root, rel), "utf8");
+    const exports = names.map((name) => `this.${name} = ${name};`).join("\n");
+    vm.runInContext(src + "\n" + exports, ctx, { filename: rel });
+}
+
+load("knowledge/nikke-database.js", [
+    "SLOTS",
+    "NIKKE_DB_MAP",
+    "COLLECTION_DOLLS",
+    "HARMONY_CUBES",
+    "nikkeDbEntry",
+    "nikkeBuildEntry",
+    "nikkeUsesTreasureBuild",
+    "treasureBaseName",
+]);
+load("knowledge/overload-math.js", ["normStat", "getVerdict"]);
+load("js/state.js", ["state"]);
+load("js/helpers.js", [
+    "dotStatus",
+    "nikkeHasOlRecs",
+    "pieceReadyForOl",
+    "olBuildLevel",
+    "nikkeFullyOptimal",
+]);
+load("js/render-nikkes.js", ["bondMaxFor"]);
+
+let passed = 0;
+const failures = [];
+function check(name, fn) {
+    try {
+        fn();
+        passed++;
+    } catch (err) {
+        failures.push(`${name}: ${err.message}`);
+    }
+}
+function eq(actual, expected, label) {
+    const a = JSON.stringify(actual);
+    const e = JSON.stringify(expected);
+    if (a !== e) throw new Error(`${label}: expected ${e}, got ${a}`);
+}
+
+function blankSlot(tier, lv) {
+    return {
+        tier: tier ?? 0,
+        lv: lv ?? 0,
+        lines: [
+            { stat: "", val: "", locked: false },
+            { stat: "", val: "", locked: false },
+            { stat: "", val: "", locked: false },
+        ],
+    };
+}
+
+function mk(name, priorities) {
+    const gear = {};
+    ctx.SLOTS.forEach((s) => {
+        gear[s] = blankSlot();
+    });
+    return {
+        id: name,
+        name,
+        gear,
+        priorities: priorities || [],
+        skill1: 1,
+        skill2: 1,
+        skill3: 1,
+        bond: 0,
+        limitBreak: 0,
+        cube: null,
+        doll: null,
+    };
+}
+
+function fillLines(nikke, stats) {
+    const slots = ctx.SLOTS;
+    stats.forEach((stat, i) => {
+        const slot = nikke.gear[slots[Math.floor(i / 3)]];
+        slot.tier = 10;
+        slot.lv = 0;
+        slot.lines[i % 3] = { stat, val: "10.00", locked: false };
+    });
+    slots.forEach((s) => {
+        if (!nikke.gear[s].tier) {
+            nikke.gear[s].tier = 10;
+        }
+    });
+}
+
+const rougePri = [
+    { line: "Max Ammo", tier: "Ideal", count: 2, targetTier: 10 },
+    { line: "Ele Dmg", tier: "Passable", count: 4, targetTier: 10 },
+    { line: "ATK", tier: "Passable", count: 4, targetTier: 10 },
+];
+
+check("pre-T9 piece stays grey even when recommendations exist", () => {
+    const n = mk("Rouge", rougePri);
+    n.gear.Helmet.tier = 8;
+    n.gear.Helmet.lv = 5;
+    eq(ctx.dotStatus(n, "Helmet"), "none", "helmet");
+    eq(ctx.pieceReadyForOl(n.gear.Helmet), false, "ready");
+});
+
+check("T9+5 empty piece is ready", () => {
+    const n = mk("Rouge", rougePri);
+    n.gear.Helmet.tier = 9;
+    n.gear.Helmet.lv = 5;
+    eq(ctx.pieceReadyForOl(n.gear.Helmet), true, "ready");
+    eq(ctx.dotStatus(n, "Helmet") === "none", false, "not grey");
+});
+
+check("Admi with no OL recs is flagged and ready squares are norec", () => {
+    const n = mk("Admi", []);
+    eq(ctx.nikkeHasOlRecs(n), false, "has recs");
+    n.gear.Helmet.tier = 10;
+    eq(ctx.dotStatus(n, "Helmet"), "norec", "helmet");
+    eq(ctx.dotStatus(n, "Torso"), "none", "torso not ready");
+});
+
+check("Rouge Ideal lines paint ready pieces green", () => {
+    const n = mk("Rouge", rougePri);
+    fillLines(n, ["Max Ammo", "Max Ammo", "ATK"]);
+    eq(ctx.olBuildLevel(n), "ideal", "level");
+    eq(ctx.dotStatus(n, "Helmet"), "done", "helmet");
+    eq(ctx.dotStatus(n, "Legs"), "done", "legs");
+});
+
+check("Rouge Passable lines without Ideal paint light green", () => {
+    const n = mk("Rouge", rougePri);
+    fillLines(n, [
+        "Ele Dmg", "ATK", "Ele Dmg",
+        "ATK", "Ele Dmg", "ATK",
+        "Ele Dmg", "ATK",
+    ]);
+    eq(ctx.olBuildLevel(n), "passable", "level");
+    eq(ctx.dotStatus(n, "Helmet"), "passable", "helmet");
+});
+
+check("unfinished ready gear is amber or red, not green", () => {
+    const n = mk("Rouge", rougePri);
+    fillLines(n, ["DEF", "DEF", "DEF"]);
+    const statuses = ctx.SLOTS.map((s) => ctx.dotStatus(n, s));
+    if (statuses.some((s) => s === "done" || s === "passable" || s === "none")) {
+        throw new Error(`unexpected statuses ${JSON.stringify(statuses)}`);
+    }
+    if (!statuses.every((s) => s === "partial" || s === "warn")) {
+        throw new Error(`expected unfinished colors, got ${JSON.stringify(statuses)}`);
+    }
+});
+
+check("fully optimal Cinderella requires Ideal gear plus skills, cube, doll, and bond", () => {
+    const n = mk("Cinderella", [
+        { line: "Ele Dmg", tier: "Ideal", count: 4, targetTier: 10 },
+        { line: "ATK", tier: "Ideal", count: 4, targetTier: 10 },
+        { line: "Max Ammo", tier: "Ideal", count: 2, targetTier: 10 },
+        { line: "Crit Rate", tier: "Passable", count: 3, targetTier: 10 },
+        { line: "Crit Dmg", tier: "Passable", count: 3, targetTier: 10 },
+    ]);
+    fillLines(n, [
+        "Ele Dmg", "ATK", "Max Ammo",
+        "Ele Dmg", "ATK", "Max Ammo",
+        "Ele Dmg", "ATK",
+        "Ele Dmg", "ATK",
+    ]);
+    n.skill1 = 10;
+    n.skill2 = 7;
+    n.skill3 = 10;
+    n.limitBreak = 3;
+    n.bond = 40;
+    const cubeTid = Object.keys(ctx.HARMONY_CUBES).find((tid) => ctx.HARMONY_CUBES[tid] === "Resilience Cube");
+    n.cube = { tid: cubeTid, name: "Resilience Cube" };
+    const sr = ctx.COLLECTION_DOLLS.find((d) => d.rarity === "SR" && d.weapon === "RL");
+    n.doll = { tid: sr.id, lv: 15 };
+    eq(ctx.olBuildLevel(n), "ideal", "gear");
+    eq(ctx.nikkeFullyOptimal(n), true, "optimal");
+    n.bond = 10;
+    eq(ctx.nikkeFullyOptimal(n), false, "bond short");
+});
+
+if (failures.length) {
+    console.error(`FAIL ${failures.length} / ${passed + failures.length}`);
+    failures.forEach((f) => console.error("  " + f));
+    process.exit(1);
+}
+console.log(`ok ${passed} checks`);

@@ -149,19 +149,22 @@ function buildEquipmentView() {
             (r, i) => `${ovRowOpen(r.n.id, r.n.name)}
         <td style="color:#475569">${i + 1}</td>
         ${ovNameCell(r.n.name)}
+        <td>${typeof gearDotsHtml === "function" ? gearDotsHtml(r.n) : ""}</td>
         <td style="color:${prioColor(r.priority)};font-weight:500">${r.priority}</td>
         <td style="color:#f59e0b;font-weight:500">${r.defs.map((d) => `<span class="${d.tier === "Ideal" ? "prio-ideal" : "prio-passable"}" style="font-size:12px;padding:1px 5px;border-radius:3px;margin-right:4px">${d.name} ${d.cur}/${d.rec}</span>`).join("")}</td>
       </tr>`,
         )
         .join("");
+    const legend = typeof gearStatusLegendHtml === "function" ? gearStatusLegendHtml() : "";
     const html = rows.length
         ? `<div class="section-label" style="margin-top:1rem">Overload gear recommendations<span style="font-size:12px;color:#475569;font-weight:400"> (current / recommended lines)</span></div>
+    ${legend}
     <table class="attr-table" style="width:100%;table-layout:fixed">
-      <colgroup><col style="width:5%"><col style="width:30%"><col style="width:15%"><col style="width:50%"></colgroup>
-      <tr><th>Prio.</th><th>Nikke</th><th>OL Priority</th><th>Lines below rec</th></tr>
+      <colgroup><col style="width:5%"><col style="width:24%"><col style="width:12%"><col style="width:14%"><col style="width:45%"></colgroup>
+      <tr><th>Prio.</th><th>Nikke</th><th>Gear</th><th>OL Priority</th><th>Lines below rec</th></tr>
       ${body}
     </table>`
-        : `<div class="section-label" style="margin-top:1rem">Overload gear recommendations</div>${ovEmpty("All Nikke overload gear lines meet recommendations.")}`;
+        : `<div class="section-label" style="margin-top:1rem">Overload gear recommendations</div>${legend}${ovEmpty("All Nikke overload gear lines meet recommendations.")}`;
     return { count: rows.length, html };
 }
 
@@ -171,7 +174,9 @@ function bossingTierOf(nikkeOrName) {
     return (db && db.build && db.build.bossing) || null;
 }
 function ovRowOpen(nikkeId, name) {
-    return `<tr class="rank-row" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
+    const n = state.nikkes.find((x) => x.id === nikkeId);
+    const glow = n && typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
+    return `<tr class="rank-row${glow}" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
 }
 function ovNameCell(name) {
     return `<td style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span>${name}</span></div></td>`;

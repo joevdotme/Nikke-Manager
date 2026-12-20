@@ -249,10 +249,12 @@ function renderGear() {
         ordered
             .map((n) => {
                 try {
-                // One dot per gear slot, coloured by that slot's gear status (done/partial/warn/none)
-                const dots = SLOTS.map(
-                    (s) => `<span class="${dotStatus(n, s)}" title="${s}" data-slot="${s}"></span>`,
-                ).join("");
+                // One square per gear slot, coloured by readiness and Ideal/Passable status
+                const dots = SLOTS.map((s) => {
+                    const cls = dotStatus(n, s);
+                    const title = `${s}: ${(typeof OL_DOT_TITLES !== "undefined" && OL_DOT_TITLES[cls]) || cls}`;
+                    return `<span class="${cls}" title="${title}" data-slot="${s}"></span>`;
+                }).join("");
                 const badge = n.unrecognized
                     ? `<span class="nikke-badge" title="Not in database — burst, element and weapon are unknown. These fill in automatically once the database is updated.">not in DB</span>`
                     : "";
@@ -260,12 +262,17 @@ function renderGear() {
                     typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n)
                         ? `<span class="nikke-badge nikke-badge-conflict" title="Saved priorities differ from the current database build">review</span>`
                         : "";
+                const noRecBadge =
+                    typeof nikkeHasOlRecs === "function" && !nikkeHasOlRecs(n)
+                        ? `<span class="nikke-badge nikke-badge-norec" title="No Ideal or Passable overload recommendations">no rec</span>`
+                        : "";
+                const optimalCls = typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
                 // Burst icon (I / II / III / All) alongside the element icon.
                 const bd = burstDisplay(n);
                 const burstNum = bd === "All" ? "All" : bd === "III" ? 3 : bd === "II" ? 2 : bd === "I" ? 1 : null;
                 const burst = burstNum ? burstIcon(burstNum, 20) : "";
-                return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
-      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
+                return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}${optimalCls}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
+      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}${noRecBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
     </div>`;
                 } catch (e) {
                     console.error("Error rendering nikke sidebar item:", n.name || n.id, e);
@@ -309,7 +316,7 @@ function renderGear() {
         )
         .join("");
 
-    const filterHtml = `<div style="margin-bottom:6px">
+    const filterHtml = `${typeof gearStatusLegendHtml === "function" ? gearStatusLegendHtml() : ""}<div style="margin-bottom:6px">
     <input id="nikke-sidebar-search" class="form-input" placeholder="Search Nikke..." value="${_gearSidebarSearch.replace(/"/g, "&quot;")}" oninput="filterGearSidebarList()" data-kbnav-list="#gear .nikke-list" style="font-size:13px;padding:4px 8px;width:100%"/>
   </div>
   <div class="gear-filter-bar" style="margin-bottom:6px">
@@ -365,7 +372,7 @@ function renderGear() {
     // Filters are no longer part of the key — they're applied as show/hide in
     // place, so a filter change never needs a full rebuild. Rebuild only when
     // the sort, per-nikke gear dots, or selection change.
-    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "")).join(",")}|${state.selGear}`;
+    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "") + (typeof nikkeHasOlRecs === "function" && !nikkeHasOlRecs(n) ? "n" : "") + (typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? "o" : "")).join(",")}|${state.selGear}`;
 
     if (sidebarKey !== _gearSidebarCache || !el.innerHTML) {
         _gearSidebarCache = sidebarKey;
@@ -418,12 +425,22 @@ function renderGear() {
 // Surgically refresh just the 4 gear dots for one Nikke in the sidebar list,
 // without re-rendering any other list item. Used after editing gear lines.
 function updateGearDots(nikke) {
-    const dotsEl = document.querySelector(`#gear .nikke-item[data-id="${nikke.id}"] .gear-dots-mini`);
-    if (!dotsEl) return;
-    SLOTS.forEach((s) => {
-        const dot = dotsEl.querySelector(`[data-slot="${s}"]`);
-        if (dot) dot.className = dotStatus(nikke, s);
-    });
+    const item = document.querySelector(`#gear .nikke-item[data-id="${nikke.id}"]`);
+    const dotsEl = item && item.querySelector(".gear-dots-mini");
+    if (dotsEl) {
+        SLOTS.forEach((s) => {
+            const dot = dotsEl.querySelector(`[data-slot="${s}"]`);
+            if (!dot) return;
+            const cls = dotStatus(nikke, s);
+            dot.className = cls;
+            dot.title = `${s}: ${(typeof OL_DOT_TITLES !== "undefined" && OL_DOT_TITLES[cls]) || cls}`;
+        });
+    }
+    if (item) item.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+    const hdr = document.querySelector("#gear-main .nikke-hdr");
+    if (hdr && state.selGear === nikke.id) {
+        hdr.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+    }
 }
 
 function setGearBurstFilter(val) {
@@ -1009,7 +1026,7 @@ ${tierOpts}
     const hasNext = navIdx >= 0 && navIdx < orderedNav.length - 1;
 
     const hdrHtml = `
-    <div class="nikke-hdr">
+    <div class="nikke-hdr${typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke) ? " nikke-optimal" : ""}">
       <button type="button" class="nikke-nav-btn" onclick="gearNavNikke(-1)"${hasPrev ? "" : " disabled"} aria-label="Previous Nikke">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
@@ -1056,6 +1073,9 @@ ${tierOpts}
         area.innerHTML = `<div data-nikke-hdr="${nikke.name}">${hdrHtml}</div><div id="gear-body-inner">${bodyHtml}</div>`;
     } else {
         document.getElementById("gear-body-inner").innerHTML = bodyHtml;
+        const hdr = area.querySelector(".nikke-hdr");
+        if (hdr) hdr.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+        updateGearDots(nikke);
     }
 }
 
