@@ -657,6 +657,9 @@ function migrateState() {
     state.gearShowNeedsT9L5 = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsT9L5) : "include";
     state.gearShowTreasure = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowTreasure) : "include";
     migrateCentiTreasureDollId();
+    if (typeof normalizeTreasureDollPhase === "function") {
+        (state.nikkes || []).forEach((nikke) => normalizeTreasureDollPhase(nikke));
+    }
     if (state.gearSidebarSort === undefined) state.gearSidebarSort = "power";
     if (state.gearSidebarSortDir === undefined) state.gearSidebarSortDir = "desc";
     if (state.overviewElementFilter === undefined) state.overviewElementFilter = "";

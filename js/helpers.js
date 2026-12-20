@@ -194,10 +194,19 @@ function nikkeHasTreasure(n) {
         : false;
 }
 
+// Equipped treasure dolls are phase 1–3. Older saves stored 0 because phase
+// was unused, and a normal doll level is not a treasure phase.
 function treasurePhase(lv) {
     const phase = Number(lv);
     if (!Number.isFinite(phase) || phase <= 0) return 1;
     return Math.max(1, Math.min(3, Math.round(phase)));
+}
+
+function normalizeTreasureDollPhase(nikke) {
+    if (!nikke || !nikke.doll) return;
+    const doll = collectionDollById(nikke.doll.tid, nikke);
+    if (!doll || doll.treasure == null) return;
+    nikke.doll.lv = treasurePhase(nikke.doll.lv);
 }
 
 function treasureStarsHtml(lv) {

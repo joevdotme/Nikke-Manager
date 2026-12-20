@@ -167,7 +167,11 @@ function applyScrapedFields(rec, entry, cubeLevels) {
             ? collectionDollById(entry.doll.tid, rec)
             : COLLECTION_DOLLS.find((d) => d.id === entry.doll.tid)
         : null;
-    rec.doll = entry.doll ? { tid: entry.doll.tid, lv: entry.doll.lv ?? 0, name: (doll && doll.name) ?? null } : null;
+    let dollLv = entry.doll ? (entry.doll.lv ?? 0) : 0;
+    if (doll && doll.treasure != null) {
+        dollLv = typeof treasurePhase === "function" ? treasurePhase(dollLv) : Math.max(1, Math.min(3, Number(dollLv) || 1));
+    }
+    rec.doll = entry.doll ? { tid: entry.doll.tid, lv: dollLv, name: (doll && doll.name) ?? null } : null;
 
     rec.power = entry.power ?? 0;
     rec.bond = entry.bond ?? 0;

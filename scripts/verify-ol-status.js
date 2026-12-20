@@ -60,10 +60,18 @@ load("js/helpers.js", [
     "pieceReadyForOl",
     "olBuildLevel",
     "dollMeetsOverviewRule",
+    "treasurePhase",
+    "treasureStarsHtml",
+    "normalizeTreasureDollPhase",
 ]);
 ctx.nikkeIcon = () => "";
+ctx.save = function () {};
 load("js/render-overview.js", ["buildEquipmentView", "buildDollsView"]);
-load("js/render-nikkes.js", ["bondMaxFor"]);
+load("js/render-nikkes.js", ["bondMaxFor", "updateNikkeDoll", "fieldPopoverDollLv"]);
+ctx.renderGear = function () {};
+ctx.renderGearMain = function () {};
+ctx.syncFieldPopover = function () {};
+ctx.renderOverview = function () {};
 
 let passed = 0;
 const failures = [];
@@ -420,6 +428,49 @@ check("Centi 1-star SSR and Rosanna treasure show on Overview Dolls", () => {
     if (!missing.html.includes("Rosanna") || !missing.html.includes("treasure-icon") || !missing.html.includes("Signet Ring")) {
         throw new Error(`Rosanna missing treasure recommendation: ${missing.html}`);
     }
+    ctx.state.nikkes = [];
+});
+
+check("unset treasure phase displays as phase 1 and the stepper moves from that phase", () => {
+    eq(ctx.treasurePhase(0), 1, "zero is phase 1");
+    eq(ctx.treasurePhase(2), 2, "stored phase 2");
+    eq(ctx.treasurePhase(15), 3, "normal doll level clamps to phase 3");
+    if (!ctx.treasureStarsHtml(0).includes("★")) {
+        throw new Error(`unset treasure phase hid stars: ${ctx.treasureStarsHtml(0)}`);
+    }
+
+    const centi = mk("Centi", []);
+    centi.doll = { tid: 201601, lv: 0, name: "Metal Pendant" };
+    ctx.normalizeTreasureDollPhase(centi);
+    eq(centi.doll.lv, 1, "normalized unset phase");
+
+    centi.doll.lv = 0;
+    ctx.state.nikkes = [centi];
+    vm.runInContext('_fieldPopover = { nid: "Centi" };', ctx);
+    ctx.fieldPopoverDollLv(1);
+    eq(centi.doll.lv, 2, "increment from displayed phase 1");
+    centi.doll.lv = 15;
+    ctx.fieldPopoverDollLv(-1);
+    eq(centi.doll.lv, 2, "decrement from displayed phase 3");
+    ctx.state.nikkes = [];
+});
+
+check("switching dolls does not copy a normal level into treasure phase", () => {
+    const sr = ctx.COLLECTION_DOLLS.find((d) => d.rarity === "SR" && d.weapon === "RL" && !d.treasure);
+    const centi = mk("Centi", []);
+    centi.doll = { tid: sr.id, lv: 15, name: sr.name };
+    ctx.state.nikkes = [centi];
+    ctx.updateNikkeDoll("Centi", "201601");
+    eq(centi.doll.tid, 201601, "treasure equipped");
+    eq(centi.doll.lv, 1, "treasure starts at phase 1");
+
+    centi.doll.lv = 2;
+    ctx.updateNikkeDoll("Centi", "201601");
+    eq(centi.doll.lv, 2, "reselecting treasure keeps phase");
+
+    ctx.updateNikkeDoll("Centi", String(sr.id));
+    eq(centi.doll.tid, sr.id, "SR equipped");
+    eq(centi.doll.lv, 0, "leaving treasure resets doll level");
     ctx.state.nikkes = [];
 });
 
