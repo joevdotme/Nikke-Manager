@@ -26,9 +26,9 @@ function resetGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
-    state.gearShowOptimal = true;
-    state.gearShowNoRec = true;
-    state.gearShowNeedsOl = true;
+    state.gearShowOptimal = "include";
+    state.gearShowNoRec = "include";
+    state.gearShowNeedsOl = "include";
 }
 // Whether the mobile bottom sheet is currently animated-in (has the `.show`
 // class). Distinct from _nikkeListCollapsed: during the close animation the
@@ -134,7 +134,53 @@ function nikkePassesGearFilters(n) {
 }
 
 function gearStatusFiltersActive() {
-    return state.gearShowOptimal === false || state.gearShowNoRec === false || state.gearShowNeedsOl === false;
+    const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode : (v) => (v === "exclude" || v === "only" ? v : "include");
+    return mode(state.gearShowOptimal) !== "include" || mode(state.gearShowNoRec) !== "include" || mode(state.gearShowNeedsOl) !== "include";
+}
+
+function gearStatusFilterKey(kind) {
+    if (kind === "optimal") return "gearShowOptimal";
+    if (kind === "norec") return "gearShowNoRec";
+    if (kind === "needsol") return "gearShowNeedsOl";
+    return "";
+}
+
+function gearStatusFilterLabel(kind) {
+    if (kind === "optimal") return "Optimal";
+    if (kind === "norec") return "No rec";
+    if (kind === "needsol") return "Needs OL";
+    return kind;
+}
+
+function gearStatusFilterHint(kind) {
+    if (kind === "optimal") return "Fully optimal on skills, OL, bond, and doll";
+    if (kind === "norec") return "No Ideal or Passable OL recommendations";
+    if (kind === "needsol") return "Has OL recommendations that are not yet Ideal";
+    return gearStatusFilterLabel(kind);
+}
+
+function gearStatusFilterButtonHtml(kind) {
+    const key = gearStatusFilterKey(kind);
+    const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state[key]) : "include";
+    const next = typeof nextGearStatusFilterMode === "function" ? nextGearStatusFilterMode(mode) : "exclude";
+    const modeName = mode === "only" ? "Only" : mode === "exclude" ? "Exclude" : "Include";
+    const nextName = next === "only" ? "Only" : next === "exclude" ? "Exclude" : "Include";
+    const hint = gearStatusFilterHint(kind);
+    return `<button type="button" class="gear-tri-filter ${mode}" id="gear-filter-${kind}" title="${hint}. ${modeName}. Click for ${nextName}." aria-label="${gearStatusFilterLabel(kind)}: ${modeName}" onclick="cycleGearStatusFilter('${kind}')"><span class="gear-tri-box" aria-hidden="true">${mode === "only" ? "✓" : ""}</span>${gearStatusFilterLabel(kind)}</button>`;
+}
+
+function gearStatusFilterPills() {
+    const pills = [];
+    [
+        ["optimal", "gearShowOptimal"],
+        ["norec", "gearShowNoRec"],
+        ["needsol", "gearShowNeedsOl"],
+    ].forEach(([kind, key]) => {
+        const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state[key]) : "include";
+        if (mode === "exclude") pills.push({ label: "Exclude " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
+        if (mode === "only") pills.push({ label: "Only " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
+    });
+    return pills;
 }
 
 // Apply the dropdown filters + search box to the sidebar list by toggling each
@@ -195,13 +241,14 @@ function syncGearFilterSelects() {
     set("gear-filter-burst", state.gearBurstFilter || "");
     set("gear-filter-manufacturer", state.gearManufacturerFilter || "");
     set("gear-filter-weapon", state.gearWeaponFilter || "");
-    const setCheck = (id, on) => {
-        const el = document.getElementById(id);
-        if (el) el.checked = on;
-    };
-    setCheck("gear-filter-optimal", state.gearShowOptimal !== false);
-    setCheck("gear-filter-norec", state.gearShowNoRec !== false);
-    setCheck("gear-filter-needsol", state.gearShowNeedsOl !== false);
+    ["optimal", "norec", "needsol"].forEach((kind) => {
+        const btn = document.getElementById("gear-filter-" + kind);
+        if (!btn) return;
+        const wrap = document.createElement("div");
+        wrap.innerHTML = gearStatusFilterButtonHtml(kind);
+        const next = wrap.firstElementChild;
+        if (next) btn.replaceWith(next);
+    });
 }
 
 // Rebuild the chip's active-count badge and the active-filter pills in place,
@@ -218,12 +265,7 @@ function refreshGearFilterUI() {
         active.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         active.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
-    if (state.gearShowOptimal === false)
-        active.push({ label: "Hide optimal", clear: "setGearStatusFilter('optimal', true)" });
-    if (state.gearShowNoRec === false)
-        active.push({ label: "Hide no rec", clear: "setGearStatusFilter('norec', true)" });
-    if (state.gearShowNeedsOl === false)
-        active.push({ label: "Hide needs OL", clear: "setGearStatusFilter('needsol', true)" });
+    gearStatusFilterPills().forEach((pill) => active.push(pill));
 
     const chip = bar.querySelector(".gear-filter-chip");
     if (chip) chip.classList.toggle("has-active", active.length > 0);
@@ -329,16 +371,8 @@ function renderGear() {
         activeFilters.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         activeFilters.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
-    if (state.gearShowOptimal === false)
-        activeFilters.push({ label: "Hide optimal", clear: "setGearStatusFilter('optimal', true)" });
-    if (state.gearShowNoRec === false)
-        activeFilters.push({ label: "Hide no rec", clear: "setGearStatusFilter('norec', true)" });
-    if (state.gearShowNeedsOl === false)
-        activeFilters.push({ label: "Hide needs OL", clear: "setGearStatusFilter('needsol', true)" });
+    gearStatusFilterPills().forEach((pill) => activeFilters.push(pill));
     const activeCount = activeFilters.length;
-    const showOptimal = state.gearShowOptimal !== false;
-    const showNoRec = state.gearShowNoRec !== false;
-    const showNeedsOl = state.gearShowNeedsOl !== false;
     const pillsHtml = activeFilters
         .map(
             (f) =>
@@ -362,12 +396,12 @@ function renderGear() {
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
       </button>
     </div>
-    <div class="gear-filter-chips">${pillsHtml}</div>
     <div class="gear-status-filters">
-      <label title="Fully optimal on skills, OL, bond, and doll"><input type="checkbox" id="gear-filter-optimal" ${showOptimal ? "checked" : ""} onchange="setGearStatusFilter('optimal', this.checked)"> Optimal</label>
-      <label title="No Ideal or Passable OL recommendations"><input type="checkbox" id="gear-filter-norec" ${showNoRec ? "checked" : ""} onchange="setGearStatusFilter('norec', this.checked)"> No rec</label>
-      <label title="Has OL recommendations that are not yet Ideal"><input type="checkbox" id="gear-filter-needsol" ${showNeedsOl ? "checked" : ""} onchange="setGearStatusFilter('needsol', this.checked)"> Needs OL</label>
+      ${gearStatusFilterButtonHtml("optimal")}
+      ${gearStatusFilterButtonHtml("norec")}
+      ${gearStatusFilterButtonHtml("needsol")}
     </div>
+    <div class="gear-filter-chips">${pillsHtml}</div>
     <div class="gear-filter-panel${_gearFiltersExpanded ? " show" : ""}">
       <div style="display:flex;gap:4px;margin-bottom:6px">
         <div style="display:flex;flex-direction:column;gap:2px;flex:1">
@@ -484,12 +518,19 @@ function onGearLegendToggle(open) {
     _gearLegendExpanded = !!open;
 }
 
-function setGearStatusFilter(kind, on) {
-    if (kind === "optimal") state.gearShowOptimal = !!on;
-    else if (kind === "norec") state.gearShowNoRec = !!on;
-    else if (kind === "needsol") state.gearShowNeedsOl = !!on;
+function setGearStatusFilter(kind, mode) {
+    const key = gearStatusFilterKey(kind);
+    if (!key) return;
+    state[key] = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(mode) : "include";
     save();
     applyGearFilterUpdate();
+}
+
+function cycleGearStatusFilter(kind) {
+    const key = gearStatusFilterKey(kind);
+    if (!key) return;
+    const next = typeof nextGearStatusFilterMode === "function" ? nextGearStatusFilterMode(state[key]) : "include";
+    setGearStatusFilter(kind, next);
 }
 
 function setGearBurstFilter(val) {
@@ -516,9 +557,9 @@ function clearGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
-    state.gearShowOptimal = true;
-    state.gearShowNoRec = true;
-    state.gearShowNeedsOl = true;
+    state.gearShowOptimal = "include";
+    state.gearShowNoRec = "include";
+    state.gearShowNeedsOl = "include";
     save();
     applyGearFilterUpdate();
 }

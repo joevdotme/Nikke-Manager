@@ -631,9 +631,9 @@ function migrateState() {
     state.elementalBoss = true;
     if (state.gearElementFilter === undefined) state.gearElementFilter = "";
     if (state.gearBurstFilter === undefined) state.gearBurstFilter = "";
-    if (state.gearShowOptimal === undefined) state.gearShowOptimal = true;
-    if (state.gearShowNoRec === undefined) state.gearShowNoRec = true;
-    if (state.gearShowNeedsOl === undefined) state.gearShowNeedsOl = true;
+    state.gearShowOptimal = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowOptimal) : "include";
+    state.gearShowNoRec = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNoRec) : "include";
+    state.gearShowNeedsOl = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsOl) : "include";
     if (state.gearSidebarSort === undefined) state.gearSidebarSort = "power";
     if (state.gearSidebarSortDir === undefined) state.gearSidebarSortDir = "desc";
     if (state.overviewElementFilter === undefined) state.overviewElementFilter = "";

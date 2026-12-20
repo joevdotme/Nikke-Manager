@@ -168,17 +168,39 @@ function nikkeNeedsOl(n) {
     return nikkeHasOlRecs(n) && olBuildLevel(n) !== "ideal";
 }
 
-// All three status boxes on shows every Nikke. Unchecking boxes keeps only the
-// remaining checked groups, so Optimal alone lists fully finished Nikkes.
+function gearStatusFilterMode(value) {
+    if (value === "exclude" || value === false) return "exclude";
+    if (value === "only") return "only";
+    return "include";
+}
+
+function nextGearStatusFilterMode(value) {
+    const mode = gearStatusFilterMode(value);
+    if (mode === "include") return "exclude";
+    if (mode === "exclude") return "only";
+    return "include";
+}
+
+function nikkeStatusFlags(n) {
+    return {
+        optimal: typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n),
+        norec: !nikkeHasOlRecs(n),
+        needsol: nikkeNeedsOl(n),
+    };
+}
+
+// Include keeps a group visible, Exclude hides it, and Only restricts the list
+// to the Only groups. All three Include shows every Nikke.
 function nikkePassesStatusFilters(n) {
-    const showOptimal = typeof state === "undefined" || state.gearShowOptimal !== false;
-    const showNoRec = typeof state === "undefined" || state.gearShowNoRec !== false;
-    const showNeedsOl = typeof state === "undefined" || state.gearShowNeedsOl !== false;
-    if (showOptimal && showNoRec && showNeedsOl) return true;
-    if (showOptimal && typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n)) return true;
-    if (showNoRec && !nikkeHasOlRecs(n)) return true;
-    if (showNeedsOl && nikkeNeedsOl(n)) return true;
-    return false;
+    const modes = {
+        optimal: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowOptimal),
+        norec: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNoRec),
+        needsol: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNeedsOl),
+    };
+    const flags = nikkeStatusFlags(n);
+    const onlyKeys = Object.keys(modes).filter((key) => modes[key] === "only");
+    if (onlyKeys.length && !onlyKeys.some((key) => flags[key])) return false;
+    return !Object.keys(modes).some((key) => modes[key] === "exclude" && flags[key]);
 }
 
 function dollMeetsOverviewRule(n) {

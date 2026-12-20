@@ -48,6 +48,8 @@ load("js/helpers.js", [
     "nikkeHasOlRecs",
     "nikkeNeedsOl",
     "nikkePassesStatusFilters",
+    "gearStatusFilterMode",
+    "nextGearStatusFilterMode",
     "nikkeFullyOptimal",
     "olLineCounts",
     "olStatName",
@@ -277,7 +279,7 @@ check("legends include the optimal avatar glow", () => {
     }
 });
 
-check("status filters keep everyone when all boxes are on, and isolate each group otherwise", () => {
+check("status filters include, exclude, and only each group", () => {
     const optimal = mk("Cinderella", [
         { line: "Ele Dmg", tier: "Ideal", count: 4, targetTier: 10 },
         { line: "ATK", tier: "Ideal", count: 4, targetTier: 10 },
@@ -306,38 +308,46 @@ check("status filters keep everyone when all boxes are on, and isolate each grou
     const noRec = mk("Admi", []);
     noRec.gear.Helmet.tier = 10;
 
-    ctx.state.gearShowOptimal = true;
-    ctx.state.gearShowNoRec = true;
-    ctx.state.gearShowNeedsOl = true;
+    ctx.state.gearShowOptimal = "include";
+    ctx.state.gearShowNoRec = "include";
+    ctx.state.gearShowNeedsOl = "include";
     eq(ctx.nikkeFullyOptimal(optimal), true, "seed optimal");
     eq(ctx.nikkeNeedsOl(needsOl), true, "rouge needs OL");
     eq(ctx.nikkeHasOlRecs(noRec), false, "admi no rec");
-    eq(ctx.nikkePassesStatusFilters(optimal), true, "all on keeps optimal");
-    eq(ctx.nikkePassesStatusFilters(needsOl), true, "all on keeps needs OL");
-    eq(ctx.nikkePassesStatusFilters(noRec), true, "all on keeps no rec");
+    eq(ctx.nextGearStatusFilterMode("include"), "exclude", "include cycles to exclude");
+    eq(ctx.nextGearStatusFilterMode("exclude"), "only", "exclude cycles to only");
+    eq(ctx.nextGearStatusFilterMode("only"), "include", "only cycles to include");
+    eq(ctx.nikkePassesStatusFilters(optimal), true, "all include keeps optimal");
+    eq(ctx.nikkePassesStatusFilters(needsOl), true, "all include keeps needs OL");
+    eq(ctx.nikkePassesStatusFilters(noRec), true, "all include keeps no rec");
 
-    ctx.state.gearShowOptimal = true;
-    ctx.state.gearShowNoRec = false;
-    ctx.state.gearShowNeedsOl = false;
-    eq(ctx.nikkePassesStatusFilters(optimal), true, "optimal only keeps optimal");
-    eq(ctx.nikkePassesStatusFilters(needsOl), false, "optimal only hides needs OL");
-    eq(ctx.nikkePassesStatusFilters(noRec), false, "optimal only hides no rec");
+    ctx.state.gearShowOptimal = "exclude";
+    eq(ctx.nikkePassesStatusFilters(optimal), false, "exclude optimal hides optimal");
+    eq(ctx.nikkePassesStatusFilters(needsOl), true, "exclude optimal keeps needs OL");
+    eq(ctx.nikkePassesStatusFilters(noRec), true, "exclude optimal keeps no rec");
 
-    ctx.state.gearShowOptimal = false;
-    ctx.state.gearShowNoRec = true;
-    ctx.state.gearShowNeedsOl = false;
-    eq(ctx.nikkePassesStatusFilters(noRec), true, "no rec only keeps no rec");
-    eq(ctx.nikkePassesStatusFilters(optimal), false, "no rec only hides optimal");
+    ctx.state.gearShowOptimal = "only";
+    ctx.state.gearShowNoRec = "include";
+    ctx.state.gearShowNeedsOl = "include";
+    eq(ctx.nikkePassesStatusFilters(optimal), true, "only optimal keeps optimal");
+    eq(ctx.nikkePassesStatusFilters(needsOl), false, "only optimal hides needs OL");
+    eq(ctx.nikkePassesStatusFilters(noRec), false, "only optimal hides no rec");
 
-    ctx.state.gearShowOptimal = false;
-    ctx.state.gearShowNoRec = false;
-    ctx.state.gearShowNeedsOl = true;
-    eq(ctx.nikkePassesStatusFilters(needsOl), true, "needs OL only keeps needs OL");
-    eq(ctx.nikkePassesStatusFilters(optimal), false, "needs OL only hides optimal");
+    ctx.state.gearShowOptimal = "include";
+    ctx.state.gearShowNoRec = "only";
+    ctx.state.gearShowNeedsOl = "include";
+    eq(ctx.nikkePassesStatusFilters(noRec), true, "only no rec keeps no rec");
+    eq(ctx.nikkePassesStatusFilters(optimal), false, "only no rec hides optimal");
 
-    ctx.state.gearShowOptimal = true;
-    ctx.state.gearShowNoRec = true;
-    ctx.state.gearShowNeedsOl = true;
+    ctx.state.gearShowOptimal = "include";
+    ctx.state.gearShowNoRec = "include";
+    ctx.state.gearShowNeedsOl = "only";
+    eq(ctx.nikkePassesStatusFilters(needsOl), true, "only needs OL keeps needs OL");
+    eq(ctx.nikkePassesStatusFilters(optimal), false, "only needs OL hides optimal");
+
+    ctx.state.gearShowOptimal = "include";
+    ctx.state.gearShowNoRec = "include";
+    ctx.state.gearShowNeedsOl = "include";
 });
 
 if (failures.length) {
