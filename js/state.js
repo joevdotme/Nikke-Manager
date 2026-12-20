@@ -16,6 +16,8 @@ let state = {
     gearShowOptimal: "include",
     gearShowNoRec: "include",
     gearShowNeedsOl: "include",
+    gearShowNeedsT9L5: "include",
+    gearShowTreasure: "include",
     gearSidebarSort: "power",
     gearSidebarSortDir: "desc",
     // Teams tab

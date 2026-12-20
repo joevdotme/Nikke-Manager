@@ -162,7 +162,11 @@ function applyScrapedFields(rec, entry, cubeLevels) {
     rec.cube = entry.cube ? { tid: entry.cube.tid, name: HARMONY_CUBES[entry.cube.tid] ?? null } : null;
     if (entry.cube && entry.cube.lv != null) cubeLevels[entry.cube.tid] = entry.cube.lv;
 
-    const doll = entry.doll ? COLLECTION_DOLLS.find((d) => d.id === entry.doll.tid) : null;
+    const doll = entry.doll
+        ? typeof collectionDollById === "function"
+            ? collectionDollById(entry.doll.tid, rec)
+            : COLLECTION_DOLLS.find((d) => d.id === entry.doll.tid)
+        : null;
     rec.doll = entry.doll ? { tid: entry.doll.tid, lv: entry.doll.lv ?? 0, name: (doll && doll.name) ?? null } : null;
 
     rec.power = entry.power ?? 0;

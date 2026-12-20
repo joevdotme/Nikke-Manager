@@ -449,6 +449,19 @@ function treasureDollRecord(baseName) {
     return COLLECTION_DOLLS.find((doll) => doll.treasure === baseName) || null;
 }
 
+// Older catalogs reused Exia's treasure id for Centi's Metal Pendant. Imports
+// already stored the real id 201601, while a manual SSR pick could save 200201.
+function migrateCentiTreasureDollId() {
+    (state.nikkes || []).forEach((nikke) => {
+        if (!nikke || !nikke.doll) return;
+        const base = typeof treasureBaseName === "function" ? treasureBaseName(nikke.name) : nikke.name;
+        if (base !== "Centi") return;
+        if (Number(nikke.doll.tid) !== 200201) return;
+        nikke.doll.tid = 201601;
+        nikke.doll.name = "Metal Pendant";
+    });
+}
+
 function equipTreasureDoll(nikke, baseName) {
     const doll = treasureDollRecord(baseName);
     if (!doll) {
@@ -634,6 +647,9 @@ function migrateState() {
     state.gearShowOptimal = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowOptimal) : "include";
     state.gearShowNoRec = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNoRec) : "include";
     state.gearShowNeedsOl = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsOl) : "include";
+    state.gearShowNeedsT9L5 = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowNeedsT9L5) : "include";
+    state.gearShowTreasure = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state.gearShowTreasure) : "include";
+    migrateCentiTreasureDollId();
     if (state.gearSidebarSort === undefined) state.gearSidebarSort = "power";
     if (state.gearSidebarSortDir === undefined) state.gearSidebarSortDir = "desc";
     if (state.overviewElementFilter === undefined) state.overviewElementFilter = "";

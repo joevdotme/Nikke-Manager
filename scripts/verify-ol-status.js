@@ -37,6 +37,7 @@ load("knowledge/nikke-database.js", [
     "nikkeBuildEntry",
     "nikkeUsesTreasureBuild",
     "treasureBaseName",
+    "treasureCatalogName",
 ]);
 load("knowledge/overload-math.js", ["normStat", "getVerdict"]);
 load("js/state.js", ["state"]);
@@ -47,6 +48,9 @@ load("js/helpers.js", [
     "gearLegendCardHtml",
     "nikkeHasOlRecs",
     "nikkeNeedsOl",
+    "nikkeNeedsT9L5",
+    "nikkeHasTreasure",
+    "collectionDollById",
     "nikkePassesStatusFilters",
     "gearStatusFilterMode",
     "nextGearStatusFilterMode",
@@ -55,9 +59,10 @@ load("js/helpers.js", [
     "olStatName",
     "pieceReadyForOl",
     "olBuildLevel",
+    "dollMeetsOverviewRule",
 ]);
 ctx.nikkeIcon = () => "";
-load("js/render-overview.js", ["buildEquipmentView"]);
+load("js/render-overview.js", ["buildEquipmentView", "buildDollsView"]);
 load("js/render-nikkes.js", ["bondMaxFor"]);
 
 let passed = 0;
@@ -348,6 +353,74 @@ check("status filters include, exclude, and only each group", () => {
     ctx.state.gearShowOptimal = "include";
     ctx.state.gearShowNoRec = "include";
     ctx.state.gearShowNeedsOl = "include";
+    ctx.state.gearShowNeedsT9L5 = "include";
+    ctx.state.gearShowTreasure = "include";
+});
+
+check("Needs T9 L5 and Treasure filters cycle like the other status filters", () => {
+    const needsT9 = mk("Rouge", rougePri);
+    needsT9.gear.Helmet.tier = 9;
+    needsT9.gear.Helmet.lv = 4;
+    const ready = mk("Cinderella", [
+        { line: "Ele Dmg", tier: "Ideal", count: 4, targetTier: 10 },
+    ]);
+    ["Helmet", "Torso", "Arms", "Legs"].forEach((slot) => {
+        ready.gear[slot].tier = 9;
+        ready.gear[slot].lv = 5;
+    });
+    const treasure = mk("Rosanna", []);
+    const plain = mk("Admi", []);
+    eq(ctx.nikkeNeedsT9L5(needsT9), true, "rouge needs T9 L5");
+    eq(ctx.nikkeNeedsT9L5(ready), false, "ready pieces");
+    eq(ctx.nikkeHasTreasure(treasure), true, "rosanna treasure");
+    eq(ctx.nikkeHasTreasure(plain), false, "admi no treasure");
+
+    ctx.state.gearShowOptimal = "include";
+    ctx.state.gearShowNoRec = "include";
+    ctx.state.gearShowNeedsOl = "include";
+    ctx.state.gearShowNeedsT9L5 = "only";
+    ctx.state.gearShowTreasure = "include";
+    eq(ctx.nikkePassesStatusFilters(needsT9), true, "only T9 keeps needs T9");
+    eq(ctx.nikkePassesStatusFilters(ready), false, "only T9 hides ready");
+
+    ctx.state.gearShowNeedsT9L5 = "include";
+    ctx.state.gearShowTreasure = "only";
+    eq(ctx.nikkePassesStatusFilters(treasure), true, "only treasure keeps Rosanna");
+    eq(ctx.nikkePassesStatusFilters(plain), false, "only treasure hides Admi");
+
+    ctx.state.gearShowTreasure = "exclude";
+    eq(ctx.nikkePassesStatusFilters(treasure), false, "exclude treasure hides Rosanna");
+    eq(ctx.nikkePassesStatusFilters(plain), true, "exclude treasure keeps Admi");
+    ctx.state.gearShowTreasure = "include";
+});
+
+check("Centi 1-star SSR and Rosanna treasure show on Overview Dolls", () => {
+    const centiDoll = ctx.COLLECTION_DOLLS.find((d) => d.treasure === "Centi");
+    const rosannaDoll = ctx.COLLECTION_DOLLS.find((d) => d.treasure === "Rosanna");
+    eq(centiDoll && centiDoll.id, 201601, "centi doll id");
+    eq(rosannaDoll && rosannaDoll.id, 202001, "rosanna doll id");
+    eq(ctx.collectionDollById(201601, { name: "Centi" }).name, "Metal Pendant", "centi lookup");
+
+    const centi = mk("Centi", []);
+    centi.doll = { tid: 201601, lv: 1, name: "Metal Pendant" };
+    centi.power = 472034;
+    const rosanna = mk("Rosanna", []);
+    rosanna.doll = { tid: 202001, lv: 1, name: "Signet Ring" };
+    rosanna.power = 265301;
+    ctx.state.nikkes = [centi, rosanna];
+    const view = ctx.buildDollsView();
+    if (view.html.includes("Centi") || view.html.includes("Rosanna")) {
+        throw new Error(`equipped 1-star treasure should clear Dolls rows: ${view.html}`);
+    }
+    eq(ctx.dollMeetsOverviewRule(centi), true, "centi 1-star treasure meets doll rule");
+
+    rosanna.doll = null;
+    ctx.state.nikkes = [rosanna];
+    const missing = ctx.buildDollsView();
+    if (!missing.html.includes("Rosanna") || !missing.html.includes("treasure-icon") || !missing.html.includes("Signet Ring")) {
+        throw new Error(`Rosanna missing treasure recommendation: ${missing.html}`);
+    }
+    ctx.state.nikkes = [];
 });
 
 if (failures.length) {

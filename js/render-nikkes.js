@@ -29,6 +29,8 @@ function resetGearFilters() {
     state.gearShowOptimal = "include";
     state.gearShowNoRec = "include";
     state.gearShowNeedsOl = "include";
+    state.gearShowNeedsT9L5 = "include";
+    state.gearShowTreasure = "include";
 }
 // Whether the mobile bottom sheet is currently animated-in (has the `.show`
 // class). Distinct from _nikkeListCollapsed: during the close animation the
@@ -135,13 +137,19 @@ function nikkePassesGearFilters(n) {
 
 function gearStatusFiltersActive() {
     const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode : (v) => (v === "exclude" || v === "only" ? v : "include");
-    return mode(state.gearShowOptimal) !== "include" || mode(state.gearShowNoRec) !== "include" || mode(state.gearShowNeedsOl) !== "include";
+    return ["gearShowOptimal", "gearShowNoRec", "gearShowNeedsOl", "gearShowNeedsT9L5", "gearShowTreasure"].some(
+        (key) => mode(state[key]) !== "include",
+    );
 }
+
+const GEAR_STATUS_FILTER_KINDS = ["optimal", "norec", "needsol", "needst9", "treasure"];
 
 function gearStatusFilterKey(kind) {
     if (kind === "optimal") return "gearShowOptimal";
     if (kind === "norec") return "gearShowNoRec";
     if (kind === "needsol") return "gearShowNeedsOl";
+    if (kind === "needst9") return "gearShowNeedsT9L5";
+    if (kind === "treasure") return "gearShowTreasure";
     return "";
 }
 
@@ -149,6 +157,8 @@ function gearStatusFilterLabel(kind) {
     if (kind === "optimal") return "Optimal";
     if (kind === "norec") return "No rec";
     if (kind === "needsol") return "Needs OL";
+    if (kind === "needst9") return "Needs T9 L5";
+    if (kind === "treasure") return "Treasure";
     return kind;
 }
 
@@ -156,6 +166,8 @@ function gearStatusFilterHint(kind) {
     if (kind === "optimal") return "Fully optimal on skills, OL, bond, and doll";
     if (kind === "norec") return "No Ideal or Passable OL recommendations";
     if (kind === "needsol") return "Has OL recommendations that are not yet Ideal";
+    if (kind === "needst9") return "At least one gear piece is below T9 Lv5";
+    if (kind === "treasure") return "Nikke has a treasure doll";
     return gearStatusFilterLabel(kind);
 }
 
@@ -171,11 +183,8 @@ function gearStatusFilterButtonHtml(kind) {
 
 function gearStatusFilterPills() {
     const pills = [];
-    [
-        ["optimal", "gearShowOptimal"],
-        ["norec", "gearShowNoRec"],
-        ["needsol", "gearShowNeedsOl"],
-    ].forEach(([kind, key]) => {
+    GEAR_STATUS_FILTER_KINDS.forEach((kind) => {
+        const key = gearStatusFilterKey(kind);
         const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state[key]) : "include";
         if (mode === "exclude") pills.push({ label: "Exclude " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
         if (mode === "only") pills.push({ label: "Only " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
@@ -241,7 +250,7 @@ function syncGearFilterSelects() {
     set("gear-filter-burst", state.gearBurstFilter || "");
     set("gear-filter-manufacturer", state.gearManufacturerFilter || "");
     set("gear-filter-weapon", state.gearWeaponFilter || "");
-    ["optimal", "norec", "needsol"].forEach((kind) => {
+    GEAR_STATUS_FILTER_KINDS.forEach((kind) => {
         const btn = document.getElementById("gear-filter-" + kind);
         if (!btn) return;
         const wrap = document.createElement("div");
@@ -330,12 +339,13 @@ function renderGear() {
                         ? `<span class="nikke-badge nikke-badge-conflict" title="Saved priorities differ from the current database build">review</span>`
                         : "";
                 const optimalCls = typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
+                const treasureMark = typeof nikkeHasTreasure === "function" && nikkeHasTreasure(n) && typeof treasureIconHtml === "function" ? treasureIconHtml() : "";
                 // Burst icon (I / II / III / All) alongside the element icon.
                 const bd = burstDisplay(n);
                 const burstNum = bd === "All" ? "All" : bd === "III" ? 3 : bd === "II" ? 2 : bd === "I" ? 1 : null;
                 const burst = burstNum ? burstIcon(burstNum, 20) : "";
                 return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}${optimalCls}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
-      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
+      ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${treasureMark}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
     </div>`;
                 } catch (e) {
                     console.error("Error rendering nikke sidebar item:", n.name || n.id, e);
@@ -396,13 +406,11 @@ function renderGear() {
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
       </button>
     </div>
-    <div class="gear-status-filters">
-      ${gearStatusFilterButtonHtml("optimal")}
-      ${gearStatusFilterButtonHtml("norec")}
-      ${gearStatusFilterButtonHtml("needsol")}
-    </div>
     <div class="gear-filter-chips">${pillsHtml}</div>
     <div class="gear-filter-panel${_gearFiltersExpanded ? " show" : ""}">
+    <div class="gear-status-filters">
+      ${GEAR_STATUS_FILTER_KINDS.map((kind) => gearStatusFilterButtonHtml(kind)).join("")}
+    </div>
       <div style="display:flex;gap:4px;margin-bottom:6px">
         <div style="display:flex;flex-direction:column;gap:2px;flex:1">
           <span style="font-size:11px;color:#475569;letter-spacing:0.05em;padding:0 2px">Element</span>
@@ -560,6 +568,8 @@ function clearGearFilters() {
     state.gearShowOptimal = "include";
     state.gearShowNoRec = "include";
     state.gearShowNeedsOl = "include";
+    state.gearShowNeedsT9L5 = "include";
+    state.gearShowTreasure = "include";
     save();
     applyGearFilterUpdate();
 }
@@ -1031,7 +1041,11 @@ ${tierOpts}
     // Colour the selected cube green if it's a recommended PVE cube for this Nikke, yellow if not.
     const selCubeName = nikke.cube ? (HARMONY_CUBES[nikke.cube.tid] ?? nikke.cube.name) : null;
     const cubeColor = selCubeName ? (recCubes.includes(selCubeName) ? "#4ade80" : "#fcd34d") : null;
-    const equippedDollDb = nikke.doll ? COLLECTION_DOLLS.find((d) => d.id === nikke.doll.tid) : null;
+    const equippedDollDb = nikke.doll
+        ? typeof collectionDollById === "function"
+            ? collectionDollById(nikke.doll.tid, nikke)
+            : COLLECTION_DOLLS.find((d) => d.id === nikke.doll.tid)
+        : null;
     const isTreasureDoll = equippedDollDb != null && equippedDollDb.treasure != null;
     const dollCandidates = COLLECTION_DOLLS.filter((d) => {
         if (nikke.doll && nikke.doll.tid === d.id) return true;
@@ -1071,7 +1085,7 @@ ${tierOpts}
     const dollValueText = !equippedDollDb
         ? "None"
         : isTreasureDoll
-          ? `<span${dollRarityColor ? ` style="color:${dollRarityColor}"` : ""}>${equippedDollDb.rarity}</span>`
+          ? `<span${dollRarityColor ? ` style="color:${dollRarityColor}"` : ""}>${equippedDollDb.rarity}</span>${typeof treasureStarsHtml === "function" ? " " + treasureStarsHtml(nikke.doll.lv) : ""}`
           : `<span${dollRarityColor ? ` style="color:${dollRarityColor}"` : ""}>${equippedDollDb.rarity}</span> <span${dollLevelColor ? ` style="color:${dollLevelColor}"` : ""}>Lv${nikke.doll.lv != null ? nikke.doll.lv : 0}</span>`;
     const statsPanel = `
     <div class="nikke-stats-edit" style="margin-bottom:10px">
@@ -1126,7 +1140,7 @@ ${tierOpts}
       <div class="nikke-hdr-main">
         ${nikkeIcon(nikke.name, 56)}
         <div class="nikke-hdr-text">
-          <div class="nikke-hdr-name">${nikke.name}</div>
+          <div class="nikke-hdr-name">${nikke.name}${typeof nikkeHasTreasure === "function" && nikkeHasTreasure(nikke) && typeof treasureIconHtml === "function" ? treasureIconHtml() : ""}</div>
           ${metaLine}
         </div>
       </div>
@@ -1436,7 +1450,11 @@ function renderFieldPopover() {
             .join("")}</div>`;
         let lvRow = "";
         const dollObj = n && n.doll;
-        const dollDb = dollObj ? COLLECTION_DOLLS.find((d) => d.id === dollObj.tid) : null;
+        const dollDb = dollObj
+            ? typeof collectionDollById === "function"
+                ? collectionDollById(dollObj.tid, n)
+                : COLLECTION_DOLLS.find((d) => d.id === dollObj.tid)
+            : null;
         const isTreasure = dollDb && dollDb.treasure != null;
         if (dollObj && !isTreasure) {
             const lv = dollObj.lv != null ? dollObj.lv : 0;
@@ -1446,6 +1464,16 @@ function renderFieldPopover() {
           <button type="button" class="stepper-btn" tabindex="-1" onmousedown="event.preventDefault()" onclick="fieldPopoverDollLv(-1)"${lv <= 0 ? " disabled" : ""}>−</button>
           <span class="stepper-valwrap"><input class="stepper-input" type="number" inputmode="numeric" min="0" max="15" step="1" value="${lv}" onchange="fieldPopoverDollLvSet(this.value)"/></span>
           <button type="button" class="stepper-btn" tabindex="-1" onmousedown="event.preventDefault()" onclick="fieldPopoverDollLv(1)"${lv >= 15 ? " disabled" : ""}>+</button>
+        </div>
+      </div>`;
+        } else if (dollObj && isTreasure) {
+            const phase = typeof treasurePhase === "function" ? Math.max(1, treasurePhase(dollObj.lv) || 1) : Math.max(1, Math.min(3, dollObj.lv || 1));
+            lvRow = `<div class="skills-pop-row">
+        <span class="skills-pop-label">Phase</span>
+        <div class="stepper">
+          <button type="button" class="stepper-btn" tabindex="-1" onmousedown="event.preventDefault()" onclick="fieldPopoverDollLv(-1)"${phase <= 1 ? " disabled" : ""}>−</button>
+          <span class="stepper-valwrap"><input class="stepper-input" type="number" inputmode="numeric" min="1" max="3" step="1" value="${phase}" onchange="fieldPopoverDollLvSet(this.value)"/></span>
+          <button type="button" class="stepper-btn" tabindex="-1" onmousedown="event.preventDefault()" onclick="fieldPopoverDollLv(1)"${phase >= 3 ? " disabled" : ""}>+</button>
         </div>
       </div>`;
         }
@@ -1565,8 +1593,10 @@ function fieldPopoverDollLv(delta) {
     if (!s) return;
     const n = state.nikkes.find((x) => x.id === s.nid);
     if (!n || !n.doll) return;
-    const cur = n.doll.lv != null ? n.doll.lv : 0;
-    n.doll.lv = Math.max(0, Math.min(15, cur + delta));
+    const dollDb = typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : COLLECTION_DOLLS.find((d) => d.id === n.doll.tid);
+    const isTreasure = dollDb && dollDb.treasure != null;
+    const cur = n.doll.lv != null ? n.doll.lv : isTreasure ? 1 : 0;
+    n.doll.lv = isTreasure ? Math.max(1, Math.min(3, cur + delta)) : Math.max(0, Math.min(15, cur + delta));
     save();
     renderGearMain(n);
     syncFieldPopover();
@@ -1577,9 +1607,11 @@ function fieldPopoverDollLvSet(val) {
     if (!s) return;
     const n = state.nikkes.find((x) => x.id === s.nid);
     if (!n || !n.doll) return;
+    const dollDb = typeof collectionDollById === "function" ? collectionDollById(n.doll.tid, n) : COLLECTION_DOLLS.find((d) => d.id === n.doll.tid);
+    const isTreasure = dollDb && dollDb.treasure != null;
     let num = parseInt(String(val).replace(/[^0-9]/g, ""), 10);
-    if (isNaN(num)) num = 0;
-    n.doll.lv = Math.max(0, Math.min(15, num));
+    if (isNaN(num)) num = isTreasure ? 1 : 0;
+    n.doll.lv = isTreasure ? Math.max(1, Math.min(3, num)) : Math.max(0, Math.min(15, num));
     save();
     renderGearMain(n);
     syncFieldPopover();
@@ -1737,10 +1769,13 @@ function updateNikkeDoll(nid, tid) {
         n.doll = null;
     } else {
         const tnum = parseInt(tid, 10);
+        const dollDb = typeof collectionDollById === "function" ? collectionDollById(tnum, n) : COLLECTION_DOLLS.find((d) => d.id === tnum);
+        const isTreasure = dollDb && dollDb.treasure != null;
+        const prevLv = n.doll && n.doll.lv != null ? n.doll.lv : isTreasure ? 1 : 0;
         n.doll = {
             tid: tnum,
-            lv: n.doll && n.doll.lv != null ? n.doll.lv : 0,
-            name: COLLECTION_DOLLS.find((d) => d.id === tnum)?.name ?? null,
+            lv: isTreasure ? Math.max(1, Math.min(3, prevLv || 1)) : prevLv,
+            name: (dollDb && dollDb.name) ?? null,
         };
     }
     if (matchingTreasureDoll(n)) delete n.treasureBuild;
