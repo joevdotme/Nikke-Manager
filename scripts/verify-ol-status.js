@@ -161,6 +161,20 @@ check("Rouge Passable lines without Ideal paint light green", () => {
     eq(ctx.dotStatus(n, "Helmet"), "passable", "helmet");
 });
 
+check("Keep or incomplete verdicts stay amber, not reroll red", () => {
+    const n = mk("Flora (Treasure)", [
+        { line: "Ele Dmg", tier: "Passable", count: 4, targetTier: 10 },
+        { line: "ATK", tier: "Passable", count: 4, targetTier: 10 },
+        { line: "Max Ammo", tier: "Passable", count: 4, targetTier: 10 },
+    ]);
+    fillLines(n, ["DEF", "DEF", "DEF"]);
+    const v = ctx.getVerdict(n, "Helmet");
+    if (!v || v.cls !== "v-keep") {
+        throw new Error(`expected Keep on Passable-only gear, got ${v && v.cls}`);
+    }
+    eq(ctx.dotStatus(n, "Helmet"), "partial", "keep is needs work");
+});
+
 check("unfinished ready gear is amber or red, not green", () => {
     const n = mk("Rouge", rougePri);
     fillLines(n, ["DEF", "DEF", "DEF"]);

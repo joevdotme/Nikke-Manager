@@ -92,7 +92,7 @@ function pieceReadyForOl(gear) {
     const tier = Number(gear.tier) || 0;
     const lv = gear.lv != null ? Number(gear.lv) : 0;
     if (tier >= 10) return true;
-    if (Array.isArray(gear.lines) && gear.lines.some((l) => l && l.stat)) return true;
+    if (Array.isArray(gear.lines) && gear.lines.some((l) => l && l.stat && Number.isFinite(parseFloat(l.val)) && parseFloat(l.val) > 0)) return true;
     return tier === 9 && lv >= 5;
 }
 
