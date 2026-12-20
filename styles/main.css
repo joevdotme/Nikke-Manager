@@ -4085,7 +4085,9 @@ details[open] > .verdict-title {
         height: 85vh;
         border-radius: 18px 18px 0 0;
         border-bottom: none;
-        padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+        /* Extra bottom padding clears the fixed bottom nav, which paints above
+           this sheet because the sidebar stacking context sits under the nav. */
+        padding: 8px 14px calc(14px + 57px + env(safe-area-inset-bottom));
         box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.55);
         /* Starts fully off-screen (110% hides the upward shadow too); slides up
            when `.show` is added (open) and back down when it's removed (close /
