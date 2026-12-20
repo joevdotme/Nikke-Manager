@@ -43,12 +43,220 @@ function scorePiece(nikke, slot) {
     return { good, trash };
 }
 
+function olStatName(stat) {
+    return typeof normStat === "function" ? normStat(stat) : stat;
+}
+
+function olRecLists(nikke) {
+    const ideal = [];
+    const passable = [];
+    (nikke && nikke.priorities ? nikke.priorities : []).forEach((p) => {
+        if (!p || !p.line) return;
+        const tier = String(p.tier || "").toLowerCase();
+        const rec = { name: p.line, amount: parseInt(p.count, 10) || 1 };
+        if (tier === "essential" || tier === "ideal") ideal.push(rec);
+        else if (tier === "passable") passable.push(rec);
+    });
+    return { ideal, passable };
+}
+
+function nikkeHasOlRecs(nikke) {
+    const { ideal, passable } = olRecLists(nikke);
+    return ideal.length > 0 || passable.length > 0;
+}
+
+function olLineCounts(nikke) {
+    const current = {};
+    const slots = typeof SLOTS !== "undefined" ? SLOTS : ["Helmet", "Torso", "Arms", "Legs"];
+    slots.forEach((slot) => {
+        const gear = nikke && nikke.gear && nikke.gear[slot];
+        if (!gear || !Array.isArray(gear.lines)) return;
+        gear.lines.forEach((l) => {
+            if (!l || !l.stat) return;
+            const v = parseFloat(l.val);
+            if (!Number.isFinite(v) || v <= 0) return;
+            const stat = olStatName(l.stat);
+            current[stat] = (current[stat] || 0) + 1;
+        });
+    });
+    return current;
+}
+
+function olRecsMet(recs, current) {
+    return recs.every((rec) => (current[olStatName(rec.name)] || 0) >= rec.amount);
+}
+
+// Ready once the piece is matching T9 +5, already Overloaded, or already has effects.
+function pieceReadyForOl(gear) {
+    if (!gear) return false;
+    const tier = Number(gear.tier) || 0;
+    const lv = gear.lv != null ? Number(gear.lv) : 0;
+    if (tier >= 10) return true;
+    if (Array.isArray(gear.lines) && gear.lines.some((l) => l && l.stat && Number.isFinite(parseFloat(l.val)) && parseFloat(l.val) > 0)) return true;
+    return tier === 9 && lv >= 5;
+}
+
+function olBuildLevel(nikke) {
+    if (!nikkeHasOlRecs(nikke)) return "norec";
+    const { ideal, passable } = olRecLists(nikke);
+    const current = olLineCounts(nikke);
+    if (ideal.length && olRecsMet(ideal, current)) return "ideal";
+    if (passable.length && olRecsMet(passable, current)) return "passable";
+    return "short";
+}
+
+const OL_DOT_TITLES = {
+    none: "Not ready for Overload",
+    norec: "No OL recommendations",
+    done: "Ideal targets met",
+    passable: "Passable met, Ideal still short",
+    partial: "Needs work",
+    warn: "Needs a reroll",
+};
+
 function dotStatus(nikke, slot) {
-    const v = getVerdict(nikke, slot);
-    if (!v) return "none";
-    if (v.cls === "v-keep") return "done";
-    if (v.cls === "v-ok") return "partial";
-    return "warn";
+    const gear = nikke && nikke.gear && nikke.gear[slot];
+    if (!pieceReadyForOl(gear)) return "none";
+    const level = olBuildLevel(nikke);
+    if (level === "norec") return "norec";
+    if (level === "ideal") return "done";
+    if (level === "passable") return "passable";
+    const v = typeof getVerdict === "function" ? getVerdict(nikke, slot) : null;
+    if (v && v.cls === "v-reroll") return "warn";
+    return "partial";
+}
+
+function gearDotsHtml(nikke) {
+    const slots = typeof SLOTS !== "undefined" ? SLOTS : ["Helmet", "Torso", "Arms", "Legs"];
+    const dots = slots
+        .map((s) => {
+            const cls = dotStatus(nikke, s);
+            const title = `${s}: ${OL_DOT_TITLES[cls] || cls}`;
+            return `<span class="${cls}" title="${title}" data-slot="${s}"></span>`;
+        })
+        .join("");
+    return `<span class="gear-dots-mini">${dots}</span>`;
+}
+
+function gearStatusLegendItemsHtml(options) {
+    const glowLabel = options && options.glowDetail
+        ? "Optimal for skill, OL, bond, and doll"
+        : "Optimal";
+    return `<span><i class="done"></i>Ideal</span>
+      <span><i class="passable"></i>Passable</span>
+      <span><i class="partial"></i>Needs work</span>
+      <span><i class="warn"></i>Reroll</span>
+      <span><i class="none"></i>Not ready</span>
+      <span><i class="norec"></i>No rec</span>
+      <span title="Green glow around the avatar"><i class="optimal"></i>${glowLabel}</span>`;
+}
+
+function gearStatusLegendHtml(options) {
+    return `<div class="gear-status-legend" aria-label="Gear square colors and optimal glow">
+      ${gearStatusLegendItemsHtml(options)}
+    </div>`;
+}
+
+function gearLegendCardHtml(expanded) {
+    return `<details class="gear-legend-card"${expanded ? " open" : ""} ontoggle="onGearLegendToggle(this.open)">
+      <summary><span class="gear-legend-card-mark" aria-hidden="true"></span><span>Legend</span></summary>
+      ${gearStatusLegendHtml({ glowDetail: true })}
+    </details>`;
+}
+
+function nikkeNeedsOl(n) {
+    return nikkeHasOlRecs(n) && olBuildLevel(n) !== "ideal";
+}
+
+function gearStatusFilterMode(value) {
+    if (value === "exclude" || value === false) return "exclude";
+    if (value === "only") return "only";
+    return "include";
+}
+
+function nextGearStatusFilterMode(value) {
+    const mode = gearStatusFilterMode(value);
+    if (mode === "include") return "exclude";
+    if (mode === "exclude") return "only";
+    return "include";
+}
+
+function nikkeStatusFlags(n) {
+    return {
+        optimal: typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n),
+        norec: !nikkeHasOlRecs(n),
+        needsol: nikkeNeedsOl(n),
+    };
+}
+
+// Include keeps a group visible, Exclude hides it, and Only restricts the list
+// to the Only groups. All three Include shows every Nikke.
+function nikkePassesStatusFilters(n) {
+    const modes = {
+        optimal: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowOptimal),
+        norec: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNoRec),
+        needsol: gearStatusFilterMode(typeof state === "undefined" ? "include" : state.gearShowNeedsOl),
+    };
+    const flags = nikkeStatusFlags(n);
+    const onlyKeys = Object.keys(modes).filter((key) => modes[key] === "only");
+    if (onlyKeys.length && !onlyKeys.some((key) => flags[key])) return false;
+    return !Object.keys(modes).some((key) => modes[key] === "exclude" && flags[key]);
+}
+
+function dollMeetsOverviewRule(n) {
+    if (!n || typeof nikkeDbEntry !== "function") return true;
+    const db = nikkeDbEntry(n);
+    if (!db) return true;
+    const order = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F"];
+    const build = typeof nikkeBuildEntry === "function" ? nikkeBuildEntry(n) : db;
+    const bossing = build && build.build ? build.build.bossing : null;
+    const rawIdx = bossing ? order.indexOf(bossing) : -1;
+    const idx = rawIdx === -1 ? 999 : rawIdx;
+    const dolls = typeof COLLECTION_DOLLS !== "undefined" ? COLLECTION_DOLLS : [];
+    const treasureNames = new Set(dolls.filter((d) => d.treasure).map((d) => d.treasure));
+    const base = typeof treasureBaseName === "function" ? treasureBaseName(n.name) : n.name;
+    const isTreasure = treasureNames.has(base);
+    const usesTreasure = typeof nikkeUsesTreasureBuild === "function" && nikkeUsesTreasureBuild(n);
+    const effIdx = isTreasure && !usesTreasure && idx < 999 ? Math.max(0, idx - 1) : idx;
+    if (effIdx > order.indexOf("S")) return true;
+    if (isTreasure) {
+        const recDoll = dolls.find((d) => d.treasure === base);
+        return !!(n.doll && recDoll && n.doll.tid === recDoll.id);
+    }
+    const eq = n.doll ? dolls.find((d) => d.id === n.doll.tid) : null;
+    return !!(eq && eq.rarity === "SR" && n.doll.lv === 15);
+}
+
+function cubeMeetsPveRec(n) {
+    const db = typeof nikkeBuildEntry === "function" ? nikkeBuildEntry(n) : null;
+    const recs = (db && db.build && db.build.cube && db.build.cube.pve) || [];
+    if (!recs.length) return true;
+    if (!n.cube) return false;
+    const cubes = typeof HARMONY_CUBES !== "undefined" ? HARMONY_CUBES : {};
+    const name = cubes[n.cube.tid] || n.cube.name;
+    return recs.includes(name);
+}
+
+function skillsMeetTarget(n) {
+    const db = typeof nikkeBuildEntry === "function" ? nikkeBuildEntry(n) : null;
+    const pve = db && db.build && db.build.skill && db.build.skill.pve;
+    const rec = skillTargetVals(pve);
+    if (!rec) return true;
+    return ["s1", "s2", "s3"].every((k, i) => rec[k] == null || (n["skill" + (i + 1)] ?? 0) >= rec[k]);
+}
+
+function bondMeetsMax(n) {
+    if (typeof bondMaxFor !== "function") return true;
+    const max = bondMaxFor(n);
+    if (max == null) return true;
+    return (n.bond ?? 0) >= max;
+}
+
+function nikkeFullyOptimal(n) {
+    if (!n || !n.gear) return false;
+    const slots = typeof SLOTS !== "undefined" ? SLOTS : ["Helmet", "Torso", "Arms", "Legs"];
+    if (!slots.every((s) => dotStatus(n, s) === "done")) return false;
+    return skillsMeetTarget(n) && cubeMeetsPveRec(n) && dollMeetsOverviewRule(n) && bondMeetsMax(n);
 }
 
 function attrTotals(nikke) {

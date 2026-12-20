@@ -8355,7 +8355,7 @@ function nikkeIcon(name, size) {
     // browser's broken-image alt text inside the circle.
     // alt is empty because every call site prints the Nikke's name as adjacent
     // text, so the image is decorative and alt text would only ever be visual noise.
-    return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#1e3a5f url('assets/nikkes/_placeholder.webp') center/cover no-repeat"><img src="assets/nikkes/${slug}.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block" onerror="this.style.display='none'"></div>`;
+    return `<span class="nikke-avatar" style="display:inline-flex;flex-shrink:0;border-radius:50%"><div style="width:${sz}px;height:${sz}px;border-radius:50%;overflow:hidden;background:#1e3a5f url('assets/nikkes/_placeholder.webp') center/cover no-repeat"><img src="assets/nikkes/${slug}.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block" onerror="this.style.display='none'"></div></span>`;
 }
 
 // Preload nikke icons into browser cache to prevent flicker on re-render

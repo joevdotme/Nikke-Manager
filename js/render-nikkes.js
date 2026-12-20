@@ -15,6 +15,9 @@ let _nikkeListCollapsed = true;
 // module var so it survives sidebar re-renders (which fire on every filter
 // change) instead of snapping shut after each pick.
 let _gearFiltersExpanded = false;
+// Collapsible Nikkes-tab legend. View-only; kept in a module var so sidebar
+// rebuilds do not snap it shut after a sort or selection change.
+let _gearLegendExpanded = true;
 // Clear the sidebar's search + dropdown filters back to their defaults. Not
 // saved — this only resets the current view (sort order is left untouched).
 function resetGearFilters() {
@@ -23,6 +26,9 @@ function resetGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
+    state.gearShowOptimal = "include";
+    state.gearShowNoRec = "include";
+    state.gearShowNeedsOl = "include";
 }
 // Whether the mobile bottom sheet is currently animated-in (has the `.show`
 // class). Distinct from _nikkeListCollapsed: during the close animation the
@@ -123,7 +129,58 @@ function nikkePassesGearFilters(n) {
         (n.weapon || (nikkeDbEntry(n) || {}).weapon) !== state.gearWeaponFilter
     )
         return false;
+    if (typeof nikkePassesStatusFilters === "function" && !nikkePassesStatusFilters(n)) return false;
     return true;
+}
+
+function gearStatusFiltersActive() {
+    const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode : (v) => (v === "exclude" || v === "only" ? v : "include");
+    return mode(state.gearShowOptimal) !== "include" || mode(state.gearShowNoRec) !== "include" || mode(state.gearShowNeedsOl) !== "include";
+}
+
+function gearStatusFilterKey(kind) {
+    if (kind === "optimal") return "gearShowOptimal";
+    if (kind === "norec") return "gearShowNoRec";
+    if (kind === "needsol") return "gearShowNeedsOl";
+    return "";
+}
+
+function gearStatusFilterLabel(kind) {
+    if (kind === "optimal") return "Optimal";
+    if (kind === "norec") return "No rec";
+    if (kind === "needsol") return "Needs OL";
+    return kind;
+}
+
+function gearStatusFilterHint(kind) {
+    if (kind === "optimal") return "Fully optimal on skills, OL, bond, and doll";
+    if (kind === "norec") return "No Ideal or Passable OL recommendations";
+    if (kind === "needsol") return "Has OL recommendations that are not yet Ideal";
+    return gearStatusFilterLabel(kind);
+}
+
+function gearStatusFilterButtonHtml(kind) {
+    const key = gearStatusFilterKey(kind);
+    const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state[key]) : "include";
+    const next = typeof nextGearStatusFilterMode === "function" ? nextGearStatusFilterMode(mode) : "exclude";
+    const modeName = mode === "only" ? "Only" : mode === "exclude" ? "Exclude" : "Include";
+    const nextName = next === "only" ? "Only" : next === "exclude" ? "Exclude" : "Include";
+    const hint = gearStatusFilterHint(kind);
+    return `<button type="button" class="gear-tri-filter ${mode}" id="gear-filter-${kind}" title="${hint}. ${modeName}. Click for ${nextName}." aria-label="${gearStatusFilterLabel(kind)}: ${modeName}" onclick="cycleGearStatusFilter('${kind}')"><span class="gear-tri-box" aria-hidden="true">${mode === "only" ? "✓" : ""}</span>${gearStatusFilterLabel(kind)}</button>`;
+}
+
+function gearStatusFilterPills() {
+    const pills = [];
+    [
+        ["optimal", "gearShowOptimal"],
+        ["norec", "gearShowNoRec"],
+        ["needsol", "gearShowNeedsOl"],
+    ].forEach(([kind, key]) => {
+        const mode = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(state[key]) : "include";
+        if (mode === "exclude") pills.push({ label: "Exclude " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
+        if (mode === "only") pills.push({ label: "Only " + gearStatusFilterLabel(kind), clear: `setGearStatusFilter('${kind}', 'include')` });
+    });
+    return pills;
 }
 
 // Apply the dropdown filters + search box to the sidebar list by toggling each
@@ -136,7 +193,8 @@ function applyGearSidebarFilters() {
         !!state.gearElementFilter ||
         !!state.gearBurstFilter ||
         !!state.gearManufacturerFilter ||
-        !!state.gearWeaponFilter;
+        !!state.gearWeaponFilter ||
+        gearStatusFiltersActive();
     const byId = new Map(state.nikkes.map((n) => [String(n.id), n]));
     const items = listEl.querySelectorAll(".nikke-item");
     let anyVisible = false;
@@ -183,6 +241,14 @@ function syncGearFilterSelects() {
     set("gear-filter-burst", state.gearBurstFilter || "");
     set("gear-filter-manufacturer", state.gearManufacturerFilter || "");
     set("gear-filter-weapon", state.gearWeaponFilter || "");
+    ["optimal", "norec", "needsol"].forEach((kind) => {
+        const btn = document.getElementById("gear-filter-" + kind);
+        if (!btn) return;
+        const wrap = document.createElement("div");
+        wrap.innerHTML = gearStatusFilterButtonHtml(kind);
+        const next = wrap.firstElementChild;
+        if (next) btn.replaceWith(next);
+    });
 }
 
 // Rebuild the chip's active-count badge and the active-filter pills in place,
@@ -199,6 +265,7 @@ function refreshGearFilterUI() {
         active.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         active.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
+    gearStatusFilterPills().forEach((pill) => active.push(pill));
 
     const chip = bar.querySelector(".gear-filter-chip");
     if (chip) chip.classList.toggle("has-active", active.length > 0);
@@ -249,10 +316,12 @@ function renderGear() {
         ordered
             .map((n) => {
                 try {
-                // One dot per gear slot, coloured by that slot's gear status (done/partial/warn/none)
-                const dots = SLOTS.map(
-                    (s) => `<span class="${dotStatus(n, s)}" title="${s}" data-slot="${s}"></span>`,
-                ).join("");
+                // One square per gear slot, coloured by readiness and Ideal/Passable status
+                const dots = SLOTS.map((s) => {
+                    const cls = dotStatus(n, s);
+                    const title = `${s}: ${(typeof OL_DOT_TITLES !== "undefined" && OL_DOT_TITLES[cls]) || cls}`;
+                    return `<span class="${cls}" title="${title}" data-slot="${s}"></span>`;
+                }).join("");
                 const badge = n.unrecognized
                     ? `<span class="nikke-badge" title="Not in database — burst, element and weapon are unknown. These fill in automatically once the database is updated.">not in DB</span>`
                     : "";
@@ -260,11 +329,12 @@ function renderGear() {
                     typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n)
                         ? `<span class="nikke-badge nikke-badge-conflict" title="Saved priorities differ from the current database build">review</span>`
                         : "";
+                const optimalCls = typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
                 // Burst icon (I / II / III / All) alongside the element icon.
                 const bd = burstDisplay(n);
                 const burstNum = bd === "All" ? "All" : bd === "III" ? 3 : bd === "II" ? 2 : bd === "I" ? 1 : null;
                 const burst = burstNum ? burstIcon(burstNum, 20) : "";
-                return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
+                return `<div class="nikke-item js-kbnav-item ${state.selGear === n.id ? "active" : ""}${optimalCls}" data-id="${n.id}" data-name="${n.name.toLowerCase()}" tabindex="0" role="button" onclick="selGearNikke('${n.id}')" style="display:flex;align-items:center;gap:8px">
       ${nikkeIcon(n.name, 34)}<div class="nikke-item-body" style="min-width:0"><div class="nikke-item-name">${n.name}${badge}${conflictBadge}</div><div class="nikke-item-sub" style="display:flex;align-items:center;gap:6px"><span class="gear-dots-mini">${dots}</span>${elemIcon(n.element, 20)}${burst}</div></div>
     </div>`;
                 } catch (e) {
@@ -301,6 +371,7 @@ function renderGear() {
         activeFilters.push({ label: state.gearManufacturerFilter, clear: "setGearManufacturerFilter('')" });
     if (state.gearWeaponFilter)
         activeFilters.push({ label: state.gearWeaponFilter, clear: "setGearWeaponFilter('')" });
+    gearStatusFilterPills().forEach((pill) => activeFilters.push(pill));
     const activeCount = activeFilters.length;
     const pillsHtml = activeFilters
         .map(
@@ -324,6 +395,11 @@ function renderGear() {
       <button type="button" class="gear-filter-chip${activeCount ? " has-active" : ""}" onclick="toggleGearFilterPanel()" aria-expanded="${_gearFiltersExpanded}" title="Filters" aria-label="Filters">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
       </button>
+    </div>
+    <div class="gear-status-filters">
+      ${gearStatusFilterButtonHtml("optimal")}
+      ${gearStatusFilterButtonHtml("norec")}
+      ${gearStatusFilterButtonHtml("needsol")}
     </div>
     <div class="gear-filter-chips">${pillsHtml}</div>
     <div class="gear-filter-panel${_gearFiltersExpanded ? " show" : ""}">
@@ -365,13 +441,14 @@ function renderGear() {
     // Filters are no longer part of the key — they're applied as show/hide in
     // place, so a filter change never needs a full rebuild. Rebuild only when
     // the sort, per-nikke gear dots, or selection change.
-    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "")).join(",")}|${state.selGear}`;
+    const sidebarKey = `${sortBy}|${sortDir}|${ordered.map((n) => n.id + dotStatus(n, "Helmet") + dotStatus(n, "Torso") + dotStatus(n, "Arms") + dotStatus(n, "Legs") + (typeof nikkePriorityConflict === "function" && nikkePriorityConflict(n) ? "c" : "") + (typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? "o" : "")).join(",")}|${state.selGear}`;
 
     if (sidebarKey !== _gearSidebarCache || !el.innerHTML) {
         _gearSidebarCache = sidebarKey;
 
         // Add Nikke button (opens the modal popup built below)
         const addHtml = `<button class="add-line-btn add-nikke-cta" onclick="showGearAddForm()" style="margin-top:6px;width:100%">+ Add Nikke</button>`;
+        const legendHtml = typeof gearLegendCardHtml === "function" ? gearLegendCardHtml(_gearLegendExpanded) : "";
 
         // The Nikkes list opens as a modal popup (not an inline dropdown), so the
         // button carries a "pop-out" icon + haspopup semantics rather than a
@@ -393,7 +470,7 @@ function renderGear() {
         // Include `show` when the sheet is already open so a re-render (e.g. a
         // sort change) mounts it in place rather than replaying the slide-up.
         const shownCls = !_nikkeListCollapsed && _nikkeSheetShown ? " show" : "";
-        const collapsibleHtml = `<div class="nikke-list-collapsible${shownCls}" onclick="if(event.target===this)closeNikkeListPopup()"><div class="nikke-list-panel">${popupHeader}${filterHtml}${addHtml}<div class="nikke-list">${list}</div></div></div>`;
+        const collapsibleHtml = `<div class="nikke-list-collapsible${shownCls}" onclick="if(event.target===this)closeNikkeListPopup()"><div class="nikke-list-panel">${popupHeader}${filterHtml}${addHtml}${legendHtml}<div class="nikke-list">${list}</div></div></div>`;
         const sidebarEl = document.getElementById("gear-sidebar-inner");
         if (!sidebarEl) {
             el.innerHTML = `<div class="two-col">
@@ -418,12 +495,42 @@ function renderGear() {
 // Surgically refresh just the 4 gear dots for one Nikke in the sidebar list,
 // without re-rendering any other list item. Used after editing gear lines.
 function updateGearDots(nikke) {
-    const dotsEl = document.querySelector(`#gear .nikke-item[data-id="${nikke.id}"] .gear-dots-mini`);
-    if (!dotsEl) return;
-    SLOTS.forEach((s) => {
-        const dot = dotsEl.querySelector(`[data-slot="${s}"]`);
-        if (dot) dot.className = dotStatus(nikke, s);
-    });
+    const item = document.querySelector(`#gear .nikke-item[data-id="${nikke.id}"]`);
+    const dotsEl = item && item.querySelector(".gear-dots-mini");
+    if (dotsEl) {
+        SLOTS.forEach((s) => {
+            const dot = dotsEl.querySelector(`[data-slot="${s}"]`);
+            if (!dot) return;
+            const cls = dotStatus(nikke, s);
+            dot.className = cls;
+            dot.title = `${s}: ${(typeof OL_DOT_TITLES !== "undefined" && OL_DOT_TITLES[cls]) || cls}`;
+        });
+    }
+    if (item) item.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+    const hdr = document.querySelector("#gear-main .nikke-hdr");
+    if (hdr && state.selGear === nikke.id) {
+        hdr.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+    }
+    applyGearSidebarFilters();
+}
+
+function onGearLegendToggle(open) {
+    _gearLegendExpanded = !!open;
+}
+
+function setGearStatusFilter(kind, mode) {
+    const key = gearStatusFilterKey(kind);
+    if (!key) return;
+    state[key] = typeof gearStatusFilterMode === "function" ? gearStatusFilterMode(mode) : "include";
+    save();
+    applyGearFilterUpdate();
+}
+
+function cycleGearStatusFilter(kind) {
+    const key = gearStatusFilterKey(kind);
+    if (!key) return;
+    const next = typeof nextGearStatusFilterMode === "function" ? nextGearStatusFilterMode(state[key]) : "include";
+    setGearStatusFilter(kind, next);
 }
 
 function setGearBurstFilter(val) {
@@ -450,6 +557,9 @@ function clearGearFilters() {
     state.gearBurstFilter = "";
     state.gearManufacturerFilter = "";
     state.gearWeaponFilter = "";
+    state.gearShowOptimal = "include";
+    state.gearShowNoRec = "include";
+    state.gearShowNeedsOl = "include";
     save();
     applyGearFilterUpdate();
 }
@@ -1009,7 +1119,7 @@ ${tierOpts}
     const hasNext = navIdx >= 0 && navIdx < orderedNav.length - 1;
 
     const hdrHtml = `
-    <div class="nikke-hdr">
+    <div class="nikke-hdr${typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke) ? " nikke-optimal" : ""}">
       <button type="button" class="nikke-nav-btn" onclick="gearNavNikke(-1)"${hasPrev ? "" : " disabled"} aria-label="Previous Nikke">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
@@ -1056,6 +1166,9 @@ ${tierOpts}
         area.innerHTML = `<div data-nikke-hdr="${nikke.name}">${hdrHtml}</div><div id="gear-body-inner">${bodyHtml}</div>`;
     } else {
         document.getElementById("gear-body-inner").innerHTML = bodyHtml;
+        const hdr = area.querySelector(".nikke-hdr");
+        if (hdr) hdr.classList.toggle("nikke-optimal", typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(nikke));
+        updateGearDots(nikke);
     }
 }
 

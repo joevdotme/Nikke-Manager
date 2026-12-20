@@ -81,23 +81,15 @@ function buildEquipmentView() {
         if (!ideal.length && !passable.length) continue;
 
         // Count how many of the recommended lines the user currently has across all gear
-        const currentStats = {};
-        SLOTS.forEach((slot) => {
-            if (!n.gear[slot]) return;
-            n.gear[slot].lines.forEach((l) => {
-                if (l.stat) {
-                    currentStats[l.stat] = (currentStats[l.stat] || 0) + 1;
-                }
-            });
-        });
+        const currentStats = olLineCounts(n);
 
         const defs = [];
         ideal.forEach((rec) => {
-            const cur = currentStats[rec.name] || 0;
+            const cur = currentStats[olStatName(rec.name)] || 0;
             if (cur < rec.amount) defs.push({ name: rec.name, cur, rec: rec.amount, tier: "Ideal" });
         });
         passable.forEach((rec) => {
-            const cur = currentStats[rec.name] || 0;
+            const cur = currentStats[olStatName(rec.name)] || 0;
             if (cur < rec.amount) defs.push({ name: rec.name, cur, rec: rec.amount, tier: "Passable" });
         });
         if (!defs.length) continue;
@@ -149,19 +141,22 @@ function buildEquipmentView() {
             (r, i) => `${ovRowOpen(r.n.id, r.n.name)}
         <td style="color:#475569">${i + 1}</td>
         ${ovNameCell(r.n.name)}
+        <td>${typeof gearDotsHtml === "function" ? gearDotsHtml(r.n) : ""}</td>
         <td style="color:${prioColor(r.priority)};font-weight:500">${r.priority}</td>
         <td style="color:#f59e0b;font-weight:500">${r.defs.map((d) => `<span class="${d.tier === "Ideal" ? "prio-ideal" : "prio-passable"}" style="font-size:12px;padding:1px 5px;border-radius:3px;margin-right:4px">${d.name} ${d.cur}/${d.rec}</span>`).join("")}</td>
       </tr>`,
         )
         .join("");
+    const legend = typeof gearStatusLegendHtml === "function" ? gearStatusLegendHtml() : "";
     const html = rows.length
         ? `<div class="section-label" style="margin-top:1rem">Overload gear recommendations<span style="font-size:12px;color:#475569;font-weight:400"> (current / recommended lines)</span></div>
+    ${legend}
     <table class="attr-table" style="width:100%;table-layout:fixed">
-      <colgroup><col style="width:5%"><col style="width:30%"><col style="width:15%"><col style="width:50%"></colgroup>
-      <tr><th>Prio.</th><th>Nikke</th><th>OL Priority</th><th>Lines below rec</th></tr>
+      <colgroup><col style="width:5%"><col style="width:24%"><col style="width:12%"><col style="width:14%"><col style="width:45%"></colgroup>
+      <tr><th>Prio.</th><th>Nikke</th><th>Gear</th><th>OL Priority</th><th>Lines below rec</th></tr>
       ${body}
     </table>`
-        : `<div class="section-label" style="margin-top:1rem">Overload gear recommendations</div>${ovEmpty("All Nikke overload gear lines meet recommendations.")}`;
+        : `<div class="section-label" style="margin-top:1rem">Overload gear recommendations</div>${legend}${ovEmpty("All Nikke overload gear lines meet recommendations.")}`;
     return { count: rows.length, html };
 }
 
@@ -171,10 +166,12 @@ function bossingTierOf(nikkeOrName) {
     return (db && db.build && db.build.bossing) || null;
 }
 function ovRowOpen(nikkeId, name) {
-    return `<tr class="rank-row" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
+    const n = state.nikkes.find((x) => x.id === nikkeId);
+    const glow = n && typeof nikkeFullyOptimal === "function" && nikkeFullyOptimal(n) ? " nikke-optimal" : "";
+    return `<tr class="rank-row${glow}" data-name="${String(name).toLowerCase()}" onclick="goToGearNikke('${nikkeId}')">`;
 }
 function ovNameCell(name) {
-    return `<td style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span>${name}</span></div></td>`;
+    return `<td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(name, 22)}<span class="ov-name-text">${name}</span></div></td>`;
 }
 function ovTierCell(tierLabel) {
     return `<td style="color:#94a3b8">${tierLabel || "—"}</td>`;
@@ -296,7 +293,7 @@ function buildDollsView() {
         .map(
             (r, i) => `${ovRowOpen(r.n.id, r.n.name)}
         <td style="color:#475569">${i + 1}</td>
-        <td style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(r.n.name, 22)}<span>${r.n.name}</span>${r.isTreasure ? `<span style="color:#60a5fa;font-size:11px" title="Has treasure doll">★</span>` : ""}</div></td>
+        <td class="ov-name" style="font-weight:500"><div style="display:flex;align-items:center;gap:6px">${nikkeIcon(r.n.name, 22)}<span class="ov-name-text">${r.n.name}</span>${r.isTreasure ? `<span style="color:#60a5fa;font-size:11px;flex-shrink:0" title="Has treasure doll">★</span>` : ""}</div></td>
         ${ovPowerCell(r.n.power)}
         <td style="color:#94a3b8">${curDollLabel(r.n)}</td>
         <td style="color:#4ade80">${recDollLabel(r)}</td>
