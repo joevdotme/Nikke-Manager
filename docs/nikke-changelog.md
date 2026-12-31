@@ -13,3 +13,8 @@ A Pages deploy that does not change those versions is not listed.
 - Client: NIKKE.PC_Offcial_GL_154.8.6
 - Server: 3284
 - Game CDN: https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587
+## 2026-12-31 — client 155.6.11, server 3319
+
+- Client: NIKKE.PC_Offcial_GL_155.6.11
+- Server: 3319
+- Game CDN: https://cloud.nikke-kr.com/PC/prod/rid.48-r.02587
