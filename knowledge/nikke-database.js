@@ -8178,7 +8178,27 @@ const NIKKE_DATABASE = [
         },
     },
 
-];
+
+    {
+        id: 474,
+        name: "Dorothy: Goddess",
+        resourceId: 474,
+        burst1: false,
+        burst2: true,
+        burst3: false,
+        element: "Water",
+        weapon: "SMG",
+        rarity: "SSR",
+        manufacturer: "Pilgrim",
+        class: "Supporter",
+        build: {
+            cube: { pve: [] },
+            bossing: null,
+            collection: { pvePriority: null },
+            skill: { pve: { start: null, min: null, rec: null, max: null }, priority: null },
+            overload: { priority: null, ideal: [], passable: [] },
+        },
+    },];
 
 const NIKKE_DB_MAP = new Map(NIKKE_DATABASE.map((n) => [n.name, n]));
 
