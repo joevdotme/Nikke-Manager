@@ -73,6 +73,7 @@ const ID_OVERRIDES = {
     405: "Sin: Swift Bunny",
     472: "Scarlet: Goddeath",
     473: "Rapunzel: Sanctuary",
+    474: "Dorothy: Goddess",
     515: "Cinderella: Crystal Wave",
     522: "Bready: Santa Stollen",
     831: "Rei Ayanami",
